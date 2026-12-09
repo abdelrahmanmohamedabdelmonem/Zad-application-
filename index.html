@@ -1,0 +1,4846 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>زاد رجب — شهر الزرع</title>
+
+  <!-- Optional Non-Blocking Google Fonts with instant local Tahoma/system-ui fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+
+  <style>
+    /* ==================== DESIGN TOKENS & THEME VARIABLES ==================== */
+    :root {
+      --bg-page: #FAF8F5;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F3EFE8;
+      --bg-subtle-hover: #EAE3D7;
+      --border-color: #E6DFD3;
+      --text-main: #1E293B;
+      --text-muted: #64748B;
+      --text-note: rgba(100, 116, 139, 0.85);
+      --emerald-50: #F1F8F5;
+      --emerald-100: #DFF0E8;
+      --emerald-500: #1E6B52;
+      --emerald-600: #185742;
+      --emerald-700: #124333;
+      --emerald-800: #0D3125;
+      --gold-50: #FDF9EE;
+      --gold-100: #F9EED2;
+      --gold-400: #D9AD3B;
+      --gold-500: #C59B27;
+      --gold-600: #9E7814;
+      --excuse-bg: #FEF3C7;
+      --excuse-border: rgba(217, 119, 6, 0.4);
+      --excuse-text: #92400E;
+      --danger: #DC2626;
+      --danger-bg: #FEF2F2;
+      --shadow-xs: 0 1px 3px rgba(15, 23, 21, 0.05);
+      --shadow-md: 0 6px 18px rgba(15, 23, 21, 0.12);
+      --shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.24);
+      --radius-md: 0.75rem;
+      --radius-lg: 1rem;
+      --radius-xl: 1.35rem;
+      --font-sans: 'Tajawal', 'Cairo', Tahoma, system-ui, -apple-system, sans-serif;
+      --font-display: 'Cairo', 'Tajawal', Tahoma, system-ui, sans-serif;
+    }
+
+    html.dark {
+      --bg-page: #0F1715;
+      --bg-card: #16221F;
+      --bg-subtle: #1D2C28;
+      --bg-subtle-hover: #253833;
+      --border-color: #243631;
+      --text-main: #F1F5F9;
+      --text-muted: #94A3B8;
+      --text-note: rgba(148, 163, 184, 0.82);
+      --emerald-50: rgba(16, 185, 129, 0.12);
+      --emerald-100: rgba(16, 185, 129, 0.2);
+      --emerald-500: #10B981;
+      --emerald-600: #059669;
+      --emerald-700: #34D399;
+      --emerald-800: #064E3B;
+      --gold-50: rgba(217, 173, 59, 0.08);
+      --gold-100: rgba(217, 173, 59, 0.18);
+      --gold-400: #E5BE53;
+      --gold-500: #D9AD3B;
+      --gold-600: #E5BE53;
+      --excuse-bg: rgba(217, 119, 6, 0.16);
+      --excuse-border: rgba(245, 158, 11, 0.45);
+      --excuse-text: #FCD34D;
+      --danger: #F87171;
+      --danger-bg: rgba(220, 38, 38, 0.18);
+      --shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 20px 44px rgba(0, 0, 0, 0.55);
+    }
+
+    /* ==================== BASE & RESET ==================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    button:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 54rem;
+      margin-inline: auto;
+      padding-inline: 1rem;
+    }
+
+    /* ==================== ADMIN TOP BAR & PRE-RAJAB BANNER ==================== */
+    .admin-bar {
+      background-color: var(--gold-500);
+      color: #0B1210;
+      padding: 0.6rem 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: var(--shadow-md);
+    }
+
+    .admin-bar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .admin-badge-group {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .admin-gear {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.6rem;
+      height: 1.6rem;
+      border-radius: 0.5rem;
+      background: #0B1210;
+      color: #E5BE53;
+      font-size: 0.78rem;
+    }
+
+    .admin-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .btn-admin-dark {
+      background: #0B1210;
+      color: #FFFFFF;
+      padding: 0.4rem 0.75rem;
+      border-radius: var(--radius-md);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .btn-admin-light {
+      background: #FFFFFF;
+      color: #0B1210;
+      padding: 0.4rem 0.75rem;
+      border-radius: var(--radius-md);
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .pre-rajab-banner {
+      background-color: #FEF3C7;
+      border-bottom: 1px solid rgba(217, 173, 59, 0.45);
+      padding: 0.55rem 1rem;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #78350F;
+    }
+
+    html.dark .pre-rajab-banner {
+      background-color: #0A100E;
+      color: var(--gold-400);
+    }
+
+    /* ==================== HEADER ==================== */
+    .app-header {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(225deg, #124333 0%, #185742 55%, #0D3125 100%);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-md);
+      padding-top: 1.1rem;
+      padding-bottom: 1.5rem;
+    }
+
+    html.dark .app-header {
+      background: linear-gradient(225deg, #080E0C 0%, #0D2B21 55%, #0F1715 100%);
+    }
+
+    .header-pattern {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.07;
+      pointer-events: none;
+    }
+
+    .header-content {
+      position: relative;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .brand-tag {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #E5BE53;
+    }
+
+    .brand-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.1rem;
+      height: 2.1rem;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(229, 190, 83, 0.35);
+    }
+
+    .top-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .save-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.35rem 0.65rem;
+      border-radius: var(--radius-md);
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: #A7F3D0;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .save-pill.error {
+      background: rgba(220, 38, 38, 0.35);
+      border-color: rgba(248, 113, 113, 0.6);
+      color: #FECACA;
+    }
+
+    .glass-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      padding: 0.45rem 0.75rem;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 700;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .glass-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .glass-btn:active {
+      transform: scale(0.97);
+    }
+
+    .title-block {
+      user-select: none;
+    }
+
+    .app-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.55rem, 4vw, 2rem);
+      font-weight: 800;
+      color: #FFFFFF;
+      cursor: pointer;
+      display: inline-block;
+    }
+
+    .user-greet-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.7rem;
+    }
+
+    .user-greeting {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: rgba(243, 239, 232, 0.95);
+    }
+
+    .user-name-btn {
+      padding: 0.3rem 0.6rem;
+      font-size: 0.74rem;
+    }
+
+    .app-subtitle {
+      margin: 0.25rem 0 0;
+      font-size: 0.88rem;
+      color: rgba(243, 239, 232, 0.92);
+      font-weight: 500;
+    }
+
+    /* Progress Dashboard */
+    .dashboard-card {
+      margin-top: 1.15rem;
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius-lg);
+      padding: 0.95rem 1rem;
+    }
+
+    .dashboard-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .dashboard-label {
+      display: block;
+      font-size: 0.74rem;
+      color: rgba(243, 239, 232, 0.82);
+    }
+
+    .dashboard-count {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .dashboard-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .bonus-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: var(--radius-md);
+      background: rgba(197, 155, 39, 0.26);
+      border: 1px solid rgba(229, 190, 83, 0.45);
+      color: #FDE68A;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    .excused-summary-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: var(--radius-md);
+      background: rgba(251, 191, 36, 0.2);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #FEF3C7;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+
+    .percent-badge {
+      padding: 0.3rem 0.7rem;
+      border-radius: var(--radius-md);
+      background: #FFFFFF;
+      color: #0D3125;
+      font-size: 0.86rem;
+      font-weight: 800;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 0.6rem;
+      background: rgba(0, 0, 0, 0.26);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(270deg, #E5BE53 0%, #6EE7B7 100%);
+      border-radius: 999px;
+      transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Tabs */
+    .nav-tabs {
+      margin-top: 1rem;
+      display: flex;
+      padding: 0.25rem;
+      border-radius: var(--radius-lg);
+      background: rgba(0, 0, 0, 0.26);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      max-width: 26rem;
+    }
+
+    .nav-tab-btn {
+      flex: 1;
+      padding: 0.5rem 0.75rem;
+      border-radius: var(--radius-md);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.85);
+      transition: all 0.2s ease;
+    }
+
+    .nav-tab-btn.active {
+      background: #FFFFFF;
+      color: #0D3125;
+      font-weight: 800;
+      box-shadow: var(--shadow-xs);
+    }
+
+    /* ==================== MAIN CONTENT & CARDS ==================== */
+    .app-main {
+      flex: 1;
+      padding-block: 1.25rem 2rem;
+    }
+
+    .stack-md > * + * {
+      margin-top: 1rem;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1rem 1.15rem;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .card-optional {
+      background-color: var(--bg-card);
+      border-color: rgba(217, 173, 59, 0.45);
+      overflow: hidden;
+    }
+
+    .card-seasonal {
+      background-color: var(--bg-card);
+      border-color: rgba(16, 185, 129, 0.35);
+      overflow: hidden;
+    }
+
+    .card-personal {
+      border: 2px dashed rgba(30, 107, 82, 0.38);
+    }
+
+    html.dark .card-personal {
+      border-color: rgba(229, 190, 83, 0.38);
+    }
+
+    /* Day Navigation Card */
+    .day-nav-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .btn-day-arrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      font-size: 0.8rem;
+      font-weight: 700;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-day-arrow:hover:not(:disabled) {
+      background: var(--bg-subtle-hover);
+    }
+
+    .day-info-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .day-hijri-title {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--emerald-600);
+    }
+
+    html.dark .day-hijri-title {
+      color: var(--gold-400);
+    }
+
+    .day-gregorian-sub {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 0.1rem;
+    }
+
+    .day-special-tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.35rem;
+      margin-top: 0.4rem;
+    }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.18rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+
+    .tag-friday {
+      background: var(--emerald-100);
+      color: var(--emerald-700);
+      border: 1px solid rgba(30, 107, 82, 0.25);
+    }
+
+    .tag-fasting {
+      background: var(--gold-100);
+      color: var(--gold-600);
+      border: 1px solid rgba(217, 173, 59, 0.35);
+    }
+
+    .link-jump-today {
+      margin-top: 0.4rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--emerald-600);
+      text-decoration: underline;
+    }
+
+    html.dark .link-jump-today {
+      color: var(--emerald-700);
+    }
+
+    /* Scrollable 30-Day Pill Strip */
+    .days-strip {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      overflow-x: auto;
+      padding: 0.3rem 0.15rem;
+      scrollbar-width: none;
+    }
+
+    .days-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .day-pill {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 4.15rem;
+      height: 5rem;
+      border-radius: var(--radius-lg);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      transition: transform 0.18s ease, background-color 0.2s ease;
+    }
+
+    .day-pill:hover {
+      background: var(--bg-subtle-hover);
+    }
+
+    .day-pill.active {
+      background: var(--emerald-600);
+      color: #FFFFFF;
+      border: 2px solid var(--gold-400);
+      transform: scale(1.04);
+    }
+
+    .pill-weekday {
+      font-size: 0.65rem;
+      opacity: 0.82;
+    }
+
+    .pill-hijri {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .pill-greg {
+      font-size: 0.62rem;
+      opacity: 0.78;
+    }
+
+    .pill-dots {
+      margin-top: 0.22rem;
+      display: flex;
+      align-items: center;
+      gap: 0.2rem;
+      font-size: 0.62rem;
+    }
+
+    .status-dot {
+      width: 0.45rem;
+      height: 0.45rem;
+      border-radius: 50%;
+      background: rgba(148, 163, 184, 0.45);
+    }
+
+    .status-dot.partial {
+      background: var(--emerald-500);
+    }
+
+    .status-dot.complete {
+      background: var(--gold-400);
+    }
+
+    /* 100% Celebration Banner */
+    .celebration-banner {
+      padding: 0.95rem 1.1rem;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(270deg, #124333 0%, #1E6B52 100%);
+      color: #FFFFFF;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .celebration-info {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .celebration-emoji {
+      font-size: 1.65rem;
+    }
+
+    .celebration-title {
+      margin: 0;
+      font-size: 0.94rem;
+      font-weight: 800;
+    }
+
+    .celebration-sub {
+      margin: 0.15rem 0 0;
+      font-size: 0.76rem;
+      color: rgba(243, 239, 232, 0.9);
+    }
+
+    .btn-gold {
+      background: var(--gold-500);
+      color: #0B1210;
+      padding: 0.5rem 0.9rem;
+      border-radius: var(--radius-md);
+      font-size: 0.78rem;
+      font-weight: 800;
+      transition: opacity 0.2s ease;
+    }
+
+    .btn-gold:hover {
+      opacity: 0.92;
+    }
+
+    /* Category Cards & Task Items */
+    .cat-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .card-seasonal .cat-header {
+      margin: -1rem -1.15rem 0.85rem;
+      padding: 0.9rem 1.15rem;
+      background: linear-gradient(180deg, #DCFCE7 0%, #F0FDF4 100%);
+      border-bottom: 1px solid rgba(16, 185, 129, 0.22);
+    }
+
+    html.dark .card-seasonal .cat-header {
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.2) 0%, rgba(16, 185, 129, 0.06) 100%);
+      border-bottom-color: rgba(52, 211, 153, 0.22);
+    }
+
+    .card-optional .cat-header {
+      margin: -1rem -1.15rem 0.85rem;
+      padding: 0.9rem 1.15rem;
+      background: linear-gradient(180deg, #FEF3C7 0%, rgba(254, 249, 195, 0.28) 100%);
+      border-bottom: 1px solid rgba(217, 173, 59, 0.28);
+    }
+
+    html.dark .card-optional .cat-header {
+      background: linear-gradient(180deg, rgba(217, 173, 59, 0.22) 0%, rgba(217, 173, 59, 0.05) 100%);
+      border-bottom-color: rgba(229, 190, 83, 0.24);
+    }
+
+    .cat-title-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.4rem;
+    }
+
+    .cat-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--emerald-700);
+    }
+
+    .card-optional .cat-title {
+      color: var(--gold-600);
+    }
+
+    .cat-header-note {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-note);
+    }
+
+    .cat-header-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .btn-cat-excuse {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.25rem 0.6rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      transition: all 0.18s ease;
+    }
+
+    .btn-cat-excuse:hover {
+      background: var(--excuse-bg);
+      border-color: var(--excuse-border);
+      color: var(--excuse-text);
+    }
+
+    .btn-cat-excuse.active {
+      background: var(--excuse-bg);
+      border-color: var(--excuse-border);
+      color: var(--excuse-text);
+      font-weight: 800;
+    }
+
+    .cat-counter-pill {
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+    }
+
+    .cat-counter-pill.optional {
+      background: var(--gold-100);
+      color: var(--gold-600);
+      border: 1px solid rgba(217, 173, 59, 0.35);
+    }
+
+    .tasks-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .task-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      padding: 0.78rem 0.85rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid transparent;
+      transition: background-color 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
+    }
+
+    .task-row-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.6rem;
+      width: 100%;
+    }
+
+    .task-row:hover {
+      background: var(--bg-subtle-hover);
+    }
+
+    .task-row.checked {
+      background: var(--emerald-50);
+      border-color: rgba(30, 107, 82, 0.28);
+    }
+
+    .task-row.partial {
+      background: var(--emerald-50);
+      border-color: rgba(30, 107, 82, 0.2);
+    }
+
+    .task-row.checked.optional {
+      background: var(--gold-100);
+      border-color: rgba(217, 173, 59, 0.45);
+    }
+
+    .task-row.excused {
+      background: var(--excuse-bg);
+      border-color: var(--excuse-border);
+      opacity: 0.88;
+    }
+
+    .task-main:focus-visible {
+      outline: 2px solid var(--emerald-500);
+      outline-offset: 2px;
+      border-radius: var(--radius-md);
+    }
+
+    .task-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.72rem;
+      min-width: 0;
+      flex: 1;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .checkbox-box {
+      width: 1.45rem;
+      height: 1.45rem;
+      margin-top: 0.1rem;
+      flex-shrink: 0;
+      border-radius: 0.45rem;
+      background: var(--bg-card);
+      border: 2px solid rgba(148, 163, 184, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.18s ease;
+    }
+
+    .task-row.checked .checkbox-box {
+      background: var(--emerald-500);
+      border-color: var(--emerald-500);
+      color: #FFFFFF;
+      animation: checkPop 0.22s ease;
+    }
+
+    .task-row.partial .checkbox-box {
+      background: var(--bg-card);
+      border-color: var(--emerald-500);
+      color: var(--emerald-600);
+      font-size: 0.62rem;
+      font-weight: 800;
+    }
+
+    html.dark .task-row.partial .checkbox-box {
+      color: var(--emerald-700);
+    }
+
+    html.dark .task-row.checked .checkbox-box {
+      color: #0B1210;
+    }
+
+    .task-row.checked.optional .checkbox-box {
+      background: var(--gold-500);
+      border-color: var(--gold-500);
+      color: #0B1210;
+    }
+
+    .task-row.excused .checkbox-box {
+      border-style: dashed;
+      border-color: var(--excuse-border);
+      color: var(--excuse-text);
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    .task-text-wrap {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .task-title {
+      margin: 0;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.4;
+    }
+
+    .task-row.checked .task-title {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .task-row.excused .task-title {
+      color: var(--excuse-text);
+    }
+
+    .task-note {
+      margin: 0.25rem 0 0;
+      font-size: 0.77rem;
+      color: var(--text-note);
+      line-height: 1.5;
+    }
+
+    /* Interactive Sub-Controls (Percentages + Goal & Qiyam Rak'ah Tiers) */
+    .task-sub-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem;
+      padding-right: 2.15rem;
+    }
+
+    .pct-chip {
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 0.26rem 0.6rem;
+      border-radius: 0.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      transition: all 0.16s ease;
+    }
+
+    .pct-chip:hover {
+      border-color: var(--emerald-500);
+      color: var(--emerald-700);
+    }
+
+    .pct-chip.active {
+      background: var(--emerald-600);
+      border-color: var(--emerald-600);
+      color: #FFFFFF;
+      font-weight: 800;
+    }
+
+    .goal-chip {
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 0.3rem 0.75rem;
+      border-radius: 0.65rem;
+      background: #DCFCE7;
+      border: 1.5px dashed #10B981;
+      color: #065F46;
+      transition: all 0.16s ease;
+    }
+
+    html.dark .goal-chip {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: #34D399;
+      color: #34D399;
+    }
+
+    .goal-chip:hover {
+      background: #BBF7D0;
+    }
+
+    html.dark .goal-chip:hover {
+      background: rgba(16, 185, 129, 0.25);
+    }
+
+    .goal-chip.has-goal {
+      background: #D1FAE5;
+      border-style: dashed;
+    }
+
+    html.dark .goal-chip.has-goal {
+      background: rgba(16, 185, 129, 0.22);
+    }
+
+    .rakah-chip {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.26rem 0.58rem;
+      border-radius: 0.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      transition: all 0.16s ease;
+    }
+
+    .rakah-chip:hover {
+      border-color: var(--gold-500);
+      color: var(--gold-600);
+    }
+
+    .rakah-chip.active {
+      background: var(--gold-500);
+      border-color: var(--gold-500);
+      color: #0B1210;
+      font-weight: 800;
+    }
+
+    .task-right-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-shrink: 0;
+    }
+
+    .btn-task-excuse {
+      font-size: 0.71rem;
+      font-weight: 700;
+      padding: 0.26rem 0.55rem;
+      border-radius: 0.45rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      transition: all 0.15s ease;
+    }
+
+    .btn-task-excuse:hover {
+      background: var(--excuse-bg);
+      border-color: var(--excuse-border);
+      color: var(--excuse-text);
+    }
+
+    .btn-task-excuse.active {
+      background: var(--excuse-bg);
+      border-color: var(--excuse-border);
+      color: var(--excuse-text);
+      font-weight: 800;
+    }
+
+    .done-tag {
+      flex-shrink: 0;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 0.18rem 0.5rem;
+      border-radius: 0.45rem;
+      background: rgba(30, 107, 82, 0.15);
+      color: var(--emerald-700);
+    }
+
+    .done-tag.optional {
+      background: rgba(197, 155, 39, 0.22);
+      color: var(--gold-600);
+    }
+
+    /* Reflection Box */
+    .reflection-wrap {
+      margin-top: 0.9rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .reflection-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.45rem;
+    }
+
+    .reflection-label {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--emerald-700);
+    }
+
+    html.dark .reflection-label {
+      color: var(--gold-400);
+    }
+
+    .reflection-saved {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--emerald-600);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .field-textarea, .field-input, .field-select {
+      width: 100%;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      padding: 0.65rem 0.8rem;
+      font-size: 0.86rem;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .field-textarea:focus, .field-input:focus, .field-select:focus {
+      border-color: var(--emerald-500);
+      box-shadow: 0 0 0 3px rgba(30, 107, 82, 0.15);
+    }
+
+    /* Personal Tasks & Buttons */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.55rem 0.95rem;
+      border-radius: var(--radius-md);
+      background: var(--emerald-600);
+      color: #FFFFFF;
+      font-size: 0.82rem;
+      font-weight: 800;
+      transition: opacity 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-dashed-gold {
+      margin-top: 0.65rem;
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      border-radius: var(--radius-md);
+      border: 1px dashed rgba(197, 155, 39, 0.6);
+      color: var(--gold-600);
+      font-size: 0.78rem;
+      font-weight: 800;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-dashed-gold:hover {
+      background: var(--gold-50);
+    }
+
+    .personal-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.75rem 0.85rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+    }
+
+    .personal-item.checked {
+      background: var(--emerald-50);
+      border-color: rgba(30, 107, 82, 0.28);
+    }
+
+    .personal-item.excused {
+      background: var(--excuse-bg);
+      border-color: var(--excuse-border);
+      opacity: 0.88;
+    }
+
+    .personal-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      padding: 0.35rem 0.45rem;
+      border-radius: 0.5rem;
+      font-size: 0.82rem;
+      transition: background-color 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-subtle-hover);
+    }
+
+    .icon-btn.danger {
+      color: var(--danger);
+    }
+
+    .icon-btn.danger:hover {
+      background: var(--danger-bg);
+    }
+
+    /* Share Bar */
+    .share-bar {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 0.95rem 1.1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .share-bar p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* ==================== 30-DAY OVERVIEW & HEATMAP ==================== */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+      gap: 0.85rem;
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .kpi-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-top: 0.45rem;
+    }
+
+    .kpi-val {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--emerald-600);
+    }
+
+    html.dark .kpi-val {
+      color: var(--emerald-700);
+    }
+
+    .kpi-val.gold {
+      color: var(--gold-600);
+    }
+
+    .kpi-sub {
+      margin: 0.45rem 0 0;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .heatmap-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .heatmap-legend {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .legend-swatch {
+      width: 0.85rem;
+      height: 0.85rem;
+      border-radius: 0.25rem;
+      border: 1px solid var(--border-color);
+    }
+
+    .heatmap-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .heatmap-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 820px) {
+      .heatmap-grid {
+        grid-template-columns: repeat(10, minmax(0, 1fr));
+      }
+    }
+
+    .heat-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0.55rem 0.3rem;
+      border-radius: var(--radius-lg);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      transition: transform 0.15s ease;
+    }
+
+    .heat-cell:hover {
+      transform: scale(1.04);
+    }
+
+    .heat-cell.lvl-1 {
+      background: rgba(30, 107, 82, 0.22);
+      border-color: rgba(30, 107, 82, 0.35);
+    }
+
+    .heat-cell.lvl-2 {
+      background: rgba(30, 107, 82, 0.72);
+      border-color: var(--emerald-500);
+      color: #FFFFFF;
+    }
+
+    .heat-cell.lvl-3 {
+      background: var(--emerald-600);
+      border-color: var(--emerald-600);
+      color: #FFFFFF;
+    }
+
+    /* ==================== MODALS & TOASTS ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      width: 100%;
+      max-width: 28rem;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      animation: slideUp 0.22s ease-out;
+    }
+
+    .modal-box.wide {
+      max-width: 48rem;
+    }
+
+    .modal-head {
+      padding: 0.95rem 1.2rem;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--emerald-700);
+    }
+
+    html.dark .modal-title {
+      color: var(--gold-400);
+    }
+
+    .modal-body {
+      padding: 1.15rem 1.2rem;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .modal-foot {
+      padding: 0.85rem 1.2rem;
+      background: var(--bg-subtle);
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 0.9rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.65rem;
+    }
+
+    @media (min-width: 600px) {
+      .grid-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .btn-secondary {
+      padding: 0.55rem 0.95rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .btn-danger {
+      padding: 0.55rem 0.95rem;
+      border-radius: var(--radius-md);
+      background: var(--danger);
+      color: #FFFFFF;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .backup-action-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-lg);
+      font-size: 0.86rem;
+      font-weight: 800;
+      margin-bottom: 0.65rem;
+    }
+
+    /* Admin Editor Items */
+    .admin-cat-card {
+      padding: 0.95rem;
+      border-radius: var(--radius-lg);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      margin-bottom: 0.9rem;
+    }
+
+    .admin-cat-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-bottom: 0.7rem;
+      margin-bottom: 0.7rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .admin-task-row {
+      padding: 0.6rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      margin-bottom: 0.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    /* Toast & Undo Container */
+    .toast-stack {
+      position: fixed;
+      bottom: 1.2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      width: 92%;
+      max-width: 26rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      pointer-events: none;
+    }
+
+    .toast-item {
+      pointer-events: auto;
+      padding: 0.7rem 0.95rem;
+      border-radius: var(--radius-lg);
+      background: #0D3125;
+      color: #FFFFFF;
+      border: 1px solid rgba(229, 190, 83, 0.35);
+      box-shadow: var(--shadow-md);
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      animation: slideUp 0.22s ease-out;
+    }
+
+    html.dark .toast-item {
+      background: var(--gold-500);
+      color: #0B1210;
+    }
+
+    .toast-item.error {
+      background: #DC2626;
+      color: #FFFFFF;
+      border-color: transparent;
+    }
+
+    .btn-undo {
+      padding: 0.28rem 0.65rem;
+      border-radius: 0.5rem;
+      background: #FFFFFF;
+      color: #0D3125;
+      font-size: 0.75rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* Footer */
+    .app-footer {
+      border-top: 1px solid var(--border-color);
+      padding-block: 1.25rem;
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    /* Animations */
+    @keyframes checkPop {
+      0% { transform: scale(0.82); }
+      55% { transform: scale(1.14); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#185742" />
+  <link rel="icon" type="image/png" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="زاد رجب" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+</head>
+<body>
+
+  <!-- Toast & Undo Notification Stack -->
+  <div id="toast-container" class="toast-stack"></div>
+
+  <!-- Admin Top Banner (Hidden by default; shown in Admin Mode) -->
+  <div id="admin-top-bar" class="admin-bar hidden">
+    <div class="container admin-bar-inner">
+      <div class="admin-badge-group">
+        <span class="admin-gear">⚙</span>
+        <span>وضع المشرف (Admin Mode)</span>
+      </div>
+      <div class="admin-actions">
+        <button type="button" onclick="openAdminModal()" class="btn-admin-dark">
+          تعديل الأقسام والملاحظات
+        </button>
+        <button type="button" onclick="downloadUpdatedIndexHtml()" class="btn-admin-light">
+          تنزيل index.html المحدّث
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pre-Rajab Notice Banner (Shown automatically if current date < Dec 10, 2026) -->
+  <div id="pre-rajab-banner" class="pre-rajab-banner hidden">
+    <div id="pre-rajab-text" class="container">
+      🌙 شهر رجب لم يبدأ بعد — يبدأ بإذن الله يوم الخميس ١٠ ديسمبر ٢٠٢٦ م (يمكنك التصفح والتجربة الآن)
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="app-header">
+    <svg class="header-pattern" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+      <defs>
+        <pattern id="rajab-geo" width="52" height="52" patternUnits="userSpaceOnUse">
+          <path d="M26 0 L32.5 19.5 L52 26 L32.5 32.5 L26 52 L19.5 32.5 L0 26 L19.5 19.5 Z" fill="none" stroke="#D9AD3B" stroke-width="1"/>
+          <circle cx="26" cy="26" r="6" fill="none" stroke="#D9AD3B" stroke-width="0.8"/>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#rajab-geo)"/>
+    </svg>
+
+    <div class="container header-content">
+      <!-- Top Bar -->
+      <div class="top-bar">
+        <div class="brand-tag">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 22v-9m0 0c-3.5 0-6-2.5-6-6 3.5 0 6 2.5 6 6zm0 0c3.5 0 6-2.5 6-6-3.5 0-6 2.5-6 6z"/>
+            </svg>
+          </span>
+          <span>رفيق الاستعداد الإيماني ١٤٤٨ هـ</span>
+        </div>
+
+        <div class="top-controls">
+          <span id="save-status" class="save-pill">تم الحفظ ✓</span>
+
+          <button type="button" onclick="openBackupModal()" class="glass-btn">
+            <svg width="15" height="15" fill="none" stroke="#E5BE53" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+            </svg>
+            <span>حفظ / استعادة</span>
+          </button>
+
+          <button type="button" onclick="toggleDarkMode()" aria-label="تبديل الوضع الليلي والنهاري" class="glass-btn">
+            <svg id="icon-sun" class="hidden" width="15" height="15" fill="none" stroke="#E5BE53" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+            </svg>
+            <svg id="icon-moon" width="15" height="15" fill="none" stroke="#E5BE53" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+            </svg>
+            <span id="theme-toggle-text">الوضع الليلي</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Editable Main Title & Subtitle -->
+      <div class="title-block">
+        <h1 id="header-app-title" onclick="handleSecretTitleTap()" class="app-title">
+          زاد رجب
+        </h1>
+        <p id="header-app-subtitle" class="app-subtitle">
+          شهر الزرع — رجب شهر الزرع، وشعبان شهر السقي، ورمضان شهر الحصاد (من الأقوال المتداولة)
+        </p>
+        <div class="user-greet-row">
+          <span id="user-greeting" class="user-greeting hidden"></span>
+          <button type="button" id="user-name-btn" onclick="openUserNameModal()" class="glass-btn user-name-btn"></button>
+        </div>
+      </div>
+
+      <!-- Progress Dashboard Card -->
+      <div class="dashboard-card">
+        <div class="dashboard-top">
+          <div>
+            <span class="dashboard-label">نسبة الإنجاز الأساسي لليوم</span>
+            <span id="dashboard-core-text" class="dashboard-count">أتممت ٠ من ٢٥ ورداً أساسياً</span>
+          </div>
+          <div class="dashboard-badges">
+            <span id="dashboard-excused-badge" class="excused-summary-badge hidden">🌿 معذور: ٠</span>
+            <span id="dashboard-bonus-badge" class="bonus-badge">✨ نقاط التميّز: ٠</span>
+            <span id="dashboard-percent-badge" class="percent-badge">٠٪</span>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div id="dashboard-progress-bar" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="nav-tabs">
+        <button type="button" id="tab-btn-daily" onclick="switchTab('daily')" class="nav-tab-btn active">
+          المتابعة اليومية
+        </button>
+        <button type="button" id="tab-btn-overview" onclick="switchTab('overview')" class="nav-tab-btn">
+          نظرة عامة (٣٠ يوماً)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="app-main container">
+
+    <!-- ==================== TAB 1: DAILY TRACKER ==================== -->
+    <section id="section-daily" class="stack-md">
+
+      <!-- 30-Day Navigation Bar -->
+      <div class="card">
+        <div class="day-nav-top">
+          <button type="button" id="btn-prev-day" onclick="changeDay(-1)" class="btn-day-arrow">
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+            </svg>
+            <span>السابق</span>
+          </button>
+
+          <div class="day-info-center">
+            <span id="current-day-title" class="day-hijri-title">١ رجب ١٤٤٨ هـ</span>
+            <span id="current-day-gregorian" class="day-gregorian-sub">الخميس ١٠ ديسمبر ٢٠٢٦ م</span>
+            <div id="current-day-special-tags" class="day-special-tags"></div>
+            <button type="button" onclick="jumpToCurrentCalendarDay()" class="link-jump-today">
+              العودة لليوم الحالي
+            </button>
+          </div>
+
+          <button type="button" id="btn-next-day" onclick="changeDay(1)" class="btn-day-arrow">
+            <span>التالي</span>
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Horizontal Scrollable Day Pills -->
+        <div id="days-pill-strip" class="days-strip"></div>
+      </div>
+
+      <!-- 100% Core Completion Banner -->
+      <div id="core-complete-banner" class="celebration-banner hidden">
+        <div class="celebration-info">
+          <span class="celebration-emoji">🌱</span>
+          <div>
+            <p class="celebration-title">تقبّل الله! أتممت أورادك الأساسية اليوم بنسبة ١٠٠٪</p>
+            <p class="celebration-sub">بارك الله في غرسك، ويمكنك الاستزادة من أعمال البر وقيام الليل لنيل نقاط تميّز إضافية.</p>
+          </div>
+        </div>
+        <button type="button" onclick="shareDailyProgress()" class="btn-gold">
+          مشاركة الإنجاز
+        </button>
+      </div>
+
+      <!-- Default & Seasonal Categories Container -->
+      <div id="categories-list-container" class="stack-md"></div>
+
+      <!-- Dedicated User Personal Tasks Card -->
+      <div class="card card-personal">
+        <div class="cat-header">
+          <div>
+            <h3 class="cat-title">مهامي وأورادي الخاصة</h3>
+            <p class="task-note">أضف أورادك الشخصية الخاصة بك وتُحفظ في جدولك تلقائياً</p>
+          </div>
+          <button type="button" onclick="openPersonalTaskModal()" class="btn-primary">
+            + إضافة مهمة خاصة بي
+          </button>
+        </div>
+        <div id="personal-tasks-list" class="tasks-list"></div>
+      </div>
+
+      <!-- Bottom Share Summary Bar -->
+      <div class="share-bar">
+        <p>شارك ملخص إنجازك اليومي على واتساب أو تليجرام لتشجيع صحابك وأهلك:</p>
+        <button type="button" onclick="shareDailyProgress()" class="btn-primary">
+          <svg width="16" height="16" fill="none" stroke="#E5BE53" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2"/>
+          </svg>
+          <span>مشاركة / نسخ ملخص اليوم</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: 30-DAY OVERVIEW ==================== -->
+    <section id="section-overview" class="stack-md hidden">
+
+      <!-- KPI Cards -->
+      <div class="kpi-grid">
+        <div class="card">
+          <span class="kpi-label">أيام أتممتها بنسبة ١٠٠٪</span>
+          <div class="kpi-row">
+            <span id="overview-perfect-days" class="kpi-val">٠</span>
+            <span class="kpi-label">من ٣٠ يوماً</span>
+          </div>
+          <p class="kpi-sub">إتمام جميع الأوراد الأساسية في اليوم</p>
+        </div>
+
+        <div class="card">
+          <span class="kpi-label">أطول سلسلة التزام متتالية</span>
+          <div class="kpi-row">
+            <span id="overview-best-streak" class="kpi-val">٠ أيام</span>
+            <span style="font-size:1.25rem;">🔥</span>
+          </div>
+          <p class="kpi-sub">أيام متتالية بإنجاز ٥٠٪ فأكثر (لا تنكسر بأيام المستقبل)</p>
+        </div>
+
+        <div class="card">
+          <span class="kpi-label">إجمالي نقاط التميّز (البر والقيام)</span>
+          <div class="kpi-row">
+            <span id="overview-bonus-total" class="kpi-val gold">٠</span>
+            <span style="font-size:1.25rem;">✨</span>
+          </div>
+          <p class="kpi-sub">مجموع أعمال البر ومستويات قيام الليل الإضافية في الشهر</p>
+        </div>
+      </div>
+
+      <!-- 30-Day Heatmap Grid -->
+      <div class="card">
+        <div class="heatmap-header">
+          <div>
+            <h2 class="cat-title">خريطة غرس رجب (٣٠ يوماً)</h2>
+            <p class="task-note">تُعرض النسبة المئوية داخل كل يوم — اضغط على أي يوم للانتقال إلى مهامه</p>
+          </div>
+          <div class="heatmap-legend">
+            <span>٠٪</span>
+            <span class="legend-swatch" style="background: var(--bg-subtle);"></span>
+            <span class="legend-swatch" style="background: rgba(30, 107, 82, 0.25);"></span>
+            <span class="legend-swatch" style="background: rgba(30, 107, 82, 0.72);"></span>
+            <span class="legend-swatch" style="background: var(--emerald-600);"></span>
+            <span>١٠٠٪</span>
+          </div>
+        </div>
+        <div id="overview-heatmap-grid" class="heatmap-grid"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="app-footer container">
+    <p>تُحفظ إنجازاتك ومهامك الخاصة تلقائياً على جهازك • يمكنك نقل تقدمك لأي جهاز عبر زر "حفظ / استعادة".</p>
+  </footer>
+
+  <!-- ==================== MODAL: SET PERSONAL DAILY GOAL (QURAN / BOOK) ==================== -->
+  <div id="goal-modal" class="modal-backdrop hidden">
+    <div class="modal-box" style="max-width: 24rem;">
+      <div class="modal-head">
+        <h3 id="goal-modal-heading" class="modal-title">🎯 تحديد هدفي اليومي</h3>
+        <button type="button" onclick="closeGoalModal()" class="icon-btn" aria-label="إغلاق">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="goal-modal-task-id" value="" />
+        <p id="goal-modal-desc" class="task-note" style="margin-bottom:0.85rem;">
+          حدّد مقدار وردك اليومي ليظهر تلقائياً على أزرار النسب (٢٥٪، ٥٠٪، ٧٥٪، ١٠٠٪).
+        </p>
+        <div class="grid-2">
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="goal-modal-amount" class="form-label">المقدار اليومي *</label>
+            <input id="goal-modal-amount" type="number" min="1" max="500" step="1" placeholder="مثال: 10" class="field-input" />
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="goal-modal-unit" class="form-label">الوحدة</label>
+            <select id="goal-modal-unit" class="field-select"></select>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot" style="justify-content: space-between;">
+        <button type="button" id="goal-modal-clear" onclick="clearTaskGoal()" class="btn-secondary" style="color: var(--danger);">إزالة الهدف</button>
+        <div style="display:flex; gap:0.5rem;">
+          <button type="button" onclick="closeGoalModal()" class="btn-secondary">إلغاء</button>
+          <button type="button" onclick="saveTaskGoal()" class="btn-primary">حفظ الهدف</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 1: ADD / EDIT PERSONAL USER TASK ==================== -->
+  <div id="personal-task-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="personal-modal-heading" class="modal-title">إضافة مهمة خاصة بي</h3>
+        <button type="button" onclick="closePersonalTaskModal()" class="icon-btn" aria-label="إغلاق">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="personal-task-edit-id" value="" />
+        <div class="form-group">
+          <label for="personal-task-title" class="form-label">اسم المهمة أو الورد *</label>
+          <input id="personal-task-title" type="text" maxlength="160" placeholder="مثال: حفظ وجه من سورة البقرة / صدقة جارية" class="field-input" />
+        </div>
+        <div class="form-group">
+          <label for="personal-task-note" class="form-label">ملاحظة خفيفة (اختياري)</label>
+          <input id="personal-task-note" type="text" maxlength="400" placeholder="مثال: بعد صلاة الفجر مباشرة" class="field-input" />
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label for="personal-task-type" class="form-label">تصنيف المهمة في الحساب</label>
+          <select id="personal-task-type" class="field-select">
+            <option value="core">أساسي (يُحسب ضمن نسبة الـ ١٠٠٪ اليومية)</option>
+            <option value="optional">إضافي / أعمال بر (يُحسب كـ نقاط تميّز ✨)</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" onclick="closePersonalTaskModal()" class="btn-secondary">إلغاء</button>
+        <button type="button" onclick="savePersonalTask()" class="btn-primary">حفظ المهمة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: USER NAME ==================== -->
+  <div id="user-name-modal" class="modal-backdrop hidden">
+    <div class="modal-box" style="max-width: 24rem;">
+      <div class="modal-head">
+        <h3 class="modal-title">👤 اسمك</h3>
+        <button type="button" onclick="closeUserNameModal()" class="icon-btn" aria-label="إغلاق">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group" style="margin-bottom:0;">
+          <label for="user-name-input" class="form-label">اكتب اسمك ليظهر لك الترحيب ويساعدك على تمييز متصفحك</label>
+          <input id="user-name-input" type="text" maxlength="40" autocomplete="off" placeholder="مثال: هشام" class="field-input" onkeydown="if(event.key==='Enter'){event.preventDefault();saveUserName();}" />
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" id="user-name-clear" onclick="clearUserName()" class="btn-danger hidden">إزالة الاسم</button>
+        <button type="button" onclick="closeUserNameModal()" class="btn-secondary">إلغاء</button>
+        <button type="button" onclick="saveUserName()" class="btn-primary">حفظ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: BACKUP & RESTORE (EXPORT / IMPORT JSON) ==================== -->
+  <div id="backup-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="modal-title">حفظ واستعادة البيانات</h3>
+        <button type="button" onclick="closeBackupModal()" class="icon-btn" aria-label="إغلاق">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="task-note" style="margin-bottom:1rem; padding:0.75rem; background:var(--bg-subtle); border-radius:var(--radius-md); border:1px solid var(--border-color);">
+          يتم حفظ إنجازاتك ومهامك الخاصة تلقائياً على هذا المتصفح. لنقل بياناتك إلى جهاز آخر، نزّل ملف النسخة الاحتياطية ثم ارفعه في الجهاز الجديد.
+        </p>
+
+        <button type="button" onclick="exportBackupFile()" class="backup-action-btn" style="background:var(--emerald-600); color:#FFFFFF;">
+          <span>تصدير نسخة احتياطية (Download JSON)</span>
+          <span>⬇️</span>
+        </button>
+
+        <label class="backup-action-btn" style="background:var(--bg-subtle); border:1px solid var(--border-color); cursor:pointer;">
+          <span>استيراد بيانات (Import JSON)</span>
+          <span>⬆️</span>
+          <input id="import-file-input" type="file" accept=".json,application/json" onchange="handleImportFileSelection(event)" class="hidden" />
+        </label>
+
+        <button type="button" id="btn-restore-pre-import" onclick="restorePreImportBackup()" class="backup-action-btn hidden" style="background:#FEF3C7; color:#92400E; border:1px solid #F59E0B;">
+          <span>↩ استرجاع النسخة السابقة قبل الاستيراد</span>
+          <span>🔄</span>
+        </button>
+
+        <button type="button" onclick="resetAllUserData()" class="backup-action-btn" style="background:var(--danger-bg); color:var(--danger); border:1px solid var(--danger);">
+          <span>مسح كل بياناتي والبدء من جديد</span>
+          <span>🗑️</span>
+        </button>
+
+        <button type="button" onclick="copyCleanShareLink()" class="backup-action-btn" style="border:1px dashed rgba(30,107,82,0.45); color:var(--emerald-700); margin-bottom:0;">
+          <span>نسخ رابط الصفحة النظيف للمشاركة</span>
+          <span>🔗</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: IN-APP CONFIRMATION DIALOG ==================== -->
+  <div id="confirm-modal" class="modal-backdrop hidden" style="z-index: 55;">
+    <div class="modal-box" style="max-width: 24rem;">
+      <div class="modal-head">
+        <h3 id="confirm-modal-title" class="modal-title">تأكيد الإجراء</h3>
+      </div>
+      <div class="modal-body">
+        <p id="confirm-modal-message" style="margin:0; font-size:0.88rem; line-height:1.6;"></p>
+      </div>
+      <div class="modal-foot">
+        <button type="button" id="confirm-modal-cancel" class="btn-secondary">إلغاء</button>
+        <button type="button" id="confirm-modal-ok" class="btn-danger">تأكيد</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 4: SECRET ADMIN PASSCODE (5-TAP ON MOBILE) ==================== -->
+  <div id="admin-passcode-modal" class="modal-backdrop hidden">
+    <div class="modal-box" style="max-width: 22rem;">
+      <div class="modal-head">
+        <h3 class="modal-title">🔐 دخول وضع المشرف</h3>
+        <button type="button" onclick="closeAdminPasscodeModal()" class="icon-btn" aria-label="إغلاق">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="task-note" style="margin-bottom:0.85rem;">أدخل رمز المشرف لفتح أدوات تعديل الهيكل والملاحظات</p>
+        <input id="admin-passcode-input" type="password" placeholder="أدخل الرمز السري" class="field-input" style="text-align:center; font-weight:800; letter-spacing:0.12em;" />
+      </div>
+      <div class="modal-foot">
+        <button type="button" onclick="closeAdminPasscodeModal()" class="btn-secondary">إلغاء</button>
+        <button type="button" onclick="verifyAdminPasscode()" class="btn-gold">دخول</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 5: ADMIN VISUAL EDITOR ==================== -->
+  <div id="admin-editor-modal" class="modal-backdrop hidden">
+    <div class="modal-box wide">
+      <div class="modal-head">
+        <div>
+          <h3 class="modal-title">لوحة إدارة الأقسام والأوراد والملاحظات</h3>
+          <p class="task-note" style="margin:0;">عدّل الأقسام أو أضف ملاحظات شفافة تحت أي ورد، ثم نزّل index.html المحدّث</p>
+        </div>
+        <button type="button" onclick="closeAdminModal()" class="icon-btn" aria-label="إغلاق">✕</button>
+      </div>
+
+      <div class="modal-body stack-md">
+        <!-- 1. App Title, Subtitle & Rajab Start Date -->
+        <div class="admin-cat-card" style="margin-bottom:0;">
+          <h4 class="cat-title" style="font-size:0.92rem; margin-bottom:0.65rem;">١. الإعدادات العامة وتاريخ بداية شهر رجب</h4>
+          <div class="grid-2" style="margin-bottom:0.65rem;">
+            <div>
+              <label for="admin-edit-title" class="form-label">اسم التطبيق</label>
+              <input id="admin-edit-title" type="text" onchange="syncAdminMeta()" class="field-input" />
+            </div>
+            <div>
+              <label for="admin-edit-start-date" class="form-label">تاريخ ١ رجب (ميلادي)</label>
+              <input id="admin-edit-start-date" type="date" onchange="syncAdminMeta()" class="field-input" />
+            </div>
+          </div>
+          <div>
+            <label for="admin-edit-subtitle" class="form-label">الشعار الفرعي</label>
+            <input id="admin-edit-subtitle" type="text" onchange="syncAdminMeta()" class="field-input" />
+          </div>
+        </div>
+
+        <!-- 1b. Change admin passcode -->
+        <div class="admin-cat-card" style="margin-bottom:0;">
+          <h4 class="cat-title" style="font-size:0.92rem; margin-bottom:0.65rem;">تغيير رمز المشرف</h4>
+          <div style="display:flex; gap:0.5rem;">
+            <input id="admin-new-passcode" type="text" autocomplete="off" placeholder="رمز جديد (١٠ أحرف فأكثر)" class="field-input" style="flex:1;" />
+            <button type="button" onclick="adminChangePasscode()" class="btn-primary">تغيير</button>
+          </div>
+          <p class="task-note" style="margin:0.5rem 0 0;">يُحفظ الرمز مُشفّراً (hash) ويُطبَّق بعد تنزيل index.html المحدّث ورفعه. هذا إخفاء وليس حماية قوية.</p>
+        </div>
+
+        <!-- 2. Add New Major Category -->
+        <div class="admin-cat-card" style="margin-bottom:0; background:var(--emerald-50); border-color:rgba(30,107,82,0.3);">
+          <h4 class="cat-title" style="font-size:0.92rem; margin-bottom:0.65rem;">٢. إضافة قسم رئيسي جديد</h4>
+          <div class="grid-2" style="margin-bottom:0.55rem;">
+            <input id="admin-new-cat-name" type="text" placeholder="اسم القسم الجديد" class="field-input" />
+            <input id="admin-new-cat-badge" type="text" placeholder="وصف بجانب العنوان (اختياري)" class="field-input" />
+          </div>
+          <div style="display:flex; gap:0.5rem;">
+            <select id="admin-new-cat-kind" class="field-select" style="flex:1;">
+              <option value="core">أساسي (يُحسب في نسبة الـ ١٠٠٪)</option>
+              <option value="optional">اختياري (يُحسب كـ نقاط تميّز ✨)</option>
+            </select>
+            <button type="button" onclick="adminAddMajorCategory()" class="btn-primary">+ إضافة القسم</button>
+          </div>
+        </div>
+
+        <!-- 3. Existing Categories & Tasks Editor -->
+        <div>
+          <h4 class="cat-title" style="font-size:0.92rem; margin-bottom:0.65rem;">٣. الأقسام الحالية والأوراد والملاحظات الشفافة بداخلها</h4>
+          <div id="admin-categories-editor-list"></div>
+        </div>
+      </div>
+
+      <div class="modal-foot" style="justify-content:space-between;">
+        <span class="task-note" style="margin:0;">تُحفظ المعرّفات (IDs) القديمة تلقائياً لعدم ضياع إنجازات المستخدمين.</span>
+        <button type="button" onclick="downloadUpdatedIndexHtml()" class="btn-gold">
+          تنزيل ملف index.html المحدّث
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Pristine copy of the page taken before any rendering; used as export template when fetch() is unavailable (file://).
+    const PRISTINE_HTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+
+    /*__CONFIG_START__*/
+    const APP_CONFIG = {
+      appTitle: "زاد رجب",
+      appSubtitle: "شهر الزرع — رجب شهر الزرع، وشعبان شهر السقي، ورمضان شهر الحصاد (من الأقوال المتداولة)",
+      adminSalt: "bee9faf721e10512",
+      adminHash: "a6391eab4f411441529c813729b00263d0275ff248ab9adf12e1aa9ff1119fc8",
+      rajabStartYear: 2026,
+      rajabStartMonth: 12,
+      rajabStartDay: 10
+    };
+
+    const DEFAULT_CONFIG = [
+      {
+        id: "cat_prayers",
+        title: "الصلوات الخمس",
+        headerNote: "",
+        type: "core",
+        schedule: "all",
+        allowExcuse: false,
+        tasks: [
+          { id: "p_fajr", title: "صلاة الفجر", note: "في وقتها / جماعة", since: 1 },
+          {
+            id: "p_dhuhr",
+            title: "صلاة الظهر",
+            note: "في وقتها / جماعة",
+            fridayTitle: "صلاة الجمعة",
+            fridayNote: "التبكير إليها والإنصات للخطبة",
+            since: 1
+          },
+          { id: "p_asr", title: "صلاة العصر", note: "في وقتها / جماعة", since: 1 },
+          { id: "p_maghrib", title: "صلاة المغرب", note: "في وقتها / جماعة", since: 1 },
+          { id: "p_isha", title: "صلاة العشاء", note: "في وقتها / جماعة", since: 1 }
+        ]
+      },
+      {
+        id: "cat_friday_sunnah",
+        title: "سنن يوم الجمعة",
+        headerNote: "خاصة بيوم الجمعة",
+        type: "core",
+        schedule: "friday",
+        allowExcuse: true,
+        tasks: [
+          { id: "fri_ghusl", title: "الغُسل والتطيّب ولبس أحسن الثياب", note: "", since: 1 },
+          { id: "fri_early", title: "التبكير إلى المسجد", note: "", since: 1 },
+          { id: "fri_kahf", title: "قراءة سورة الكهف", note: "", since: 1 },
+          { id: "fri_salawat", title: "الإكثار من الصلاة على النبي ﷺ", note: "", since: 1 },
+          { id: "fri_dua", title: "تحرّي ساعة الإجابة في الدعاء", note: "خاصة آخر ساعة بعد العصر", since: 1 },
+          { id: "fri_after_prayer", title: "السنة بعد صلاة الجمعة", note: "ركعتان أو أربع ركعات بعد الصلاة", since: 1 }
+        ]
+      },
+      {
+        id: "cat_fasting",
+        title: "صيام التطوع",
+        headerNote: "الإثنين والخميس والأيام البيض",
+        type: "core",
+        schedule: "fasting",
+        allowExcuse: true,
+        tasks: [
+          { id: "fast_day", title: "صيام اليوم (تطوع)", note: "", dynamicFastingNote: true, since: 1 },
+          { id: "fast_suhoor_iftar", title: "السحور والدعاء عند الإفطار", note: "«تسحّروا فإن في السحور بركة»", since: 1 }
+        ]
+      },
+      {
+        id: "cat_rawatib",
+        title: "السنن الرواتب",
+        headerNote: "(بيتاً في الجنة)",
+        type: "core",
+        schedule: "all",
+        allowExcuse: true,
+        tasks: [
+          { id: "r_fajr_pre", title: "سنتان قبل الفجر", note: "خير من الدنيا وما فيها", since: 1 },
+          { id: "r_dhuhr_pre", title: "أربع ركعات قبل الظهر", note: "", hideOnFriday: true, since: 1 },
+          { id: "r_dhuhr_post", title: "ركعتان بعد الظهر", note: "أو أربع", hideOnFriday: true, since: 1 },
+          { id: "r_maghrib_post", title: "ركعتان بعد المغرب", note: "", since: 1 },
+          { id: "r_isha_post", title: "ركعتان بعد العشاء", note: "", since: 1 }
+        ]
+      },
+      {
+        id: "cat_nawafil",
+        title: "النوافل وقيام الليل",
+        headerNote: "",
+        type: "core",
+        schedule: "all",
+        allowExcuse: true,
+        tasks: [
+          {
+            id: "n_duha",
+            title: "صلاة الضحى",
+            note: "«يُصبح على كل سُلامى من أحدكم صدقة... ويُجزئ عن ذلك ركعتان يركعهما من الضحى»",
+            since: 1
+          },
+          {
+            id: "n_qiyam",
+            title: "قيام الليل",
+            note: "على الأقل ركعتين — «من قامَ بعشرِ آياتٍ لم يُكتب منَ الغافلينَ، ومن قامَ بمائةِ آيةٍ كتبَ منَ القانتينَ، ومن قامَ بألفِ آيةٍ كتبَ منَ المقنطرينَ»",
+            since: 1
+          },
+          {
+            id: "n_witr",
+            title: "صلاة الوتر",
+            note: "«إن الله وتر يحب الوتر فأوتروا يا أهل القرآن»",
+            since: 1
+          }
+        ]
+      },
+      {
+        id: "cat_quran",
+        title: "القرآن الكريم",
+        headerNote: "",
+        type: "core",
+        schedule: "all",
+        allowExcuse: true,
+        tasks: [
+          { id: "q_tilawah", title: "ورد القرآن تلاوة", note: "قدر المستطاع", since: 1 },
+          { id: "q_listen", title: "ورد القرآن استماع", note: "خمس دقائق على الأقل", since: 1 },
+          { id: "q_tadabbur", title: "ورد التفسير والتدبر", note: "نصف صفحة على الأقل", since: 1 }
+        ]
+      },
+      {
+        id: "cat_adhkar",
+        title: "الأذكار والباقيات الصالحات",
+        headerNote: "",
+        type: "core",
+        schedule: "all",
+        allowExcuse: true,
+        tasks: [
+          { id: "a_wake", title: "أذكار الاستيقاظ", note: "", since: 1 },
+          { id: "a_morning_evening", title: "أذكار الصباح والمساء", note: "", since: 1 },
+          { id: "a_after_prayer", title: "الأذكار بعد كل صلاة", note: "", since: 1 },
+          {
+            id: "a_baqiyat",
+            title: "الباقيات الصالحات",
+            note: "سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر",
+            since: 1
+          },
+          { id: "a_sleep", title: "أذكار النوم", note: "", since: 1 }
+        ]
+      },
+      {
+        id: "cat_ilm",
+        title: "طلب العلم",
+        headerNote: "",
+        type: "core",
+        schedule: "all",
+        allowExcuse: true,
+        tasks: [
+          { id: "i_lesson", title: "سماع درس علمي", note: "", since: 1 },
+          { id: "i_book", title: "قراءة ورد من كتاب", note: "", since: 1 }
+        ]
+      },
+      {
+        id: "cat_dua_muhasaba",
+        title: "الدعاء ومحاسبة النفس",
+        headerNote: "",
+        type: "core",
+        schedule: "all",
+        allowExcuse: true,
+        hasReflectionBox: true,
+        tasks: [
+          { id: "d_dua", title: "ورد الدعاء", note: "لنفسك ولأهلك وللمسلمين", since: 1 },
+          { id: "d_muhasaba", title: "وقفة محاسبة النفس قبل النوم", note: "", since: 1 }
+        ]
+      },
+      {
+        id: "cat_birr",
+        title: "أعمال البر",
+        headerNote: "",
+        type: "optional",
+        schedule: "all",
+        allowExcuse: false,
+        tasks: [
+          { id: "b_parents", title: "بر الوالدين", note: "", since: 1 },
+          { id: "b_rahim", title: "صلة الرحم", note: "", since: 1 },
+          { id: "b_sadaqah", title: "الصدقة", note: "", since: 1 },
+          { id: "b_sick", title: "زيارة مريض", note: "", since: 1 },
+          { id: "b_hawaij", title: "قضاء الحوائج", note: "", since: 1 },
+          { id: "b_nafa", title: "نفع الناس", note: "", since: 1 }
+        ]
+      }
+    ];
+    /*__CONFIG_END__*/
+
+    // ==================== SPECIALIZED INTERACTIVE TASK CONFIGS ====================
+    const PARTIAL_GOAL_TASKS = {
+      q_tilawah: {
+        modalTitle: '🎯 تحديد هدفي في تلاوة القرآن',
+        desc: 'حدّد وردك اليومي من القرآن ليظهر تلقائياً على أزرار النسب (٢٥٪، ٥٠٪، ٧٥٪، ١٠٠٪).',
+        units: [
+          { key: 'صفحة', singular: 'صفحة', dual: 'صفحتان', plural: 'صفحات' },
+          { key: 'ربع', singular: 'ربع', dual: 'ربعان', plural: 'أرباع' },
+          { key: 'جزء', singular: 'جزء', dual: 'جزءان', plural: 'أجزاء' }
+        ]
+      },
+      i_book: {
+        modalTitle: '🎯 تحديد هدفي في قراءة الكتاب',
+        desc: 'حدّد وردك اليومي من القراءة ليظهر تلقائياً على أزرار النسب (٢٥٪، ٥٠٪، ٧٥٪، ١٠٠٪).',
+        units: [
+          { key: 'صفحة', singular: 'صفحة', dual: 'صفحتان', plural: 'صفحات' },
+          { key: 'دقيقة', singular: 'دقيقة', dual: 'دقيقتان', plural: 'دقائق' }
+        ]
+      }
+    };
+
+    const QIYAM_TIERS = [
+      { rakahs: '4', label: '٤ ركعات', bonus: 1 },
+      { rakahs: '6', label: '٦ ركعات', bonus: 2 },
+      { rakahs: '8', label: '٨ ركعات', bonus: 3 },
+      { rakahs: '10', label: '١٠ ركعات', bonus: 4 },
+      { rakahs: '10+', label: '١٠+ ركعات', bonus: 5 }
+    ];
+
+    const VALID_QIYAM_MAP = { '4': 1, '6': 2, '8': 3, '10': 4, '10+': 5 };
+
+    function getTaskCompletionValue(dayMap, taskId) {
+      if (!dayMap) return 0;
+      const val = dayMap[taskId];
+      if (val === true || val === 1) return 1;
+      if (val === 0.25 || val === 0.5 || val === 0.75) return val;
+      return 0;
+    }
+
+    function formatArabicQuantity(amount, unitKey, taskId) {
+      const cfg = PARTIAL_GOAL_TASKS[taskId];
+      const unitObj = cfg && cfg.units.find(u => u.key === unitKey);
+      const rounded = Math.round(amount * 10) / 10;
+      const numStr = toArabicNumbers(rounded);
+      if (!unitObj) return `${numStr} ${unitKey}`;
+      if (rounded === 1) return unitObj.singular;
+      if (rounded === 2) return unitObj.dual;
+      if (rounded >= 3 && rounded <= 10 && Number.isInteger(rounded)) {
+        return `${numStr} ${unitObj.plural}`;
+      }
+      return `${numStr} ${unitObj.singular}`;
+    }
+
+    // ==================== ADMIN PASSCODE (HASHED - obscurity, not real security) ====================
+    const ADMIN_HASH_ITERATIONS = 2000;
+    const sha256Hex = (function () {
+      const K = [], H0 = [];
+      let n = 2, c = 0;
+      while (c < 64) {
+        let p = true;
+        for (let d = 2; d * d <= n; d++) { if (n % d === 0) { p = false; break; } }
+        if (p) {
+          if (c < 8) H0[c] = (Math.pow(n, 0.5) % 1) * 4294967296 | 0;
+          K[c] = (Math.pow(n, 1 / 3) % 1) * 4294967296 | 0;
+          c++;
+        }
+        n++;
+      }
+      const rotr = (x, r) => (x >>> r) | (x << (32 - r));
+      return function (str) {
+        const bytes = new TextEncoder().encode(str);
+        const l = bytes.length;
+        const total = ((l + 9 + 63) >> 6) << 6;
+        const buf = new Uint8Array(total);
+        buf.set(bytes);
+        buf[l] = 0x80;
+        const dv = new DataView(buf.buffer);
+        dv.setUint32(total - 4, (l * 8) >>> 0);
+        dv.setUint32(total - 8, Math.floor((l * 8) / 4294967296));
+        const H = H0.slice();
+        const w = new Int32Array(64);
+        for (let o = 0; o < total; o += 64) {
+          for (let i = 0; i < 16; i++) w[i] = dv.getInt32(o + i * 4);
+          for (let i = 16; i < 64; i++) {
+            const a = w[i - 15], b = w[i - 2];
+            const s0 = rotr(a, 7) ^ rotr(a, 18) ^ (a >>> 3);
+            const s1 = rotr(b, 17) ^ rotr(b, 19) ^ (b >>> 10);
+            w[i] = (w[i - 16] + s0 + w[i - 7] + s1) | 0;
+          }
+          let a = H[0], b = H[1], cc = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+          for (let i = 0; i < 64; i++) {
+            const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+            const ch = (e & f) ^ (~e & g);
+            const t1 = (h + S1 + ch + K[i] + w[i]) | 0;
+            const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+            const maj = (a & b) ^ (a & cc) ^ (b & cc);
+            const t2 = (S0 + maj) | 0;
+            h = g; g = f; f = e; e = (d + t1) | 0; d = cc; cc = b; b = a; a = (t1 + t2) | 0;
+          }
+          H[0] = (H[0] + a) | 0; H[1] = (H[1] + b) | 0; H[2] = (H[2] + cc) | 0; H[3] = (H[3] + d) | 0;
+          H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
+        }
+        return H.map(x => (x >>> 0).toString(16).padStart(8, '0')).join('');
+      };
+    })();
+
+    function computeAdminHash(pass, salt) {
+      let h = sha256Hex(salt + '|' + pass);
+      for (let i = 0; i < ADMIN_HASH_ITERATIONS; i++) h = sha256Hex(h + salt);
+      return h;
+    }
+
+    function checkAdminPasscode(pass) {
+      if (typeof pass !== 'string' || pass.length === 0 || pass.length > 128) return false;
+      if (!APP_CONFIG.adminSalt || !APP_CONFIG.adminHash) return false;
+      return computeAdminHash(pass, APP_CONFIG.adminSalt) === APP_CONFIG.adminHash;
+    }
+
+    // Immutable set of obligatory prayer IDs that can NEVER be excused
+    const NON_EXCUSABLE_TASK_IDS = new Set(['p_fajr', 'p_dhuhr', 'p_asr', 'p_maghrib', 'p_isha']);
+
+    function canTaskBeExcused(cat, taskId) {
+      if (NON_EXCUSABLE_TASK_IDS.has(taskId)) return false;
+      if (cat && (cat.id === 'cat_prayers' || cat.allowExcuse === false || cat.type === 'optional')) return false;
+      return true;
+    }
+
+    // ==================== HIJRI - GREGORIAN CALENDAR ENGINE ====================
+    const ARABIC_WEEKDAYS = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+    const ARABIC_GREG_MONTHS = [
+      'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
+      'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'
+    ];
+
+    function getRajabDayMeta(rajabDay) {
+      const baseDate = new Date(
+        editableConfig.rajabStartYear,
+        editableConfig.rajabStartMonth - 1,
+        editableConfig.rajabStartDay,
+        12, 0, 0
+      );
+      baseDate.setDate(baseDate.getDate() + (rajabDay - 1));
+
+      const weekdayIndex = baseDate.getDay();
+      const weekdayName = ARABIC_WEEKDAYS[weekdayIndex];
+      const gregDay = baseDate.getDate();
+      const gregMonth = ARABIC_GREG_MONTHS[baseDate.getMonth()];
+      const gregYear = baseDate.getFullYear();
+
+      const isFriday = weekdayIndex === 5;
+      const isMonday = weekdayIndex === 1;
+      const isThursday = weekdayIndex === 4;
+      const isWhiteDay = (rajabDay === 13 || rajabDay === 14 || rajabDay === 15);
+      const isFastingDay = isMonday || isThursday || isWhiteDay;
+
+      let fastingReason = '';
+      if (isThursday && isWhiteDay) {
+        fastingReason = 'صيام يوم الخميس وثالث الأيام البيض (١٥ رجب)';
+      } else if (isWhiteDay) {
+        fastingReason = `صيام الأيام البيض (${toArabicNumbers(rajabDay)} رجب)`;
+      } else if (isThursday) {
+        fastingReason = 'صيام يوم الخميس (تُعرض فيه الأعمال)';
+      } else if (isMonday) {
+        fastingReason = 'صيام يوم الإثنين (تُعرض فيه الأعمال)';
+      }
+
+      return {
+        rajabDay,
+        weekdayIndex,
+        weekdayName,
+        gregorianText: `${weekdayName} ${toArabicNumbers(gregDay)} ${gregMonth} ${toArabicNumbers(gregYear)} م`,
+        shortGregorian: `${toArabicNumbers(gregDay)} ${gregMonth}`,
+        isFriday,
+        isFastingDay,
+        fastingReason
+      };
+    }
+
+    function detectTodayRajabDay() {
+      const now = new Date();
+      const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 12, 0, 0);
+      const startMid = new Date(
+        editableConfig.rajabStartYear,
+        editableConfig.rajabStartMonth - 1,
+        editableConfig.rajabStartDay,
+        12, 0, 0
+      );
+      const diffDays = Math.round((todayMid - startMid) / (1000 * 60 * 60 * 24));
+      if (diffDays < 0) {
+        return { isBeforeRajab: true, isAfterRajab: false, day: 1, currentCalendarDay: 0 };
+      }
+      if (diffDays >= 30) {
+        return { isBeforeRajab: false, isAfterRajab: true, day: 30, currentCalendarDay: 31 };
+      }
+      return { isBeforeRajab: false, isAfterRajab: false, day: diffDays + 1, currentCalendarDay: diffDays + 1 };
+    }
+
+    // ==================== STATE, STORAGE & SCHEMA MIGRATION ====================
+    const USER_STORAGE_KEY = 'zad_rajab_state_v5';
+    const LEGACY_STORAGE_KEYS = ['zad_rajab_state_v4', 'zad_rajab_state_v3', 'zad_rajab_state_v2', 'zad_rajab_state_v1'];
+    const PRE_IMPORT_BACKUP_KEY = 'zad_rajab_pre_import_backup';
+    const CORRUPT_BACKUP_KEY = 'zad_rajab_corrupt_backup';
+    const THEME_STORAGE_KEY = 'zad_rajab_theme_v3';
+    const USER_SCHEMA_VERSION = 5;
+
+    let isAdmin = false;
+    let editableConfig = JSON.parse(JSON.stringify(APP_CONFIG));
+    let editableCategories = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+    let blockStorageWrites = false;
+
+    let userState = {
+      schemaVersion: USER_SCHEMA_VERSION,
+      selectedDay: 1,
+      completed: {},     // { "1": { "p_fajr": true, "q_tilawah": 0.5, ... }, ... }
+      excused: {},       // { "1": { "fast_day": true, ... }, ... } (NEVER contains obligatory prayers)
+      notes: {},         // { "1": "reflection text", ... }
+      customTasks: [],   // [{ id: "custom_123", title: "...", note: "...", type: "core" | "optional" }]
+      goals: {},         // { "q_tilawah": [{ fromDay: 1, amount: 5, unit: "صفحة" }, { fromDay: 4, amount: 20, unit: "صفحة" }], ... }
+      qiyamTiers: {},    // { "1": "10", "2": "10+", ... }
+      userName: ''       // optional display name (max 40 chars)
+    };
+
+    function bootstrapApp() {
+      initTheme();
+      checkAdminUrlParam();
+      loadAndSmartMergeUserState();
+      updatePreRajabBanner();
+      renderHeaderMeta();
+      renderDailyTracker();
+      setTimeout(() => scrollSelectedDayPill(userState.selectedDay), 80);
+    }
+
+    function checkAdminUrlParam() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        if (checkAdminPasscode(params.get('admin'))) {
+          enableAdminMode();
+          if (window.history && typeof window.history.replaceState === 'function') {
+            window.history.replaceState({}, '', window.location.pathname);
+          }
+          showToast('تم تفعيل وضع المشرف بنجاح ✓');
+        }
+      } catch (err) {
+        console.warn('URL param check skipped:', err);
+      }
+    }
+
+    function updatePreRajabBanner() {
+      const calStatus = detectTodayRajabDay();
+      const banner = document.getElementById('pre-rajab-banner');
+      const textEl = document.getElementById('pre-rajab-text');
+      if (calStatus.isBeforeRajab) {
+        const firstDay = getRajabDayMeta(1);
+        textEl.textContent = `🌙 شهر رجب لم يبدأ بعد — يبدأ بإذن الله يوم ${firstDay.gregorianText} (يمكنك التصفح والتجربة الآن)`;
+        banner.classList.remove('hidden');
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    function isValidId(id) {
+      return typeof id === 'string' && /^[a-zA-Z0-9_-]{1,80}$/.test(id);
+    }
+
+    function isSafeKey(key) {
+      return key !== '__proto__' && key !== 'constructor' && key !== 'prototype';
+    }
+
+    function isValidCustomTask(task) {
+      return !!task && typeof task === 'object' && !Array.isArray(task) &&
+        isValidId(task.id) &&
+        typeof task.title === 'string' && task.title.trim().length > 0 && task.title.length <= 160 &&
+        (task.note === undefined || (typeof task.note === 'string' && task.note.length <= 500)) &&
+        (task.type === undefined || task.type === 'core' || task.type === 'optional');
+    }
+
+    function isValidCompletionValue(val) {
+      return val === true || val === 1 || val === 0.25 || val === 0.5 || val === 0.75;
+    }
+
+    function sanitizeGoals(rawGoals) {
+      const clean = {};
+      if (!rawGoals || typeof rawGoals !== 'object' || Array.isArray(rawGoals)) return clean;
+      for (const tid of Object.keys(rawGoals)) {
+        if (!isSafeKey(tid) || !PARTIAL_GOAL_TASKS[tid]) continue;
+        const rawVal = rawGoals[tid];
+        const allowedUnits = PARTIAL_GOAL_TASKS[tid].units.map(u => u.key);
+
+        // Support legacy single-object goal format: { amount: 10, unit: "صفحة" }
+        if (rawVal && typeof rawVal === 'object' && !Array.isArray(rawVal)) {
+          const amt = Number(rawVal.amount);
+          if (Number.isFinite(amt) && amt >= 1 && amt <= 500 && allowedUnits.includes(rawVal.unit)) {
+            clean[tid] = [{ fromDay: 1, amount: Math.round(amt), unit: rawVal.unit }];
+          }
+          continue;
+        }
+
+        // Support effective-from history array format: [{ fromDay: 1, amount: 5, unit: "صفحة" }, ...]
+        if (Array.isArray(rawVal)) {
+          const byDay = {};
+          for (const entry of rawVal) {
+            if (!entry || typeof entry !== 'object' || Array.isArray(entry)) continue;
+            const fd = Number(entry.fromDay);
+            if (!Number.isInteger(fd) || fd < 1 || fd > 30) continue;
+            if (entry.cleared === true) {
+              byDay[fd] = { fromDay: fd, cleared: true };
+              continue;
+            }
+            const amt = Number(entry.amount);
+            if (Number.isFinite(amt) && amt >= 1 && amt <= 500 && allowedUnits.includes(entry.unit)) {
+              byDay[fd] = { fromDay: fd, amount: Math.round(amt), unit: entry.unit };
+            }
+          }
+          const sorted = Object.values(byDay).sort((a, b) => a.fromDay - b.fromDay);
+          if (sorted.length > 0) {
+            clean[tid] = sorted;
+          }
+        }
+      }
+      return clean;
+    }
+
+    function getGoalForTaskOnDay(taskId, day) {
+      if (!userState.goals || !userState.goals[taskId]) return null;
+      const list = userState.goals[taskId];
+      // Backward compatibility if legacy object is still in memory
+      if (!Array.isArray(list)) {
+        return (list && typeof list === 'object' && list.amount) ? list : null;
+      }
+      let active = null;
+      for (const entry of list) {
+        if (entry.fromDay <= day) {
+          active = entry.cleared ? null : entry;
+        } else {
+          break;
+        }
+      }
+      return active;
+    }
+
+    function setGoalForTaskFromDay(taskId, fromDay, amount, unit) {
+      if (!userState.goals) userState.goals = {};
+      const existing = Array.isArray(userState.goals[taskId]) ? [...userState.goals[taskId]] : [];
+      const filtered = existing.filter(e => e.fromDay !== fromDay);
+      filtered.push({ fromDay, amount, unit });
+      filtered.sort((a, b) => a.fromDay - b.fromDay);
+      userState.goals[taskId] = filtered;
+    }
+
+    function clearGoalForTaskFromDay(taskId, fromDay) {
+      if (!userState.goals || !Array.isArray(userState.goals[taskId])) return;
+      const existing = userState.goals[taskId].filter(e => e.fromDay !== fromDay);
+      const hasPriorActive = existing.some(e => e.fromDay < fromDay && !e.cleared);
+      if (hasPriorActive) {
+        existing.push({ fromDay, cleared: true });
+        existing.sort((a, b) => a.fromDay - b.fromDay);
+        userState.goals[taskId] = existing;
+      } else if (existing.length > 0) {
+        userState.goals[taskId] = existing;
+      } else {
+        delete userState.goals[taskId];
+      }
+    }
+
+    function sanitizeQiyamTiers(rawTiers) {
+      const clean = {};
+      if (!rawTiers || typeof rawTiers !== 'object' || Array.isArray(rawTiers)) return clean;
+      for (const dayKey of Object.keys(rawTiers)) {
+        if (!isSafeKey(dayKey) || !/^(?:[1-9]|[12][0-9]|30)$/.test(dayKey)) continue;
+        const tier = String(rawTiers[dayKey]);
+        if (Object.prototype.hasOwnProperty.call(VALID_QIYAM_MAP, tier)) {
+          clean[dayKey] = tier;
+        }
+      }
+      return clean;
+    }
+
+    function loadAndSmartMergeUserState() {
+      const calStatus = detectTodayRajabDay();
+      let hasSavedDay = false;
+      let raw = null;
+
+      try {
+        raw = localStorage.getItem(USER_STORAGE_KEY);
+        if (!raw) {
+          for (const legacyKey of LEGACY_STORAGE_KEYS) {
+            const legacyRaw = localStorage.getItem(legacyKey);
+            if (legacyRaw) {
+              raw = legacyRaw;
+              break;
+            }
+          }
+        }
+      } catch (err) {
+        console.error('Error reading localStorage:', err);
+        setSaveStatus(false);
+      }
+
+      if (raw) {
+        try {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+            const oldVersion = Number(parsed.schemaVersion || 3);
+            if (oldVersion > USER_SCHEMA_VERSION) {
+              blockStorageWrites = true;
+              setSaveStatus(false, 'إصدار أحدث');
+              showToast('بياناتك المحفوظة من إصدار أحدث؛ تم إيقاف الكتابة لحمايتها', true);
+              if (!hasSavedDay) userState.selectedDay = calStatus.day;
+              ensureDayKeys();
+              return;
+            }
+
+            if (Number.isInteger(parsed.selectedDay) && parsed.selectedDay >= 1 && parsed.selectedDay <= 30) {
+              userState.selectedDay = parsed.selectedDay;
+              hasSavedDay = true;
+            }
+
+            const cleanCompleted = {};
+            if (parsed.completed && typeof parsed.completed === 'object' && !Array.isArray(parsed.completed)) {
+              for (const dayKey of Object.keys(parsed.completed)) {
+                if (!isSafeKey(dayKey) || !/^(?:[1-9]|[12][0-9]|30)$/.test(dayKey)) continue;
+                const dayTasks = parsed.completed[dayKey];
+                if (dayTasks && typeof dayTasks === 'object' && !Array.isArray(dayTasks)) {
+                  cleanCompleted[dayKey] = {};
+                  for (const tid of Object.keys(dayTasks)) {
+                    if (isSafeKey(tid) && isValidId(tid) && isValidCompletionValue(dayTasks[tid])) {
+                      cleanCompleted[dayKey][tid] = dayTasks[tid] === 1 ? true : dayTasks[tid];
+                    }
+                  }
+                }
+              }
+            }
+            userState.completed = cleanCompleted;
+
+            const cleanExcused = {};
+            if (parsed.excused && typeof parsed.excused === 'object' && !Array.isArray(parsed.excused)) {
+              for (const dayKey of Object.keys(parsed.excused)) {
+                if (!isSafeKey(dayKey) || !/^(?:[1-9]|[12][0-9]|30)$/.test(dayKey)) continue;
+                const dayExcused = parsed.excused[dayKey];
+                if (dayExcused && typeof dayExcused === 'object' && !Array.isArray(dayExcused)) {
+                  cleanExcused[dayKey] = {};
+                  for (const tid of Object.keys(dayExcused)) {
+                    if (isSafeKey(tid) && isValidId(tid) && !NON_EXCUSABLE_TASK_IDS.has(tid) && dayExcused[tid] === true) {
+                      cleanExcused[dayKey][tid] = true;
+                    }
+                  }
+                }
+              }
+            }
+            userState.excused = cleanExcused;
+
+            const cleanNotes = {};
+            if (parsed.notes && typeof parsed.notes === 'object' && !Array.isArray(parsed.notes)) {
+              for (const dayKey of Object.keys(parsed.notes)) {
+                if (isSafeKey(dayKey) && /^(?:[1-9]|[12][0-9]|30)$/.test(dayKey) && typeof parsed.notes[dayKey] === 'string') {
+                  cleanNotes[dayKey] = parsed.notes[dayKey].slice(0, 5000);
+                }
+              }
+            }
+            userState.notes = cleanNotes;
+
+            userState.customTasks = Array.isArray(parsed.customTasks)
+              ? parsed.customTasks.filter(isValidCustomTask).slice(0, 100)
+              : [];
+
+            userState.goals = sanitizeGoals(parsed.goals);
+            userState.qiyamTiers = sanitizeQiyamTiers(parsed.qiyamTiers);
+            userState.userName = sanitizeUserName(parsed.userName);
+          }
+        } catch (err) {
+          console.error('Corrupted user state JSON:', err);
+          let corruptKept = false;
+          try {
+            localStorage.setItem(CORRUPT_BACKUP_KEY, raw);
+            corruptKept = true;
+          } catch (keepErr) { /* storage unavailable */ }
+          if (!corruptKept) blockStorageWrites = true;
+          showToast(corruptKept
+            ? 'تعذر قراءة البيانات المحفوظة؛ حُفظت نسخة منها قبل البدء من جديد. جرّب استيراد نسخة احتياطية'
+            : 'تعذر قراءة البيانات المحفوظة وتم إيقاف الكتابة لحمايتها. جرّب استيراد نسخة احتياطية', true);
+        }
+      }
+
+      if (!hasSavedDay) {
+        userState.selectedDay = calStatus.day;
+      }
+
+      ensureDayKeys();
+      persistUserState();
+    }
+
+    function setSaveStatus(ok, customLabel = null) {
+      const pill = document.getElementById('save-status');
+      if (!pill) return;
+      if (ok) {
+        pill.classList.remove('error');
+        pill.textContent = customLabel || 'تم الحفظ ✓';
+      } else {
+        pill.classList.add('error');
+        pill.textContent = customLabel || 'تعذر الحفظ';
+      }
+    }
+
+    function persistUserState() {
+      if (blockStorageWrites) return false;
+      try {
+        userState.schemaVersion = USER_SCHEMA_VERSION;
+        localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(userState));
+        setSaveStatus(true);
+        return true;
+      } catch (err) {
+        console.error('Error writing localStorage:', err);
+        setSaveStatus(false);
+        showToast('تعذر حفظ التغييرات على هذا الجهاز. صدّر نسخة احتياطية', true);
+        return false;
+      }
+    }
+
+    function ensureDayKeys() {
+      if (!userState.completed || typeof userState.completed !== 'object') userState.completed = {};
+      if (!userState.excused || typeof userState.excused !== 'object') userState.excused = {};
+      if (!userState.notes || typeof userState.notes !== 'object') userState.notes = {};
+      if (!Array.isArray(userState.customTasks)) userState.customTasks = [];
+      if (!userState.goals || typeof userState.goals !== 'object') userState.goals = {};
+      if (!userState.qiyamTiers || typeof userState.qiyamTiers !== 'object') userState.qiyamTiers = {};
+      userState.userName = sanitizeUserName(userState.userName);
+      for (let d = 1; d <= 30; d++) {
+        const dk = String(d);
+        if (!userState.completed[dk]) userState.completed[dk] = {};
+        if (!userState.excused[dk]) userState.excused[dk] = {};
+        if (typeof userState.notes[dk] !== 'string') userState.notes[dk] = '';
+      }
+    }
+
+    // ==================== DARK / LIGHT THEME ====================
+    function initTheme() {
+      let saved = 'light';
+      try {
+        saved = localStorage.getItem(THEME_STORAGE_KEY) || 'light';
+      } catch (err) {
+        console.warn('Theme storage unavailable:', err);
+      }
+      setDarkModeClass(saved === 'dark');
+    }
+
+    function toggleDarkMode() {
+      const isDark = !document.documentElement.classList.contains('dark');
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, isDark ? 'dark' : 'light');
+      } catch (err) {
+        console.warn('Could not save theme:', err);
+      }
+      setDarkModeClass(isDark);
+    }
+
+    function setDarkModeClass(isDark) {
+      const html = document.documentElement;
+      const sun = document.getElementById('icon-sun');
+      const moon = document.getElementById('icon-moon');
+      const label = document.getElementById('theme-toggle-text');
+
+      if (isDark) {
+        html.classList.add('dark');
+        sun.classList.remove('hidden');
+        moon.classList.add('hidden');
+        label.textContent = 'الوضع النهاري';
+      } else {
+        html.classList.remove('dark');
+        sun.classList.add('hidden');
+        moon.classList.remove('hidden');
+        label.textContent = 'الوضع الليلي';
+      }
+    }
+
+    // ==================== IN-APP CONFIRMATION DIALOG ====================
+    function showInAppConfirm(title, message) {
+      return new Promise((resolve) => {
+        const modal = document.getElementById('confirm-modal');
+        const titleEl = document.getElementById('confirm-modal-title');
+        const msgEl = document.getElementById('confirm-modal-message');
+        const btnOk = document.getElementById('confirm-modal-ok');
+        const btnCancel = document.getElementById('confirm-modal-cancel');
+
+        titleEl.textContent = title;
+        msgEl.textContent = message;
+        modal.classList.remove('hidden');
+
+        const cleanup = (result) => {
+          modal.classList.add('hidden');
+          btnOk.onclick = null;
+          btnCancel.onclick = null;
+          resolve(result);
+        };
+
+        btnOk.onclick = () => cleanup(true);
+        btnCancel.onclick = () => cleanup(false);
+      });
+    }
+
+    // ==================== HELPERS ====================
+    function toArabicNumbers(num) {
+      return String(num).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+    }
+
+    const USER_NAME_MAX = 40;
+
+    function sanitizeUserName(v) {
+      if (typeof v !== 'string') return '';
+      return v
+        .replace(/[\u0000-\u001F\u007F\u200B-\u200F\u202A-\u202E\u2066-\u2069]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .slice(0, USER_NAME_MAX);
+    }
+
+    function renderUserGreeting() {
+      const greetEl = document.getElementById('user-greeting');
+      const btn = document.getElementById('user-name-btn');
+      if (!greetEl || !btn) return;
+      const name = sanitizeUserName(userState.userName);
+      if (name) {
+        greetEl.textContent = `🌿 أهلاً بك يا ${name}`;
+        greetEl.classList.remove('hidden');
+        btn.textContent = '✏️';
+        btn.title = 'تعديل الاسم';
+        btn.setAttribute('aria-label', 'تعديل الاسم');
+      } else {
+        greetEl.textContent = '';
+        greetEl.classList.add('hidden');
+        btn.textContent = '👤 أضف اسمك (لتمييز متصفحك)';
+        btn.title = 'أضف اسمك لتمييز هذا المتصفح';
+        btn.setAttribute('aria-label', 'أضف اسمك');
+      }
+    }
+
+    function openUserNameModal() {
+      const input = document.getElementById('user-name-input');
+      input.value = sanitizeUserName(userState.userName);
+      document.getElementById('user-name-clear').classList.toggle('hidden', !input.value);
+      document.getElementById('user-name-modal').classList.remove('hidden');
+      setTimeout(() => input.focus(), 60);
+    }
+
+    function closeUserNameModal() {
+      document.getElementById('user-name-modal').classList.add('hidden');
+    }
+
+    function saveUserName() {
+      const name = sanitizeUserName(document.getElementById('user-name-input').value);
+      if (!name) {
+        showToast('اكتب اسمك أولاً، أو اضغط «إزالة الاسم»', true);
+        return;
+      }
+      userState.userName = name;
+      persistUserState();
+      closeUserNameModal();
+      renderUserGreeting();
+      showToast(`أهلاً بك يا ${name} 🌿`);
+    }
+
+    function clearUserName() {
+      userState.userName = '';
+      persistUserState();
+      closeUserNameModal();
+      renderUserGreeting();
+      showToast('تمت إزالة الاسم');
+    }
+
+    function makeActivatable(el, pressed) {
+      el.setAttribute('role', 'button');
+      el.tabIndex = 0;
+      el.setAttribute('aria-pressed', pressed ? 'true' : 'false');
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          el.click();
+        }
+      });
+    }
+
+    function escapeHTML(str) {
+      if (!str) return '';
+      return String(str).replace(/[&<>'"]/g, tag => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        "'": '&#39;',
+        '"': '&quot;'
+      }[tag]));
+    }
+
+    function renderHeaderMeta() {
+      document.getElementById('header-app-title').textContent = editableConfig.appTitle;
+      document.getElementById('header-app-subtitle').textContent = editableConfig.appSubtitle;
+      document.title = `${editableConfig.appTitle} — شهر الزرع`;
+    }
+
+    // ==================== PERSONAL GOAL MODAL (QURAN & BOOK) ====================
+    function openGoalModal(taskId) {
+      const cfg = PARTIAL_GOAL_TASKS[taskId];
+      if (!cfg) return;
+
+      const day = userState.selectedDay;
+      document.getElementById('goal-modal-task-id').value = taskId;
+      document.getElementById('goal-modal-heading').textContent = cfg.modalTitle;
+      document.getElementById('goal-modal-desc').textContent =
+        `${cfg.desc} (يسري هذا التحديد بدايةً من يوم ${toArabicNumbers(day)} رجب دون التأثير على الأيام السابقة)`;
+
+      const unitSel = document.getElementById('goal-modal-unit');
+      unitSel.innerHTML = cfg.units.map(u => `<option value="${u.key}">${u.key}</option>`).join('');
+
+      const existing = getGoalForTaskOnDay(taskId, day);
+      const amountIn = document.getElementById('goal-modal-amount');
+      const clearBtn = document.getElementById('goal-modal-clear');
+
+      if (existing) {
+        amountIn.value = existing.amount;
+        unitSel.value = existing.unit;
+        clearBtn.classList.remove('hidden');
+      } else {
+        amountIn.value = '';
+        unitSel.value = cfg.units[0].key;
+        clearBtn.classList.add('hidden');
+      }
+
+      document.getElementById('goal-modal').classList.remove('hidden');
+      setTimeout(() => amountIn.focus(), 60);
+    }
+
+    function closeGoalModal() {
+      document.getElementById('goal-modal').classList.add('hidden');
+    }
+
+    function saveTaskGoal() {
+      const taskId = document.getElementById('goal-modal-task-id').value;
+      const cfg = PARTIAL_GOAL_TASKS[taskId];
+      if (!cfg) return;
+
+      const rawAmt = Number(document.getElementById('goal-modal-amount').value);
+      const unit = document.getElementById('goal-modal-unit').value;
+      const allowedUnits = cfg.units.map(u => u.key);
+
+      if (!Number.isFinite(rawAmt) || rawAmt < 1 || rawAmt > 500) {
+        showToast('أدخل رقماً صحيحاً بين ١ و ٥٠٠', true);
+        return;
+      }
+      if (!allowedUnits.includes(unit)) return;
+
+      const amount = Math.round(rawAmt);
+      const day = userState.selectedDay;
+      setGoalForTaskFromDay(taskId, day, amount, unit);
+      persistUserState();
+      closeGoalModal();
+      renderDailyTracker();
+      showToast(`تم حفظ هدفك (${formatArabicQuantity(amount, unit, taskId)}) بدايةً من ${toArabicNumbers(day)} رجب ✓`);
+    }
+
+    function clearTaskGoal() {
+      const taskId = document.getElementById('goal-modal-task-id').value;
+      const day = userState.selectedDay;
+      clearGoalForTaskFromDay(taskId, day);
+      persistUserState();
+      closeGoalModal();
+      renderDailyTracker();
+      showToast(`تمت إزالة الهدف بدايةً من ${toArabicNumbers(day)} رجب`);
+    }
+
+    // ==================== PARTIAL COMPLETION & QIYAM TIERS ====================
+    function setPartialTaskProgress(taskId, ratio, taskLabel) {
+      if (!PARTIAL_GOAL_TASKS[taskId]) return;
+      const dayKey = String(userState.selectedDay);
+      if (!userState.completed[dayKey]) userState.completed[dayKey] = {};
+      if (!userState.excused[dayKey]) userState.excused[dayKey] = {};
+
+      delete userState.excused[dayKey][taskId];
+
+      const prevVal = userState.completed[dayKey][taskId];
+      const currentRatio = getTaskCompletionValue(userState.completed[dayKey], taskId);
+
+      // Clicking the active percentage button toggles it off
+      const nextRatio = (currentRatio === ratio) ? 0 : ratio;
+      if (nextRatio === 0) {
+        delete userState.completed[dayKey][taskId];
+      } else if (nextRatio === 1) {
+        userState.completed[dayKey][taskId] = true;
+      } else {
+        userState.completed[dayKey][taskId] = nextRatio;
+      }
+
+      persistUserState();
+      renderDailyTracker();
+
+      const pctLabel = toArabicNumbers(Math.round(nextRatio * 100)) + '٪';
+      showToast(
+        nextRatio === 0 ? `تم إلغاء تحديد: ${taskLabel}` : `تم تسجيل ${pctLabel} من: ${taskLabel} ✓`,
+        false,
+        () => {
+          if (prevVal === undefined) delete userState.completed[dayKey][taskId];
+          else userState.completed[dayKey][taskId] = prevVal;
+          persistUserState();
+          renderDailyTracker();
+        }
+      );
+    }
+
+    function setQiyamTier(rakahsKey) {
+      if (!Object.prototype.hasOwnProperty.call(VALID_QIYAM_MAP, rakahsKey)) return;
+      const dayKey = String(userState.selectedDay);
+      if (!userState.completed[dayKey]) userState.completed[dayKey] = {};
+      if (!userState.excused[dayKey]) userState.excused[dayKey] = {};
+      if (!userState.qiyamTiers) userState.qiyamTiers = {};
+
+      delete userState.excused[dayKey]['n_qiyam'];
+
+      const prevCompleted = userState.completed[dayKey]['n_qiyam'];
+      const prevTier = userState.qiyamTiers[dayKey];
+
+      if (prevTier === rakahsKey) {
+        delete userState.qiyamTiers[dayKey];
+        persistUserState();
+        renderDailyTracker();
+        showToast('تم إلغاء تحديد عدد الركعات الإضافية (بقي أصل قيام الليل مكتمل ✓)');
+        return;
+      }
+
+      userState.completed[dayKey]['n_qiyam'] = true;
+      userState.qiyamTiers[dayKey] = rakahsKey;
+
+      const tierObj = QIYAM_TIERS.find(t => t.rakahs === rakahsKey);
+      persistUserState();
+      renderDailyTracker();
+
+      showToast(
+        `ما شاء الله! قيام الليل (${tierObj.label}) +${toArabicNumbers(tierObj.bonus)} نقاط تميّز ✨`,
+        false,
+        () => {
+          if (prevCompleted === undefined) delete userState.completed[dayKey]['n_qiyam'];
+          else userState.completed[dayKey]['n_qiyam'] = prevCompleted;
+          if (prevTier === undefined) delete userState.qiyamTiers[dayKey];
+          else userState.qiyamTiers[dayKey] = prevTier;
+          persistUserState();
+          renderDailyTracker();
+        }
+      );
+    }
+
+    // ==================== PER-TASK & PER-CATEGORY EXCUSE LOGIC ====================
+    function isTaskExcused(day, cat, taskId) {
+      if (!canTaskBeExcused(cat, taskId)) return false;
+      const dayExc = userState.excused[String(day)] || {};
+      return !!dayExc[taskId];
+    }
+
+    function toggleTaskExcuse(cat, taskId, taskLabel) {
+      if (!canTaskBeExcused(cat, taskId)) return;
+      const dayKey = String(userState.selectedDay);
+      if (!userState.excused[dayKey]) userState.excused[dayKey] = {};
+      if (!userState.completed[dayKey]) userState.completed[dayKey] = {};
+
+      const currentlyExcused = !!userState.excused[dayKey][taskId];
+      if (currentlyExcused) {
+        delete userState.excused[dayKey][taskId];
+        showToast(`تم إلغاء العذر عن: ${taskLabel}`);
+      } else {
+        userState.excused[dayKey][taskId] = true;
+        delete userState.completed[dayKey][taskId];
+        if (taskId === 'n_qiyam' && userState.qiyamTiers) {
+          delete userState.qiyamTiers[dayKey];
+        }
+        showToast(`تم تسجيل عذر لـ: ${taskLabel} (أُعفي من حساب اليوم)`);
+      }
+
+      persistUserState();
+      renderDailyTracker();
+    }
+
+    function toggleCategoryExcuse(cat) {
+      if (cat.id === 'cat_prayers' || cat.allowExcuse === false || cat.type === 'optional') return;
+      const day = userState.selectedDay;
+      const dayKey = String(day);
+      if (!userState.excused[dayKey]) userState.excused[dayKey] = {};
+      if (!userState.completed[dayKey]) userState.completed[dayKey] = {};
+
+      const excusableTasks = cat.resolvedTasks.filter(t => canTaskBeExcused(cat, t.id));
+      if (excusableTasks.length === 0) return;
+
+      const allExcused = excusableTasks.every(t => !!userState.excused[dayKey][t.id]);
+      if (allExcused) {
+        excusableTasks.forEach(t => delete userState.excused[dayKey][t.id]);
+        showToast(`تم إلغاء العذر عن قسم: ${cat.title}`);
+      } else {
+        excusableTasks.forEach(t => {
+          userState.excused[dayKey][t.id] = true;
+          delete userState.completed[dayKey][t.id];
+          if (t.id === 'n_qiyam' && userState.qiyamTiers) {
+            delete userState.qiyamTiers[dayKey];
+          }
+        });
+        showToast(`تم تسجيل عذر عن قسم: ${cat.title} بالكامل`);
+      }
+
+      persistUserState();
+      renderDailyTracker();
+    }
+
+    // ==================== DYNAMIC TASKS RESOLVER ====================
+    function getActiveCategoriesForDay(day) {
+      const meta = getRajabDayMeta(day);
+      const resolved = [];
+
+      editableCategories.forEach(cat => {
+        if (cat.schedule === 'friday' && !meta.isFriday) return;
+        if (cat.schedule === 'fasting' && !meta.isFastingDay) return;
+
+        const resolvedTasks = [];
+        cat.tasks.forEach(task => {
+          if (meta.isFriday && task.hideOnFriday) return;
+          const sinceDay = Number(task.since) || 1;
+          if (day < sinceDay) return;
+
+          const effectiveTitle = (meta.isFriday && task.fridayTitle) ? task.fridayTitle : task.title;
+          let effectiveNote = (meta.isFriday && task.fridayNote !== undefined) ? task.fridayNote : (task.note || '');
+
+          if (task.dynamicFastingNote && meta.fastingReason) {
+            effectiveNote = meta.fastingReason;
+          }
+
+          resolvedTasks.push({
+            ...task,
+            effectiveTitle,
+            effectiveNote
+          });
+        });
+
+        if (resolvedTasks.length > 0 || cat.hasReflectionBox) {
+          resolved.push({
+            ...cat,
+            resolvedTasks
+          });
+        }
+      });
+
+      return resolved;
+    }
+
+    function calculateDayStats(day) {
+      const dayKey = String(day);
+      const dayMap = userState.completed[dayKey] || {};
+      const activeCats = getActiveCategoriesForDay(day);
+
+      let coreTotal = 0;
+      let coreDone = 0;
+      let bonusDone = 0;
+      let excusedCount = 0;
+
+      activeCats.forEach(cat => {
+        const isOptional = cat.type === 'optional';
+        cat.resolvedTasks.forEach(task => {
+          if (isOptional) {
+            if (getTaskCompletionValue(dayMap, task.id) >= 1) bonusDone++;
+          } else {
+            if (isTaskExcused(day, cat, task.id)) {
+              excusedCount++;
+            } else {
+              coreTotal++;
+              coreDone += getTaskCompletionValue(dayMap, task.id);
+            }
+          }
+        });
+      });
+
+      // Add Qiyam al-Layl tier bonus points if Qiyam is completed
+      const qiyamTier = userState.qiyamTiers && userState.qiyamTiers[dayKey];
+      if (qiyamTier && Object.prototype.hasOwnProperty.call(VALID_QIYAM_MAP, qiyamTier) && getTaskCompletionValue(dayMap, 'n_qiyam') >= 1) {
+        bonusDone += VALID_QIYAM_MAP[qiyamTier];
+      }
+
+      userState.customTasks.forEach(task => {
+        if (task.type === 'optional') {
+          if (getTaskCompletionValue(dayMap, task.id) >= 1) bonusDone++;
+        } else {
+          if (isTaskExcused(day, { type: 'core', allowExcuse: true }, task.id)) {
+            excusedCount++;
+          } else {
+            coreTotal++;
+            coreDone += getTaskCompletionValue(dayMap, task.id);
+          }
+        }
+      });
+
+      coreDone = Math.round(coreDone * 100) / 100;
+      const percent = coreTotal > 0 ? Math.round((coreDone / coreTotal) * 100) : 0;
+      return { coreDone, coreTotal, percent, bonusDone, excusedCount };
+    }
+
+    // ==================== TABS & DAY NAVIGATION ====================
+    function switchTab(tab) {
+      const dailySec = document.getElementById('section-daily');
+      const overviewSec = document.getElementById('section-overview');
+      const btnDaily = document.getElementById('tab-btn-daily');
+      const btnOverview = document.getElementById('tab-btn-overview');
+
+      if (tab === 'daily') {
+        dailySec.classList.remove('hidden');
+        overviewSec.classList.add('hidden');
+        btnDaily.classList.add('active');
+        btnOverview.classList.remove('active');
+        renderDailyTracker();
+      } else {
+        dailySec.classList.add('hidden');
+        overviewSec.classList.remove('hidden');
+        btnOverview.classList.add('active');
+        btnDaily.classList.remove('active');
+        renderOverviewDashboard();
+      }
+    }
+
+    function selectDay(day) {
+      if (day < 1) day = 1;
+      if (day > 30) day = 30;
+      userState.selectedDay = day;
+      persistUserState();
+      renderDailyTracker();
+      scrollSelectedDayPill(day);
+    }
+
+    function changeDay(delta) {
+      selectDay(userState.selectedDay + delta);
+    }
+
+    function jumpToCurrentCalendarDay() {
+      const calStatus = detectTodayRajabDay();
+      selectDay(calStatus.day);
+      if (calStatus.isBeforeRajab) {
+        const firstDay = getRajabDayMeta(1);
+        showToast(`شهر رجب يبدأ ${firstDay.gregorianText} — تم الانتقال إلى ١ رجب`);
+      } else {
+        showToast(`تم الانتقال إلى اليوم الحالي (${toArabicNumbers(calStatus.day)} رجب)`);
+      }
+    }
+
+    function scrollSelectedDayPill(day) {
+      const pill = document.getElementById(`day-pill-${day}`);
+      if (pill) {
+        pill.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      }
+    }
+
+    // ==================== RENDER DAILY TRACKER ====================
+    function renderDayPillsStrip() {
+      const strip = document.getElementById('days-pill-strip');
+      strip.innerHTML = '';
+
+      for (let d = 1; d <= 30; d++) {
+        const isCurrent = d === userState.selectedDay;
+        const meta = getRajabDayMeta(d);
+        const { percent, bonusDone, excusedCount } = calculateDayStats(d);
+
+        let dotClass = 'status-dot';
+        if (percent === 100) dotClass += ' complete';
+        else if (percent > 0) dotClass += ' partial';
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.id = `day-pill-${d}`;
+        btn.className = isCurrent ? 'day-pill active' : 'day-pill';
+        btn.onclick = () => selectDay(d);
+
+        btn.innerHTML = `
+          <span class="pill-weekday">${meta.weekdayName}</span>
+          <span class="pill-hijri">${toArabicNumbers(d)} رجب</span>
+          <span class="pill-greg">${meta.shortGregorian}</span>
+          <div class="pill-dots">
+            <span class="${dotClass}"></span>
+            ${excusedCount > 0 ? '<span title="يوجد أعذار مسجلة">🌿</span>' : ''}
+            ${meta.isFriday ? '<span title="يوم الجمعة">🕌</span>' : ''}
+            ${meta.isFastingDay ? '<span title="يوم صيام تطوع">🌙</span>' : ''}
+            ${bonusDone > 0 ? '<span>✨</span>' : ''}
+          </div>
+        `;
+        strip.appendChild(btn);
+      }
+    }
+
+    function renderDailyTracker() {
+      renderUserGreeting();
+      const day = userState.selectedDay;
+      const dayKey = String(day);
+      const meta = getRajabDayMeta(day);
+
+      document.getElementById('current-day-title').textContent = `${toArabicNumbers(day)} رجب ١٤٤٨ هـ`;
+      document.getElementById('current-day-gregorian').textContent = meta.gregorianText;
+      document.getElementById('btn-prev-day').disabled = day <= 1;
+      document.getElementById('btn-next-day').disabled = day >= 30;
+
+      // Special Badges for Friday / Fasting Days
+      const tagsContainer = document.getElementById('current-day-special-tags');
+      tagsContainer.innerHTML = '';
+      if (meta.isFriday) {
+        tagsContainer.innerHTML += `<span class="tag-pill tag-friday">🕌 يوم الجمعة المبارك</span>`;
+      }
+      if (meta.isFastingDay) {
+        tagsContainer.innerHTML += `<span class="tag-pill tag-fasting">🌙 ${escapeHTML(meta.fastingReason)}</span>`;
+      }
+
+      renderDayPillsStrip();
+
+      // Update Dashboard Progress
+      const { coreDone, coreTotal, percent, bonusDone, excusedCount } = calculateDayStats(day);
+      document.getElementById('dashboard-core-text').textContent =
+        `أتممت ${toArabicNumbers(coreDone)} من ${toArabicNumbers(coreTotal)} ورداً أساسياً`;
+
+      const excusedBadge = document.getElementById('dashboard-excused-badge');
+      if (excusedCount > 0) {
+        excusedBadge.textContent = `🌿 معذور: ${toArabicNumbers(excusedCount)}`;
+        excusedBadge.classList.remove('hidden');
+      } else {
+        excusedBadge.classList.add('hidden');
+      }
+
+      document.getElementById('dashboard-bonus-badge').textContent =
+        `✨ نقاط التميّز: ${toArabicNumbers(bonusDone)}`;
+      document.getElementById('dashboard-percent-badge').textContent =
+        `${toArabicNumbers(percent)}٪`;
+      document.getElementById('dashboard-progress-bar').style.width = `${percent}%`;
+
+      // Show Celebration Banner if 100% Core
+      const celebBanner = document.getElementById('core-complete-banner');
+      if (coreTotal > 0 && percent === 100) {
+        celebBanner.classList.remove('hidden');
+      } else {
+        celebBanner.classList.add('hidden');
+      }
+
+      // Render Active Categories for this Day
+      const container = document.getElementById('categories-list-container');
+      container.innerHTML = '';
+      const dayMap = userState.completed[dayKey] || {};
+      const activeCats = getActiveCategoriesForDay(day);
+
+      activeCats.forEach(cat => {
+        const isOptional = cat.type === 'optional';
+        const isSeasonal = cat.schedule === 'friday' || cat.schedule === 'fasting';
+        const isPrayerCat = cat.id === 'cat_prayers' || cat.allowExcuse === false;
+
+        // Calculate active (non-excused) tasks in this category (supports partial weights)
+        const activeCatTasks = cat.resolvedTasks.filter(t => !isTaskExcused(day, cat, t.id));
+        const doneSum = Math.round(activeCatTasks.reduce((sum, t) => sum + getTaskCompletionValue(dayMap, t.id), 0) * 100) / 100;
+        const excusedInCat = cat.resolvedTasks.length - activeCatTasks.length;
+
+        const card = document.createElement('div');
+        card.className = 'card' + (isOptional ? ' card-optional' : isSeasonal ? ' card-seasonal' : '');
+
+        const headerDiv = document.createElement('div');
+        headerDiv.className = 'cat-header';
+
+        const titleWrap = document.createElement('div');
+        titleWrap.className = 'cat-title-wrap';
+        const h3 = document.createElement('h3');
+        h3.className = 'cat-title';
+        h3.textContent = cat.title;
+        titleWrap.appendChild(h3);
+
+        if (cat.headerNote) {
+          const noteSpan = document.createElement('span');
+          noteSpan.className = 'cat-header-note';
+          noteSpan.textContent = cat.headerNote;
+          titleWrap.appendChild(noteSpan);
+        }
+
+        const headerRight = document.createElement('div');
+        headerRight.className = 'cat-header-right';
+
+        // Per-category excuse button ONLY for non-prayer core categories
+        if (!isOptional && !isPrayerCat && cat.resolvedTasks.length > 0) {
+          const allExcused = excusedInCat === cat.resolvedTasks.length;
+          const catExcuseBtn = document.createElement('button');
+          catExcuseBtn.type = 'button';
+          catExcuseBtn.className = allExcused ? 'btn-cat-excuse active' : 'btn-cat-excuse';
+          catExcuseBtn.textContent = allExcused ? '🌿 إلغاء عذر القسم' : 'عذر عن القسم';
+          catExcuseBtn.onclick = () => toggleCategoryExcuse(cat);
+          headerRight.appendChild(catExcuseBtn);
+        }
+
+        const counterSpan = document.createElement('span');
+        counterSpan.className = isOptional ? 'cat-counter-pill optional' : 'cat-counter-pill';
+        if (isOptional) {
+          counterSpan.textContent = `✨ اختياري • نقاط تميّز (${toArabicNumbers(doneSum)}/${toArabicNumbers(cat.resolvedTasks.length)})`;
+        } else if (activeCatTasks.length === 0 && excusedInCat > 0) {
+          counterSpan.textContent = 'معذور بالكامل';
+        } else {
+          counterSpan.textContent = `${toArabicNumbers(doneSum)} / ${toArabicNumbers(activeCatTasks.length)}`;
+        }
+        headerRight.appendChild(counterSpan);
+
+        headerDiv.appendChild(titleWrap);
+        headerDiv.appendChild(headerRight);
+        card.appendChild(headerDiv);
+
+        const tasksList = document.createElement('div');
+        tasksList.className = 'tasks-list';
+
+        cat.resolvedTasks.forEach(task => {
+          const excused = isTaskExcused(day, cat, task.id);
+          const val = excused ? 0 : getTaskCompletionValue(dayMap, task.id);
+          const isChecked = val >= 1;
+          const isPartial = val > 0 && val < 1;
+          const taskExcusable = canTaskBeExcused(cat, task.id);
+
+          const row = document.createElement('div');
+          row.className = 'task-row' +
+            (excused ? ' excused' : isChecked ? ' checked' : isPartial ? ' partial' : '') +
+            (isOptional ? ' optional' : '');
+
+          const topLine = document.createElement('div');
+          topLine.className = 'task-row-top';
+
+          const mainDiv = document.createElement('div');
+          mainDiv.className = 'task-main';
+          mainDiv.onclick = () => {
+            if (excused) {
+              toggleTaskExcuse(cat, task.id, task.effectiveTitle);
+            } else {
+              toggleTaskCheck(task.id, task.effectiveTitle);
+            }
+          };
+
+          makeActivatable(mainDiv, isChecked);
+          mainDiv.setAttribute('aria-label', task.effectiveTitle + (excused ? ' — معذور (اضغط لإلغاء العذر)' : ''));
+
+          const checkBox = document.createElement('div');
+          checkBox.className = 'checkbox-box';
+          if (excused) {
+            checkBox.textContent = '—';
+          } else if (isChecked) {
+            checkBox.innerHTML = '<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>';
+          } else if (isPartial) {
+            checkBox.textContent = `${toArabicNumbers(Math.round(val * 100))}٪`;
+          }
+
+          const textWrap = document.createElement('div');
+          textWrap.className = 'task-text-wrap';
+          const titleP = document.createElement('p');
+          titleP.className = 'task-title';
+          titleP.textContent = task.effectiveTitle;
+          textWrap.appendChild(titleP);
+
+          if (task.effectiveNote) {
+            const noteP = document.createElement('p');
+            noteP.className = 'task-note';
+            noteP.textContent = task.effectiveNote;
+            textWrap.appendChild(noteP);
+          }
+
+          mainDiv.appendChild(checkBox);
+          mainDiv.appendChild(textWrap);
+          topLine.appendChild(mainDiv);
+
+          const rightControls = document.createElement('div');
+          rightControls.className = 'task-right-controls';
+
+          if (isChecked) {
+            const doneBadge = document.createElement('span');
+            doneBadge.className = isOptional ? 'done-tag optional' : 'done-tag';
+            doneBadge.textContent = 'تم ✓';
+            rightControls.appendChild(doneBadge);
+          } else if (isPartial) {
+            const partBadge = document.createElement('span');
+            partBadge.className = 'done-tag';
+            partBadge.textContent = `${toArabicNumbers(Math.round(val * 100))}٪`;
+            rightControls.appendChild(partBadge);
+          }
+
+          // Per-task 'عذر' button ONLY on non-prayer core tasks
+          if (taskExcusable) {
+            const excBtn = document.createElement('button');
+            excBtn.type = 'button';
+            excBtn.className = excused ? 'btn-task-excuse active' : 'btn-task-excuse';
+            excBtn.textContent = excused ? 'معذور (إلغاء)' : 'عذر';
+            excBtn.title = excused ? 'إلغاء العذر وإعادة الورد لحساب اليوم' : 'تسجيل عذر لإعفاء هذا الورد من حساب اليوم';
+            excBtn.onclick = (e) => {
+              e.stopPropagation();
+              toggleTaskExcuse(cat, task.id, task.effectiveTitle);
+            };
+            rightControls.appendChild(excBtn);
+          }
+
+          if (rightControls.children.length > 0) {
+            topLine.appendChild(rightControls);
+          }
+
+          row.appendChild(topLine);
+
+          // 1) Percentage buttons + Personal Goal ONLY for q_tilawah & i_book (when not excused)
+          if (!excused && PARTIAL_GOAL_TASKS[task.id]) {
+            const subRow = document.createElement('div');
+            subRow.className = 'task-sub-controls';
+
+            const goalObj = getGoalForTaskOnDay(task.id, day);
+            const ratios = [0.25, 0.5, 0.75, 1];
+
+            ratios.forEach(r => {
+              const btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className = (val === r) ? 'pct-chip active' : 'pct-chip';
+              let label = `${toArabicNumbers(Math.round(r * 100))}٪`;
+              if (goalObj) {
+                const qtyText = formatArabicQuantity(goalObj.amount * r, goalObj.unit, task.id);
+                label += ` (${qtyText})`;
+              }
+              btn.textContent = label;
+              btn.onclick = (e) => {
+                e.stopPropagation();
+                setPartialTaskProgress(task.id, r, task.effectiveTitle);
+              };
+              subRow.appendChild(btn);
+            });
+
+            const goalBtn = document.createElement('button');
+            goalBtn.type = 'button';
+            goalBtn.className = goalObj ? 'goal-chip has-goal' : 'goal-chip';
+            goalBtn.textContent = goalObj
+              ? `🎯 هدفي: ${formatArabicQuantity(goalObj.amount, goalObj.unit, task.id)}`
+              : '🎯 تحديد هدفي';
+            goalBtn.onclick = (e) => {
+              e.stopPropagation();
+              openGoalModal(task.id);
+            };
+            subRow.appendChild(goalBtn);
+
+            row.appendChild(subRow);
+          }
+
+          // 2) Qiyam al-Layl Rak'ah Encouragement Tiers (4, 6, 8, 10, 10+)
+          if (!excused && task.id === 'n_qiyam') {
+            const subRow = document.createElement('div');
+            subRow.className = 'task-sub-controls';
+
+            const activeTier = userState.qiyamTiers && userState.qiyamTiers[dayKey];
+            QIYAM_TIERS.forEach(tier => {
+              const isTierActive = isChecked && activeTier === tier.rakahs;
+              const btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className = isTierActive ? 'rakah-chip active' : 'rakah-chip';
+              btn.textContent = `${tier.label} (+${toArabicNumbers(tier.bonus)} ✨)`;
+              btn.onclick = (e) => {
+                e.stopPropagation();
+                setQiyamTier(tier.rakahs);
+              };
+              subRow.appendChild(btn);
+            });
+
+            row.appendChild(subRow);
+          }
+
+          tasksList.appendChild(row);
+        });
+
+        card.appendChild(tasksList);
+
+        if (cat.id === 'cat_birr') {
+          const addBirrBtn = document.createElement('button');
+          addBirrBtn.type = 'button';
+          addBirrBtn.className = 'btn-dashed-gold';
+          addBirrBtn.textContent = '+ إضافة عمل بر أو مهمة خاصة بي';
+          addBirrBtn.onclick = () => openPersonalTaskModal('optional');
+          card.appendChild(addBirrBtn);
+        }
+
+        if (cat.hasReflectionBox) {
+          const refWrap = document.createElement('div');
+          refWrap.className = 'reflection-wrap';
+          refWrap.innerHTML = `
+            <div class="reflection-header">
+              <label for="daily-reflection-textarea" class="reflection-label">✍️ تدوين خواطر ومحاسبة النفس لليوم</label>
+              <span id="reflection-saved-badge" class="reflection-saved">تم الحفظ تلقائياً ✓</span>
+            </div>
+          `;
+          const ta = document.createElement('textarea');
+          ta.id = 'daily-reflection-textarea';
+          ta.className = 'field-textarea';
+          ta.rows = 3;
+          ta.placeholder = 'دوّن هنا وقفة محاسبة مع نفسك، دعاءً ألححت به اليوم، أو خاطرة إيمانية...';
+          ta.value = userState.notes[dayKey] || '';
+          ta.oninput = (e) => handleReflectionInput(e.target.value);
+          refWrap.appendChild(ta);
+          card.appendChild(refWrap);
+        }
+
+        container.appendChild(card);
+      });
+
+      renderPersonalTasksList();
+    }
+
+    function renderPersonalTasksList() {
+      const listEl = document.getElementById('personal-tasks-list');
+      const day = userState.selectedDay;
+      const dayMap = userState.completed[String(day)] || {};
+      listEl.innerHTML = '';
+
+      if (userState.customTasks.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'task-note';
+        empty.style.textAlign = 'center';
+        empty.style.paddingBlock = '0.75rem';
+        empty.innerHTML = 'لا توجد مهام شخصية مضافة بعد. اضغط على <strong>"+ إضافة مهمة خاصة بي"</strong> لإضافة وردك الخاص.';
+        listEl.appendChild(empty);
+        return;
+      }
+
+      userState.customTasks.forEach(task => {
+        const isOptional = task.type === 'optional';
+        const customCat = { type: task.type || 'core', allowExcuse: !isOptional };
+        const excused = isTaskExcused(day, customCat, task.id);
+        const isChecked = !excused && !!dayMap[task.id];
+        const noteText = task.note || task.subtitle || '';
+
+        const row = document.createElement('div');
+        row.className = 'personal-item' + (excused ? ' excused' : isChecked ? ' checked' : '');
+
+        const leftArea = document.createElement('div');
+        leftArea.className = 'task-main';
+        leftArea.onclick = () => {
+          if (excused) toggleTaskExcuse(customCat, task.id, task.title);
+          else toggleTaskCheck(task.id, task.title);
+        };
+
+        makeActivatable(leftArea, isChecked);
+        leftArea.setAttribute('aria-label', task.title + (excused ? ' — معذور (اضغط لإلغاء العذر)' : ''));
+
+        const checkBox = document.createElement('div');
+        checkBox.className = 'checkbox-box';
+        if (excused) {
+          checkBox.textContent = '—';
+        } else if (isChecked) {
+          checkBox.innerHTML = '<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>';
+        }
+
+        const textWrap = document.createElement('div');
+        textWrap.className = 'task-text-wrap';
+
+        const titleRow = document.createElement('div');
+        titleRow.style.display = 'flex';
+        titleRow.style.flexWrap = 'wrap';
+        titleRow.style.alignItems = 'center';
+        titleRow.style.gap = '0.4rem';
+
+        const titleP = document.createElement('p');
+        titleP.className = 'task-title';
+        if (isChecked) {
+          titleP.style.textDecoration = 'line-through';
+          titleP.style.color = 'var(--text-muted)';
+        }
+        titleP.textContent = task.title;
+
+        const kindPill = document.createElement('span');
+        kindPill.className = isOptional ? 'done-tag optional' : 'done-tag';
+        kindPill.textContent = isOptional ? '✨ نقاط تميّز' : 'أساسي';
+
+        titleRow.appendChild(titleP);
+        titleRow.appendChild(kindPill);
+        textWrap.appendChild(titleRow);
+
+        if (noteText) {
+          const noteP = document.createElement('p');
+          noteP.className = 'task-note';
+          noteP.textContent = noteText;
+          textWrap.appendChild(noteP);
+        }
+
+        leftArea.appendChild(checkBox);
+        leftArea.appendChild(textWrap);
+
+        const actionsDiv = document.createElement('div');
+        actionsDiv.className = 'personal-actions';
+
+        if (!isOptional) {
+          const excBtn = document.createElement('button');
+          excBtn.type = 'button';
+          excBtn.className = excused ? 'btn-task-excuse active' : 'btn-task-excuse';
+          excBtn.textContent = excused ? 'معذور' : 'عذر';
+          excBtn.onclick = () => toggleTaskExcuse(customCat, task.id, task.title);
+          actionsDiv.appendChild(excBtn);
+        }
+
+        const editBtn = document.createElement('button');
+        editBtn.type = 'button';
+        editBtn.className = 'icon-btn';
+        editBtn.title = 'تعديل';
+        editBtn.textContent = '✏️';
+        editBtn.onclick = () => editPersonalTask(task.id);
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'icon-btn danger';
+        delBtn.title = 'حذف';
+        delBtn.textContent = '🗑️';
+        delBtn.onclick = () => deletePersonalTask(task.id);
+
+        actionsDiv.appendChild(editBtn);
+        actionsDiv.appendChild(delBtn);
+
+        row.appendChild(leftArea);
+        row.appendChild(actionsDiv);
+        listEl.appendChild(row);
+      });
+    }
+
+    function toggleTaskCheck(taskId, taskLabel = 'الورد') {
+      if (!isValidId(taskId)) return;
+      const dayKey = String(userState.selectedDay);
+      if (!userState.completed[dayKey]) userState.completed[dayKey] = {};
+      if (!userState.excused[dayKey]) userState.excused[dayKey] = {};
+
+      // Clear excuse if user checks it as done
+      delete userState.excused[dayKey][taskId];
+
+      const previousVal = userState.completed[dayKey][taskId];
+      const previousTier = (taskId === 'n_qiyam' && userState.qiyamTiers) ? userState.qiyamTiers[dayKey] : undefined;
+      const isCurrentlyFull = getTaskCompletionValue(userState.completed[dayKey], taskId) >= 1;
+      const nextVal = !isCurrentlyFull;
+
+      if (nextVal) {
+        userState.completed[dayKey][taskId] = true;
+      } else {
+        delete userState.completed[dayKey][taskId];
+        if (taskId === 'n_qiyam' && userState.qiyamTiers) {
+          delete userState.qiyamTiers[dayKey];
+        }
+      }
+
+      persistUserState();
+      renderDailyTracker();
+
+      showToast(
+        nextVal ? `تم إنجاز: ${taskLabel} ✓` : `تم إلغاء تحديد: ${taskLabel}`,
+        false,
+        () => {
+          if (previousVal !== undefined) userState.completed[dayKey][taskId] = previousVal;
+          else delete userState.completed[dayKey][taskId];
+          if (taskId === 'n_qiyam' && userState.qiyamTiers) {
+            if (previousTier !== undefined) userState.qiyamTiers[dayKey] = previousTier;
+            else delete userState.qiyamTiers[dayKey];
+          }
+          persistUserState();
+          renderDailyTracker();
+        }
+      );
+    }
+
+    let reflectionTimer;
+    function handleReflectionInput(val) {
+      userState.notes[String(userState.selectedDay)] = String(val).slice(0, 5000);
+      persistUserState();
+
+      const badge = document.getElementById('reflection-saved-badge');
+      if (badge) {
+        badge.style.opacity = '1';
+        clearTimeout(reflectionTimer);
+        reflectionTimer = setTimeout(() => {
+          badge.style.opacity = '0';
+        }, 1500);
+      }
+    }
+
+    // ==================== USER PERSONAL TASK MODAL LOGIC ====================
+    function openPersonalTaskModal(defaultType = 'core') {
+      document.getElementById('personal-modal-heading').textContent = 'إضافة مهمة خاصة بي';
+      document.getElementById('personal-task-edit-id').value = '';
+      document.getElementById('personal-task-title').value = '';
+      document.getElementById('personal-task-note').value = '';
+      document.getElementById('personal-task-type').value = defaultType;
+      document.getElementById('personal-task-modal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('personal-task-title').focus(), 60);
+    }
+
+    function editPersonalTask(taskId) {
+      const task = userState.customTasks.find(t => t.id === taskId);
+      if (!task) return;
+      document.getElementById('personal-modal-heading').textContent = 'تعديل مهمتي الخاصة';
+      document.getElementById('personal-task-edit-id').value = task.id;
+      document.getElementById('personal-task-title').value = task.title;
+      document.getElementById('personal-task-note').value = task.note || task.subtitle || '';
+      document.getElementById('personal-task-type').value = task.type || 'core';
+      document.getElementById('personal-task-modal').classList.remove('hidden');
+    }
+
+    function closePersonalTaskModal() {
+      document.getElementById('personal-task-modal').classList.add('hidden');
+    }
+
+    function savePersonalTask() {
+      const editId = document.getElementById('personal-task-edit-id').value;
+      const title = document.getElementById('personal-task-title').value.trim();
+      const note = document.getElementById('personal-task-note').value.trim();
+      const type = document.getElementById('personal-task-type').value === 'optional' ? 'optional' : 'core';
+
+      if (!title) {
+        showToast('يرجى كتابة اسم المهمة أولاً', true);
+        return;
+      }
+
+      if (editId) {
+        const existing = userState.customTasks.find(t => t.id === editId);
+        if (existing) {
+          existing.title = title;
+          existing.note = note;
+          existing.type = type;
+        }
+        showToast('تم تعديل مهمتك الخاصة ✓');
+      } else {
+        userState.customTasks.push({
+          id: 'custom_' + Date.now(),
+          title,
+          note,
+          type
+        });
+        showToast('تمت إضافة مهمتك الخاصة إلى جدولك ✓');
+      }
+
+      persistUserState();
+      closePersonalTaskModal();
+      renderDailyTracker();
+    }
+
+    async function deletePersonalTask(taskId) {
+      const task = userState.customTasks.find(t => t.id === taskId);
+      if (!task) return;
+      const confirmed = await showInAppConfirm('حذف مهمة خاصة', `هل تريد حذف «${task.title}» من مهامك الخاصة؟`);
+      if (!confirmed) return;
+
+      userState.customTasks = userState.customTasks.filter(t => t.id !== taskId);
+      persistUserState();
+      renderDailyTracker();
+      showToast('تم حذف المهمة الخاصة');
+    }
+
+    // ==================== 30-DAY OVERVIEW RENDER ====================
+    function renderOverviewDashboard() {
+      const calStatus = detectTodayRajabDay();
+      let perfectDays = 0;
+      let totalBonus = 0;
+      let streak = 0;
+      let bestStreak = 0;
+
+      const grid = document.getElementById('overview-heatmap-grid');
+      grid.innerHTML = '';
+
+      for (let d = 1; d <= 30; d++) {
+        const meta = getRajabDayMeta(d);
+        const { percent, bonusDone } = calculateDayStats(d);
+        totalBonus += bonusDone;
+
+        if (percent === 100) perfectDays++;
+
+        const isFutureDay = d > calStatus.currentCalendarDay;
+        const isTodayInProgress = d === calStatus.currentCalendarDay && percent < 50;
+
+        if (percent >= 50) {
+          streak++;
+          if (streak > bestStreak) bestStreak = streak;
+        } else if (!isFutureDay && !isTodayInProgress) {
+          streak = 0;
+        }
+
+        let lvlClass = 'heat-cell';
+        if (percent === 100) lvlClass += ' lvl-3';
+        else if (percent >= 60) lvlClass += ' lvl-2';
+        else if (percent > 0) lvlClass += ' lvl-1';
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = lvlClass;
+        btn.onclick = () => {
+          selectDay(d);
+          switchTab('daily');
+        };
+        btn.innerHTML = `
+          <span style="font-size:0.65rem; opacity:0.82;">${meta.weekdayName}</span>
+          <span style="font-size:0.78rem; font-weight:800;">${toArabicNumbers(d)} رجب</span>
+          <span style="font-size:0.76rem; font-weight:800; margin-top:0.15rem;">${toArabicNumbers(percent)}٪</span>
+          ${bonusDone > 0 ? `<span style="font-size:0.65rem; margin-top:0.1rem;">✨ +${toArabicNumbers(bonusDone)}</span>` : ''}
+        `;
+        grid.appendChild(btn);
+      }
+
+      document.getElementById('overview-perfect-days').textContent = toArabicNumbers(perfectDays);
+      document.getElementById('overview-best-streak').textContent = `${toArabicNumbers(bestStreak)} أيام`;
+      document.getElementById('overview-bonus-total').textContent = toArabicNumbers(totalBonus);
+    }
+
+    // ==================== BACKUP, RESTORE & SHARE ====================
+    function openBackupModal() {
+      try {
+        const hasBackup = !!localStorage.getItem(PRE_IMPORT_BACKUP_KEY);
+        document.getElementById('btn-restore-pre-import').classList.toggle('hidden', !hasBackup);
+      } catch (e) {
+        document.getElementById('btn-restore-pre-import').classList.add('hidden');
+      }
+      document.getElementById('backup-modal').classList.remove('hidden');
+    }
+
+    function closeBackupModal() {
+      document.getElementById('backup-modal').classList.add('hidden');
+    }
+
+    function exportBackupFile() {
+      const dataObj = {
+        app: 'zad-rajab',
+        version: USER_SCHEMA_VERSION,
+        schemaVersion: USER_SCHEMA_VERSION,
+        exportedAt: new Date().toISOString(),
+        userState
+      };
+      const blob = new Blob([JSON.stringify(dataObj, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `zad-rajab-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 2500);
+      showToast('تم تحميل ملف النسخة الاحتياطية ✓');
+    }
+
+    function validateImportedObject(parsed) {
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return { ok: false };
+      if (parsed.app && parsed.app !== 'zad-rajab') return { ok: false };
+      if (Number(parsed.version || 0) > USER_SCHEMA_VERSION) {
+        return { ok: false, reason: 'إصدار الملف أحدث من إصدار التطبيق الحالي؛ تم رفض الاستيراد.' };
+      }
+
+      const importedState = parsed.userState ? parsed.userState : parsed;
+      if (!importedState || typeof importedState !== 'object' || Array.isArray(importedState)) return { ok: false };
+      if (!importedState.completed || typeof importedState.completed !== 'object' || Array.isArray(importedState.completed)) {
+        return { ok: false };
+      }
+
+      for (const key of Object.keys(importedState)) {
+        if (!isSafeKey(key)) return { ok: false };
+      }
+      if (Number(importedState.schemaVersion || 0) > USER_SCHEMA_VERSION) {
+        return { ok: false, reason: 'إصدار الملف أحدث من إصدار التطبيق الحالي؛ تم رفض الاستيراد.' };
+      }
+
+      if (importedState.selectedDay !== undefined &&
+          (!Number.isInteger(importedState.selectedDay) || importedState.selectedDay < 1 || importedState.selectedDay > 30)) {
+        return { ok: false };
+      }
+
+      for (const dayKey of Object.keys(importedState.completed)) {
+        if (!isSafeKey(dayKey) || !/^(?:[1-9]|[12][0-9]|30)$/.test(dayKey)) return { ok: false };
+        const tasks = importedState.completed[dayKey];
+        if (!tasks || typeof tasks !== 'object' || Array.isArray(tasks)) return { ok: false };
+        for (const id of Object.keys(tasks)) {
+          if (!isSafeKey(id) || !isValidId(id) || !isValidCompletionValue(tasks[id])) return { ok: false };
+        }
+      }
+
+      if (importedState.excused !== undefined) {
+        if (!importedState.excused || typeof importedState.excused !== 'object' || Array.isArray(importedState.excused)) {
+          return { ok: false };
+        }
+        for (const dayKey of Object.keys(importedState.excused)) {
+          if (!isSafeKey(dayKey) || !/^(?:[1-9]|[12][0-9]|30)$/.test(dayKey)) return { ok: false };
+          const tasks = importedState.excused[dayKey];
+          if (!tasks || typeof tasks !== 'object' || Array.isArray(tasks)) return { ok: false };
+          for (const id of Object.keys(tasks)) {
+            if (!isSafeKey(id) || !isValidId(id) || typeof tasks[id] !== 'boolean') return { ok: false };
+          }
+        }
+      }
+
+      if (importedState.notes !== undefined) {
+        if (!importedState.notes || typeof importedState.notes !== 'object' || Array.isArray(importedState.notes)) {
+          return { ok: false };
+        }
+        for (const dayKey of Object.keys(importedState.notes)) {
+          if (!isSafeKey(dayKey) || !/^(?:[1-9]|[12][0-9]|30)$/.test(dayKey) || typeof importedState.notes[dayKey] !== 'string' || importedState.notes[dayKey].length > 5000) {
+            return { ok: false };
+          }
+        }
+      }
+
+      if (importedState.customTasks !== undefined) {
+        if (!Array.isArray(importedState.customTasks) || importedState.customTasks.length > 100 || !importedState.customTasks.every(isValidCustomTask)) {
+          return { ok: false };
+        }
+      }
+
+      if (importedState.goals !== undefined && (typeof importedState.goals !== 'object' || Array.isArray(importedState.goals))) {
+        return { ok: false };
+      }
+
+      if (importedState.qiyamTiers !== undefined && (typeof importedState.qiyamTiers !== 'object' || Array.isArray(importedState.qiyamTiers))) {
+        return { ok: false };
+      }
+
+      if (importedState.userName !== undefined && typeof importedState.userName !== 'string') {
+        return { ok: false };
+      }
+
+      return { ok: true, state: importedState };
+    }
+
+    function handleImportFileSelection(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      if (file.size > 2 * 1024 * 1024) {
+        showToast('حجم ملف النسخة الاحتياطية أكبر من المسموح (2MB)', true);
+        event.target.value = '';
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = async function (e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const check = validateImportedObject(parsed);
+          if (!check.ok) {
+            showToast(check.reason || 'الملف غير صالح أو تالف؛ تم رفض الاستيراد بأمان', true);
+            return;
+          }
+
+          const confirmed = await showInAppConfirm(
+            'استيراد نسخة احتياطية',
+            'سيتم استبدال الإنجازات الحالية بالبيانات الموجودة في الملف (مع حفظ نسخة احتياطية تلقائية للرجوع إليها). هل تريد المتابعة؟'
+          );
+          if (!confirmed) return;
+
+          try {
+            localStorage.setItem(PRE_IMPORT_BACKUP_KEY, JSON.stringify(userState));
+          } catch (snapErr) {
+            console.warn('Could not save pre-import snapshot:', snapErr);
+            showToast('لم يتم الاستيراد لأن حفظ نسخة احتياطية من بياناتك الحالية فشل. صدّر بياناتك أولاً.', true);
+            return;
+          }
+
+          const imp = check.state;
+          const previousState = userState;
+          userState = {
+            schemaVersion: USER_SCHEMA_VERSION,
+            selectedDay: imp.selectedDay || 1,
+            completed: imp.completed,
+            excused: imp.excused || {},
+            notes: imp.notes || {},
+            customTasks: imp.customTasks || [],
+            goals: sanitizeGoals(imp.goals),
+            qiyamTiers: sanitizeQiyamTiers(imp.qiyamTiers),
+            userName: sanitizeUserName(imp.userName) || sanitizeUserName(userState.userName)
+          };
+          ensureDayKeys();
+
+          if (!persistUserState()) {
+            userState = previousState;
+            showToast('تعذر حفظ البيانات المستوردة؛ بقيت بياناتك الحالية كما هي.', true);
+            return;
+          }
+          renderDailyTracker();
+          closeBackupModal();
+          showToast('تم استيراد بياناتك وإنجازاتك بنجاح ✓');
+        } catch (err) {
+          console.error('Import rejected:', err);
+          showToast('الملف غير صالح أو لا يتوافق مع التطبيق؛ لم يتم استيراده', true);
+        } finally {
+          event.target.value = '';
+        }
+      };
+      reader.onerror = () => {
+        showToast('تعذر قراءة الملف', true);
+        event.target.value = '';
+      };
+      reader.readAsText(file);
+    }
+
+    async function restorePreImportBackup() {
+      try {
+        const raw = localStorage.getItem(PRE_IMPORT_BACKUP_KEY);
+        if (!raw) {
+          showToast('لا توجد نسخة سابقة للاسترجاع', true);
+          return;
+        }
+        const confirmed = await showInAppConfirm(
+          'استرجاع النسخة السابقة',
+          'هل تريد التراجع عن الاستيراد الأخير واستعادة بياناتك السابقة؟'
+        );
+        if (!confirmed) return;
+
+        const probe = JSON.parse(raw);
+        if (!probe || typeof probe !== 'object' || Array.isArray(probe)) throw new Error('bad snapshot');
+        localStorage.setItem(USER_STORAGE_KEY, raw);
+        loadAndSmartMergeUserState();
+        renderDailyTracker();
+        closeBackupModal();
+        showToast('تم استرجاع بياناتك السابقة بنجاح ✓');
+      } catch (err) {
+        showToast('تعذر استرجاع النسخة السابقة', true);
+      }
+    }
+
+    async function resetAllUserData() {
+      const confirmed = await showInAppConfirm(
+        'مسح كل البيانات',
+        'سيتم مسح كل إنجازاتك وأعذارك ومهامك الخاصة وخواطرك واسمك من هذا المتصفح، مع حفظ نسخة تتيح لك الرجوع عنها من نافذة الحفظ والاستعادة. هل تريد المتابعة؟'
+      );
+      if (!confirmed) return;
+
+      try {
+        localStorage.setItem(PRE_IMPORT_BACKUP_KEY, JSON.stringify(userState));
+      } catch (snapErr) {
+        showToast('لم يتم المسح لأن حفظ نسخة احتياطية من بياناتك الحالية فشل. صدّر بياناتك أولاً.', true);
+        return;
+      }
+
+      const previousState = userState;
+      userState = {
+        schemaVersion: USER_SCHEMA_VERSION,
+        selectedDay: detectTodayRajabDay().day,
+        completed: {},
+        excused: {},
+        notes: {},
+        customTasks: [],
+        goals: {},
+        qiyamTiers: {},
+        userName: ''
+      };
+      ensureDayKeys();
+
+      if (!persistUserState()) {
+        userState = previousState;
+        showToast('تعذر المسح؛ بقيت بياناتك الحالية كما هي.', true);
+        return;
+      }
+      renderDailyTracker();
+      closeBackupModal();
+      showToast('تم مسح البيانات وبدء صفحة جديدة ✓');
+    }
+
+    async function copyTextSafe(text, successMsg) {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast(successMsg);
+          return;
+        } catch (e) {
+          // Fall through to execCommand
+        }
+      }
+
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (e) {
+        showToast('تعذر النسخ تلقائياً', true);
+      }
+      document.body.removeChild(ta);
+    }
+
+    function copyCleanShareLink() {
+      const cleanLink = window.location.origin + window.location.pathname;
+      copyTextSafe(cleanLink, 'تم نسخ رابط الصفحة النظيف للمشاركة ✓');
+      closeBackupModal();
+    }
+
+    async function shareDailyProgress() {
+      const day = userState.selectedDay;
+      const dayKey = String(day);
+      const meta = getRajabDayMeta(day);
+      const { coreDone, coreTotal, percent, bonusDone } = calculateDayStats(day);
+      const dayMap = userState.completed[dayKey] || {};
+      const activeCats = getActiveCategoriesForDay(day);
+
+      let msg = `🌱 *${editableConfig.appTitle} — شهر الزرع*\n`;
+      const shareName = sanitizeUserName(userState.userName);
+      if (shareName) {
+        msg += `👤 *${shareName}*\n`;
+      }
+      msg += `📅 *${toArabicNumbers(day)} رجب ١٤٤٨ هـ (${meta.gregorianText})*\n`;
+      msg += `📊 الإنجاز الأساسي: *${toArabicNumbers(percent)}٪* (${toArabicNumbers(coreDone)}/${toArabicNumbers(coreTotal)})\n`;
+      if (bonusDone > 0) {
+        msg += `✨ نقاط التميّز (أعمال البر والقيام): *+${toArabicNumbers(bonusDone)}*\n`;
+      }
+      msg += `\n`;
+
+      activeCats.forEach(cat => {
+        msg += `*${cat.title}:*\n`;
+        cat.resolvedTasks.forEach(t => {
+          if (isTaskExcused(day, cat, t.id)) {
+            msg += `🌿 ${t.effectiveTitle} (معذور)\n`;
+          } else {
+            const val = getTaskCompletionValue(dayMap, t.id);
+            let extra = '';
+            if (t.id === 'n_qiyam' && val >= 1 && userState.qiyamTiers && userState.qiyamTiers[dayKey]) {
+              const tierObj = QIYAM_TIERS.find(x => x.rakahs === userState.qiyamTiers[dayKey]);
+              if (tierObj) extra = ` (${tierObj.label})`;
+            } else if (val > 0 && val < 1) {
+              extra = ` (${toArabicNumbers(Math.round(val * 100))}٪)`;
+            }
+            const icon = val >= 1 ? '✅' : val > 0 ? '🌗' : '⬜';
+            msg += `${icon} ${t.effectiveTitle}${extra}\n`;
+          }
+        });
+      });
+
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: `${editableConfig.appTitle} — ${toArabicNumbers(day)} رجب`,
+            text: msg
+          });
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+
+      await copyTextSafe(msg, 'تم نسخ ملخص إنجاز اليوم! جاهز للصق في واتساب ✓');
+    }
+
+    // ==================== ADMIN MODE ACTIVATION & VISUAL EDITOR ====================
+    let secretTapCount = 0;
+    let secretTapTimer = null;
+
+    function handleSecretTitleTap() {
+      if (isAdmin) {
+        openAdminModal();
+        return;
+      }
+      secretTapCount++;
+      clearTimeout(secretTapTimer);
+      secretTapTimer = setTimeout(() => {
+        secretTapCount = 0;
+      }, 1800);
+
+      if (secretTapCount >= 5) {
+        secretTapCount = 0;
+        document.getElementById('admin-passcode-input').value = '';
+        document.getElementById('admin-passcode-modal').classList.remove('hidden');
+        setTimeout(() => document.getElementById('admin-passcode-input').focus(), 60);
+      }
+    }
+
+    function closeAdminPasscodeModal() {
+      document.getElementById('admin-passcode-modal').classList.add('hidden');
+    }
+
+    function verifyAdminPasscode() {
+      const val = document.getElementById('admin-passcode-input').value.trim();
+      if (checkAdminPasscode(val)) {
+        closeAdminPasscodeModal();
+        enableAdminMode();
+        openAdminModal();
+        showToast('تم تفعيل وضع المشرف بنجاح ✓');
+      } else {
+        showToast('الرمز السري غير صحيح', true);
+      }
+    }
+
+    function enableAdminMode() {
+      isAdmin = true;
+      document.getElementById('admin-top-bar').classList.remove('hidden');
+    }
+
+    function openAdminModal() {
+      if (!isAdmin) return;
+      document.getElementById('admin-edit-title').value = editableConfig.appTitle;
+      document.getElementById('admin-edit-subtitle').value = editableConfig.appSubtitle;
+      const y = String(editableConfig.rajabStartYear).padStart(4, '0');
+      const m = String(editableConfig.rajabStartMonth).padStart(2, '0');
+      const d = String(editableConfig.rajabStartDay).padStart(2, '0');
+      document.getElementById('admin-edit-start-date').value = `${y}-${m}-${d}`;
+      renderAdminCategoriesEditor();
+      document.getElementById('admin-editor-modal').classList.remove('hidden');
+    }
+
+    function closeAdminModal() {
+      document.getElementById('admin-editor-modal').classList.add('hidden');
+      renderHeaderMeta();
+      updatePreRajabBanner();
+      renderDailyTracker();
+    }
+
+    function syncAdminMeta() {
+      const t = document.getElementById('admin-edit-title').value.trim();
+      const s = document.getElementById('admin-edit-subtitle').value.trim();
+      const dateStr = document.getElementById('admin-edit-start-date').value;
+      if (t) editableConfig.appTitle = t;
+      editableConfig.appSubtitle = s;
+      if (/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) {
+        const [yy, mm, dd] = dateStr.split('-').map(Number);
+        editableConfig.rajabStartYear = yy;
+        editableConfig.rajabStartMonth = mm;
+        editableConfig.rajabStartDay = dd;
+      }
+      renderHeaderMeta();
+      updatePreRajabBanner();
+      renderDailyTracker();
+    }
+
+    function adminChangePasscode() {
+      const input = document.getElementById('admin-new-passcode');
+      const val = input.value.trim();
+      if (val.length < 10 || val.length > 128) {
+        showToast('الرمز يجب أن يكون ١٠ أحرف على الأقل', true);
+        return;
+      }
+      const bytes = new Uint8Array(8);
+      if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(bytes);
+      else for (let i = 0; i < 8; i++) bytes[i] = Math.floor(Math.random() * 256);
+      const salt = Array.from(bytes).map(b => b.toString(16).padStart(2, '0')).join('');
+      editableConfig.adminSalt = salt;
+      editableConfig.adminHash = computeAdminHash(val, salt);
+      input.value = '';
+      showToast('تم تجهيز الرمز الجديد — نزّل index.html المحدّث لتطبيقه ✓');
+    }
+
+    function adminAddMajorCategory() {
+      const nameInput = document.getElementById('admin-new-cat-name');
+      const badgeInput = document.getElementById('admin-new-cat-badge');
+      const kindSelect = document.getElementById('admin-new-cat-kind');
+      const name = nameInput.value.trim();
+      if (!name) {
+        showToast('اكتب اسم القسم الجديد أولاً', true);
+        return;
+      }
+
+      const kind = kindSelect.value === 'optional' ? 'optional' : 'core';
+      editableCategories.push({
+        id: 'cat_' + Date.now(),
+        title: name,
+        headerNote: badgeInput.value.trim(),
+        type: kind,
+        schedule: 'all',
+        allowExcuse: kind === 'core',
+        tasks: []
+      });
+
+      nameInput.value = '';
+      badgeInput.value = '';
+      renderAdminCategoriesEditor();
+      renderDailyTracker();
+      showToast('تمت إضافة القسم الكبير ✓');
+    }
+
+    function adminEditCategoryField(cIdx, field, val) {
+      if (field === 'title' && !val.trim()) return;
+      editableCategories[cIdx][field] = val.trim();
+      if (field === 'type' && editableCategories[cIdx].id !== 'cat_prayers') {
+        editableCategories[cIdx].allowExcuse = (val === 'core');
+      }
+      renderDailyTracker();
+    }
+
+    function adminMoveCategory(cIdx, delta) {
+      const target = cIdx + delta;
+      if (target < 0 || target >= editableCategories.length) return;
+      const tmp = editableCategories[cIdx];
+      editableCategories[cIdx] = editableCategories[target];
+      editableCategories[target] = tmp;
+      renderAdminCategoriesEditor();
+      renderDailyTracker();
+    }
+
+    async function adminDeleteCategory(cIdx) {
+      if (editableCategories[cIdx].id === 'cat_prayers') {
+        showToast('لا يمكن حذف قسم الصلوات الخمس', true);
+        return;
+      }
+      if (editableCategories.length <= 1) {
+        showToast('يجب بقاء قسم واحد على الأقل', true);
+        return;
+      }
+      const categoryTitle = editableCategories[cIdx]?.title || 'هذا القسم';
+      const confirmed = await showInAppConfirm('حذف قسم رئيسي', `هل أنت متأكد من حذف قسم «${categoryTitle}» بكل مهامه؟`);
+      if (!confirmed) return;
+
+      editableCategories.splice(cIdx, 1);
+      renderAdminCategoriesEditor();
+      renderDailyTracker();
+      showToast('تم حذف القسم');
+    }
+
+    function adminAddTaskToCategory(cIdx) {
+      const titleInput = document.getElementById(`admin-add-task-title-${cIdx}`);
+      const noteInput = document.getElementById(`admin-add-task-note-${cIdx}`);
+      const sinceInput = document.getElementById(`admin-add-task-since-${cIdx}`);
+      const title = titleInput.value.trim();
+      if (!title) {
+        showToast('اكتب اسم الورد أولاً', true);
+        return;
+      }
+
+      const sinceVal = Math.max(1, Math.min(30, parseInt(sinceInput.value, 10) || 1));
+
+      editableCategories[cIdx].tasks.push({
+        id: 't_' + Date.now() + '_' + Math.floor(Math.random() * 999),
+        title,
+        note: noteInput.value.trim(),
+        since: sinceVal
+      });
+
+      titleInput.value = '';
+      noteInput.value = '';
+      renderAdminCategoriesEditor();
+      renderDailyTracker();
+      showToast('تمت إضافة الورد والملاحظة ✓');
+    }
+
+    function adminEditTaskField(cIdx, tIdx, field, val) {
+      if (field === 'title' && !val.trim()) return;
+      if (field === 'since') {
+        editableCategories[cIdx].tasks[tIdx].since = Math.max(1, Math.min(30, parseInt(val, 10) || 1));
+      } else {
+        editableCategories[cIdx].tasks[tIdx][field] = val.trim();
+      }
+      renderDailyTracker();
+    }
+
+    function adminMoveTask(cIdx, tIdx, delta) {
+      const list = editableCategories[cIdx].tasks;
+      const target = tIdx + delta;
+      if (target < 0 || target >= list.length) return;
+      const tmp = list[tIdx];
+      list[tIdx] = list[target];
+      list[target] = tmp;
+      renderAdminCategoriesEditor();
+      renderDailyTracker();
+    }
+
+    async function adminDeleteTask(cIdx, tIdx) {
+      const task = editableCategories[cIdx].tasks[tIdx];
+      if (task && NON_EXCUSABLE_TASK_IDS.has(task.id)) {
+        showToast('لا يمكن حذف الصلوات الخمس المفروضة', true);
+        return;
+      }
+      const taskTitle = task?.title || 'هذا الورد';
+      const confirmed = await showInAppConfirm('حذف ورد', `هل أنت متأكد من حذف «${taskTitle}»؟`);
+      if (!confirmed) return;
+
+      editableCategories[cIdx].tasks.splice(tIdx, 1);
+      renderAdminCategoriesEditor();
+      renderDailyTracker();
+      showToast('تم حذف الورد');
+    }
+
+    function renderAdminCategoriesEditor() {
+      const wrapper = document.getElementById('admin-categories-editor-list');
+      wrapper.innerHTML = '';
+
+      editableCategories.forEach((cat, cIdx) => {
+        const isPrayerCat = cat.id === 'cat_prayers';
+        const card = document.createElement('div');
+        card.className = 'admin-cat-card';
+
+        const topRow = document.createElement('div');
+        topRow.className = 'admin-cat-top';
+
+        const inputsGroup = document.createElement('div');
+        inputsGroup.style.display = 'flex';
+        inputsGroup.style.flexWrap = 'wrap';
+        inputsGroup.style.gap = '0.4rem';
+        inputsGroup.style.flex = '1';
+
+        const catTitleIn = document.createElement('input');
+        catTitleIn.type = 'text';
+        catTitleIn.className = 'field-input';
+        catTitleIn.style.width = 'auto';
+        catTitleIn.style.flex = '1';
+        catTitleIn.style.fontWeight = '800';
+        catTitleIn.value = cat.title;
+        catTitleIn.onchange = (e) => adminEditCategoryField(cIdx, 'title', e.target.value);
+
+        const catNoteIn = document.createElement('input');
+        catNoteIn.type = 'text';
+        catNoteIn.className = 'field-input';
+        catNoteIn.style.width = 'auto';
+        catNoteIn.style.flex = '1';
+        catNoteIn.placeholder = 'وصف بجانب العنوان';
+        catNoteIn.value = cat.headerNote || '';
+        catNoteIn.onchange = (e) => adminEditCategoryField(cIdx, 'headerNote', e.target.value);
+
+        const catTypeSel = document.createElement('select');
+        catTypeSel.className = 'field-select';
+        catTypeSel.style.width = 'auto';
+        catTypeSel.disabled = isPrayerCat;
+        catTypeSel.innerHTML = `
+          <option value="core" ${cat.type === 'core' ? 'selected' : ''}>أساسي (١٠٠٪)</option>
+          <option value="optional" ${cat.type === 'optional' ? 'selected' : ''}>اختياري (نقاط تميّز)</option>
+        `;
+        catTypeSel.onchange = (e) => adminEditCategoryField(cIdx, 'type', e.target.value);
+
+        inputsGroup.appendChild(catTitleIn);
+        inputsGroup.appendChild(catNoteIn);
+        inputsGroup.appendChild(catTypeSel);
+
+        const catBtns = document.createElement('div');
+        catBtns.style.display = 'flex';
+        catBtns.style.gap = '0.3rem';
+
+        const upCat = document.createElement('button');
+        upCat.type = 'button';
+        upCat.className = 'btn-secondary';
+        upCat.textContent = '▲';
+        upCat.disabled = cIdx === 0;
+        upCat.onclick = () => adminMoveCategory(cIdx, -1);
+
+        const downCat = document.createElement('button');
+        downCat.type = 'button';
+        downCat.className = 'btn-secondary';
+        downCat.textContent = '▼';
+        downCat.disabled = cIdx === editableCategories.length - 1;
+        downCat.onclick = () => adminMoveCategory(cIdx, 1);
+
+        const delCat = document.createElement('button');
+        delCat.type = 'button';
+        delCat.className = 'btn-danger';
+        delCat.textContent = 'حذف القسم';
+        delCat.disabled = isPrayerCat;
+        delCat.onclick = () => adminDeleteCategory(cIdx);
+
+        catBtns.appendChild(upCat);
+        catBtns.appendChild(downCat);
+        catBtns.appendChild(delCat);
+
+        topRow.appendChild(inputsGroup);
+        topRow.appendChild(catBtns);
+        card.appendChild(topRow);
+
+        cat.tasks.forEach((task, tIdx) => {
+          const tRow = document.createElement('div');
+          tRow.className = 'admin-task-row';
+
+          const tTitleIn = document.createElement('input');
+          tTitleIn.type = 'text';
+          tTitleIn.className = 'field-input';
+          tTitleIn.style.flex = '1 1 11rem';
+          tTitleIn.style.fontWeight = '700';
+          tTitleIn.value = task.title;
+          tTitleIn.onchange = (e) => adminEditTaskField(cIdx, tIdx, 'title', e.target.value);
+
+          const tNoteIn = document.createElement('input');
+          tNoteIn.type = 'text';
+          tNoteIn.className = 'field-input';
+          tNoteIn.style.flex = '1 1 12rem';
+          tNoteIn.placeholder = 'ملاحظة شفافة تحت الورد';
+          tNoteIn.value = task.note || '';
+          tNoteIn.onchange = (e) => adminEditTaskField(cIdx, tIdx, 'note', e.target.value);
+
+          const tSinceIn = document.createElement('input');
+          tSinceIn.type = 'number';
+          tSinceIn.min = '1';
+          tSinceIn.max = '30';
+          tSinceIn.title = 'يظهر بدءاً من يوم رجب رقم';
+          tSinceIn.className = 'field-input';
+          tSinceIn.style.width = '4.4rem';
+          tSinceIn.value = String(task.since || 1);
+          tSinceIn.onchange = (e) => adminEditTaskField(cIdx, tIdx, 'since', e.target.value);
+
+          const tActions = document.createElement('div');
+          tActions.style.display = 'flex';
+          tActions.style.gap = '0.25rem';
+
+          const upT = document.createElement('button');
+          upT.type = 'button';
+          upT.className = 'icon-btn';
+          upT.textContent = '▲';
+          upT.disabled = tIdx === 0;
+          upT.onclick = () => adminMoveTask(cIdx, tIdx, -1);
+
+          const downT = document.createElement('button');
+          downT.type = 'button';
+          downT.className = 'icon-btn';
+          downT.textContent = '▼';
+          downT.disabled = tIdx === cat.tasks.length - 1;
+          downT.onclick = () => adminMoveTask(cIdx, tIdx, 1);
+
+          const delT = document.createElement('button');
+          delT.type = 'button';
+          delT.className = 'icon-btn danger';
+          delT.textContent = 'حذف';
+          delT.disabled = NON_EXCUSABLE_TASK_IDS.has(task.id);
+          delT.onclick = () => adminDeleteTask(cIdx, tIdx);
+
+          tActions.appendChild(upT);
+          tActions.appendChild(downT);
+          tActions.appendChild(delT);
+
+          tRow.appendChild(tTitleIn);
+          tRow.appendChild(tNoteIn);
+          tRow.appendChild(tSinceIn);
+          tRow.appendChild(tActions);
+          card.appendChild(tRow);
+        });
+
+        const addRow = document.createElement('div');
+        addRow.style.display = 'flex';
+        addRow.style.flexWrap = 'wrap';
+        addRow.style.gap = '0.45rem';
+        addRow.style.marginTop = '0.65rem';
+
+        const defaultSince = Math.max(1, Math.min(30, userState.selectedDay || 1));
+        addRow.innerHTML = `
+          <input id="admin-add-task-title-${cIdx}" type="text" placeholder="اسم ورد جديد داخل ${escapeHTML(cat.title)}" class="field-input" style="flex:1 1 11rem;" />
+          <input id="admin-add-task-note-${cIdx}" type="text" placeholder="ملاحظة شفافة تحت الورد (اختياري)" class="field-input" style="flex:1 1 11rem;" />
+          <input id="admin-add-task-since-${cIdx}" type="number" min="1" max="30" value="${defaultSince}" title="يظهر بدءاً من يوم رجب رقم" class="field-input" style="width:4.4rem;" />
+        `;
+        const addBtn = document.createElement('button');
+        addBtn.type = 'button';
+        addBtn.className = 'btn-primary';
+        addBtn.textContent = '+ إضافة ورد';
+        addBtn.onclick = () => adminAddTaskToCategory(cIdx);
+        addRow.appendChild(addBtn);
+
+        card.appendChild(addRow);
+        wrapper.appendChild(card);
+      });
+    }
+
+    // ==================== CLEAN SERIALIZATION OF UPDATED index.html ====================
+    function serializeSafeJsonForScript(obj) {
+      return JSON.stringify(obj, null, 6).replace(/</g, '\\u003c');
+    }
+
+    async function downloadUpdatedIndexHtml() {
+      try {
+        let rawTemplate = '';
+        try {
+          const res = await fetch(window.location.pathname, { cache: 'no-store' });
+          if (res.ok) {
+            rawTemplate = await res.text();
+          }
+        } catch (err) {
+          // Local file:// protocol fallback
+        }
+
+        if (!rawTemplate || !rawTemplate.includes('/*__CONFIG_START__*/')) {
+          rawTemplate = PRISTINE_HTML;
+        }
+
+        const startTag = '/*__CONFIG_START__*/';
+        const endTag = '/*__CONFIG_END__*/';
+        const sIdx = rawTemplate.indexOf(startTag);
+        const eIdx = rawTemplate.indexOf(endTag);
+
+        if (sIdx === -1 || eIdx === -1) {
+          showToast('تعذر العثور على كتلة الإعدادات في الملف', true);
+          return;
+        }
+
+        const serializedBlock =
+          `${startTag}\n` +
+          `    const APP_CONFIG = ${serializeSafeJsonForScript(editableConfig)};\n\n` +
+          `    const DEFAULT_CONFIG = ${serializeSafeJsonForScript(editableCategories)};\n` +
+          `    ${endTag}`;
+
+        const cleanFileContent =
+          rawTemplate.slice(0, sIdx) +
+          serializedBlock +
+          rawTemplate.slice(eIdx + endTag.length);
+
+        const blob = new Blob([cleanFileContent], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'index.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 2500);
+
+        showToast('تم تنزيل index.html النظيف والمحدّث وجاهز للرفع على GitHub ✓');
+      } catch (err) {
+        console.error(err);
+        showToast('حدث خطأ أثناء إنشاء الملف', true);
+      }
+    }
+
+    // ==================== TOAST WITH OPTIONAL UNDO ====================
+    function showToast(msg, isError = false, undoCallback = null) {
+      const container = document.getElementById('toast-container');
+      container.innerHTML = '';
+
+      const el = document.createElement('div');
+      el.className = isError ? 'toast-item error' : 'toast-item';
+
+      const span = document.createElement('span');
+      span.textContent = msg;
+      el.appendChild(span);
+
+      if (typeof undoCallback === 'function') {
+        const undoBtn = document.createElement('button');
+        undoBtn.type = 'button';
+        undoBtn.className = 'btn-undo';
+        undoBtn.textContent = 'تراجع ↩';
+        undoBtn.onclick = () => {
+          undoCallback();
+          el.remove();
+        };
+        el.appendChild(undoBtn);
+      }
+
+      container.appendChild(el);
+
+      setTimeout(() => {
+        if (!el.parentNode) return;
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, undoCallback ? 4000 : 2800);
+    }
+
+    // ==================== CROSS-TAB STORAGE SYNC & INIT ====================
+    window.addEventListener('storage', (event) => {
+      if (event.key === THEME_STORAGE_KEY && event.newValue) {
+        setDarkModeClass(event.newValue === 'dark');
+      }
+      if (event.key === USER_STORAGE_KEY && event.newValue) {
+        loadAndSmartMergeUserState();
+        renderDailyTracker();
+      }
+    });
+
+    // ==================== PWA: تسجيل الـ service worker ====================
+    if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch((err) => console.warn('SW registration failed:', err));
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', bootstrapApp);
+  </script>
+</body>
+</html>
