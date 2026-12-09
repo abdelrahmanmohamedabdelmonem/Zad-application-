@@ -1096,6 +1096,36 @@
       font-weight: 800;
     }
 
+    .btn-task-mode {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.25rem 0.52rem;
+      border-radius: 0.45rem;
+      background: var(--gold-100);
+      border: 1px solid rgba(217, 173, 59, 0.42);
+      color: var(--gold-600);
+      transition: all 0.15s ease;
+    }
+
+    .btn-task-mode:hover {
+      background: var(--emerald-50);
+      border-color: rgba(30, 107, 82, 0.35);
+      color: var(--emerald-700);
+    }
+
+    .btn-task-mode.is-core {
+      background: var(--emerald-50);
+      border-color: rgba(30, 107, 82, 0.38);
+      color: var(--emerald-700);
+      font-weight: 800;
+    }
+
+    .btn-task-mode.is-core:hover {
+      background: var(--gold-100);
+      border-color: rgba(217, 173, 59, 0.42);
+      color: var(--gold-600);
+    }
+
     .done-tag {
       flex-shrink: 0;
       font-size: 0.7rem;
@@ -1612,15 +1642,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
   </style>
-  <!-- PWA -->
-  <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#185742" />
-  <link rel="icon" type="image/png" href="icon-192.png" />
-  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="زاد رجب" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 </head>
 <body>
 
@@ -1788,9 +1809,6 @@
             <p class="celebration-sub">بارك الله في غرسك، ويمكنك الاستزادة من أعمال البر وقيام الليل لنيل نقاط تميّز إضافية.</p>
           </div>
         </div>
-        <button type="button" onclick="shareDailyProgress()" class="btn-gold">
-          مشاركة الإنجاز
-        </button>
       </div>
 
       <!-- Default & Seasonal Categories Container -->
@@ -1810,16 +1828,6 @@
         <div id="personal-tasks-list" class="tasks-list"></div>
       </div>
 
-      <!-- Bottom Share Summary Bar -->
-      <div class="share-bar">
-        <p>شارك ملخص إنجازك اليومي على واتساب أو تليجرام لتشجيع صحابك وأهلك:</p>
-        <button type="button" onclick="shareDailyProgress()" class="btn-primary">
-          <svg width="16" height="16" fill="none" stroke="#E5BE53" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2"/>
-          </svg>
-          <span>مشاركة / نسخ ملخص اليوم</span>
-        </button>
-      </div>
     </section>
 
     <!-- ==================== TAB 2: 30-DAY OVERVIEW ==================== -->
@@ -2190,7 +2198,7 @@
         schedule: "all",
         allowExcuse: true,
         tasks: [
-          { id: "r_fajr_pre", title: "سنتان قبل الفجر", note: "خير من الدنيا وما فيها", since: 1 },
+          { id: "r_fajr_pre", title: "ركعتان قبل الفجر", note: "خير من الدنيا وما فيها", since: 1 },
           { id: "r_dhuhr_pre", title: "أربع ركعات قبل الظهر", note: "", hideOnFriday: true, since: 1 },
           { id: "r_dhuhr_post", title: "ركعتان بعد الظهر", note: "أو أربع", hideOnFriday: true, since: 1 },
           { id: "r_maghrib_post", title: "ركعتان بعد المغرب", note: "", since: 1 },
@@ -2520,6 +2528,7 @@
       notes: {},         // { "1": "reflection text", ... }
       customTasks: [],   // [{ id: "custom_123", title: "...", note: "...", type: "core" | "optional" }]
       goals: {},         // { "q_tilawah": [{ fromDay: 1, amount: 5, unit: "صفحة" }, { fromDay: 4, amount: 20, unit: "صفحة" }], ... }
+      taskModes: {},     // { "b_parents": [{ fromDay: 1, type: "core" }, { fromDay: 8, type: "optional" }], ... }
       qiyamTiers: {},    // { "1": "10", "2": "10+", ... }
       userName: ''       // optional display name (max 40 chars)
     };
@@ -2666,6 +2675,81 @@
       }
     }
 
+    function sanitizeTaskModes(rawModes) {
+      const clean = {};
+      if (!rawModes || typeof rawModes !== 'object' || Array.isArray(rawModes)) return clean;
+      for (const tid of Object.keys(rawModes)) {
+        if (!isSafeKey(tid) || !isValidId(tid)) continue;
+        const rawList = rawModes[tid];
+        if (!Array.isArray(rawList)) continue;
+        const byDay = {};
+        for (const entry of rawList) {
+          if (!entry || typeof entry !== 'object' || Array.isArray(entry)) continue;
+          const fd = Number(entry.fromDay);
+          if (!Number.isInteger(fd) || fd < 1 || fd > 30) continue;
+          if (entry.type === 'core' || entry.type === 'optional') {
+            byDay[fd] = { fromDay: fd, type: entry.type };
+          }
+        }
+        const sorted = Object.values(byDay).sort((a, b) => a.fromDay - b.fromDay);
+        if (sorted.length > 0) {
+          clean[tid] = sorted;
+        }
+      }
+      return clean;
+    }
+
+    function getEffectiveTaskTypeOnDay(cat, task, day) {
+      const baseType = (cat && cat.type === 'optional') ? 'optional' : 'core';
+      if (!task || !userState.taskModes || !Array.isArray(userState.taskModes[task.id])) {
+        return baseType;
+      }
+      let activeType = baseType;
+      for (const entry of userState.taskModes[task.id]) {
+        if (entry.fromDay <= day) {
+          activeType = entry.type;
+        } else {
+          break;
+        }
+      }
+      return activeType;
+    }
+
+    function toggleBirrTaskModeFromCurrentDay(taskId, taskTitle) {
+      const day = userState.selectedDay;
+      const birrCat = editableCategories.find(c => c.id === 'cat_birr') || { id: 'cat_birr', type: 'optional' };
+      const currentType = getEffectiveTaskTypeOnDay(birrCat, { id: taskId }, day);
+      const nextType = currentType === 'core' ? 'optional' : 'core';
+
+      if (!userState.taskModes || typeof userState.taskModes !== 'object') {
+        userState.taskModes = {};
+      }
+      const existing = Array.isArray(userState.taskModes[taskId]) ? [...userState.taskModes[taskId]] : [];
+      const filtered = existing.filter(e => e.fromDay !== day);
+      filtered.push({ fromDay: day, type: nextType });
+      filtered.sort((a, b) => a.fromDay - b.fromDay);
+      userState.taskModes[taskId] = filtered;
+
+      // If switched back to optional from this day onward, clear any excuse recorded on/after this day
+      if (nextType === 'optional' && userState.excused) {
+        for (let d = day; d <= 30; d++) {
+          const dk = String(d);
+          if (userState.excused[dk] && userState.excused[dk][taskId]) {
+            delete userState.excused[dk][taskId];
+          }
+        }
+      }
+
+      persistUserState();
+      renderDailyTracker();
+
+      if (nextType === 'core') {
+        showToast(`أصبح «${taskTitle}» ورداً أساسياً بدايةً من ${toArabicNumbers(day)} رجب ✓`);
+      } else {
+        showToast(`عاد «${taskTitle}» عملاً اختيارياً (نقاط تميّز ✨) بدايةً من ${toArabicNumbers(day)} رجب`);
+      }
+    }
+
     function sanitizeQiyamTiers(rawTiers) {
       const clean = {};
       if (!rawTiers || typeof rawTiers !== 'object' || Array.isArray(rawTiers)) return clean;
@@ -2768,6 +2852,7 @@
               : [];
 
             userState.goals = sanitizeGoals(parsed.goals);
+            userState.taskModes = sanitizeTaskModes(parsed.taskModes);
             userState.qiyamTiers = sanitizeQiyamTiers(parsed.qiyamTiers);
             userState.userName = sanitizeUserName(parsed.userName);
           }
@@ -2826,6 +2911,7 @@
       if (!userState.notes || typeof userState.notes !== 'object') userState.notes = {};
       if (!Array.isArray(userState.customTasks)) userState.customTasks = [];
       if (!userState.goals || typeof userState.goals !== 'object') userState.goals = {};
+      if (!userState.taskModes || typeof userState.taskModes !== 'object') userState.taskModes = {};
       if (!userState.qiyamTiers || typeof userState.qiyamTiers !== 'object') userState.qiyamTiers = {};
       userState.userName = sanitizeUserName(userState.userName);
       for (let d = 1; d <= 30; d++) {
@@ -3258,12 +3344,13 @@
       let excusedCount = 0;
 
       activeCats.forEach(cat => {
-        const isOptional = cat.type === 'optional';
         cat.resolvedTasks.forEach(task => {
-          if (isOptional) {
+          const effType = getEffectiveTaskTypeOnDay(cat, task, day);
+          if (effType === 'optional') {
             if (getTaskCompletionValue(dayMap, task.id) >= 1) bonusDone++;
           } else {
-            if (isTaskExcused(day, cat, task.id)) {
+            const effCat = { ...cat, type: 'core', allowExcuse: cat.id !== 'cat_prayers' && cat.allowExcuse !== false };
+            if (isTaskExcused(day, effCat, task.id)) {
               excusedCount++;
             } else {
               coreTotal++;
@@ -3448,7 +3535,12 @@
         const isPrayerCat = cat.id === 'cat_prayers' || cat.allowExcuse === false;
 
         // Calculate active (non-excused) tasks in this category (supports partial weights)
-        const activeCatTasks = cat.resolvedTasks.filter(t => !isTaskExcused(day, cat, t.id));
+        const activeCatTasks = cat.resolvedTasks.filter(t => {
+          const effType = getEffectiveTaskTypeOnDay(cat, t, day);
+          if (effType === 'optional') return true;
+          const effCat = { ...cat, type: 'core', allowExcuse: !isPrayerCat };
+          return !isTaskExcused(day, effCat, t.id);
+        });
         const doneSum = Math.round(activeCatTasks.reduce((sum, t) => sum + getTaskCompletionValue(dayMap, t.id), 0) * 100) / 100;
         const excusedInCat = cat.resolvedTasks.length - activeCatTasks.length;
 
@@ -3505,16 +3597,23 @@
         tasksList.className = 'tasks-list';
 
         cat.resolvedTasks.forEach(task => {
-          const excused = isTaskExcused(day, cat, task.id);
+          const effTaskType = getEffectiveTaskTypeOnDay(cat, task, day);
+          const isTaskOptional = effTaskType === 'optional';
+          const effCatForTask = {
+            ...cat,
+            type: effTaskType,
+            allowExcuse: isTaskOptional ? false : (!isPrayerCat)
+          };
+          const excused = isTaskExcused(day, effCatForTask, task.id);
           const val = excused ? 0 : getTaskCompletionValue(dayMap, task.id);
           const isChecked = val >= 1;
           const isPartial = val > 0 && val < 1;
-          const taskExcusable = canTaskBeExcused(cat, task.id);
+          const taskExcusable = canTaskBeExcused(effCatForTask, task.id);
 
           const row = document.createElement('div');
           row.className = 'task-row' +
             (excused ? ' excused' : isChecked ? ' checked' : isPartial ? ' partial' : '') +
-            (isOptional ? ' optional' : '');
+            (isTaskOptional ? ' optional' : '');
 
           const topLine = document.createElement('div');
           topLine.className = 'task-row-top';
@@ -3523,7 +3622,7 @@
           mainDiv.className = 'task-main';
           mainDiv.onclick = () => {
             if (excused) {
-              toggleTaskExcuse(cat, task.id, task.effectiveTitle);
+              toggleTaskExcuse(effCatForTask, task.id, task.effectiveTitle);
             } else {
               toggleTaskCheck(task.id, task.effectiveTitle);
             }
@@ -3565,7 +3664,7 @@
 
           if (isChecked) {
             const doneBadge = document.createElement('span');
-            doneBadge.className = isOptional ? 'done-tag optional' : 'done-tag';
+            doneBadge.className = isTaskOptional ? 'done-tag optional' : 'done-tag';
             doneBadge.textContent = 'تم ✓';
             rightControls.appendChild(doneBadge);
           } else if (isPartial) {
@@ -3573,6 +3672,22 @@
             partBadge.className = 'done-tag';
             partBadge.textContent = `${toArabicNumbers(Math.round(val * 100))}٪`;
             rightControls.appendChild(partBadge);
+          }
+
+          // Per-task core/optional toggle button for Birr tasks (effective from currently open day)
+          if (cat.id === 'cat_birr') {
+            const modeBtn = document.createElement('button');
+            modeBtn.type = 'button';
+            modeBtn.className = isTaskOptional ? 'btn-task-mode' : 'btn-task-mode is-core';
+            modeBtn.textContent = isTaskOptional ? '✨ اختياري' : '📌 أساسي';
+            modeBtn.title = isTaskOptional
+              ? `اضغط لتحويل «${task.effectiveTitle}» إلى أساسي بدايةً من ${toArabicNumbers(day)} رجب`
+              : `أساسي من ${toArabicNumbers(day)} رجب — اضغط لإرجاعه اختيارياً`;
+            modeBtn.onclick = (e) => {
+              e.stopPropagation();
+              toggleBirrTaskModeFromCurrentDay(task.id, task.effectiveTitle);
+            };
+            rightControls.appendChild(modeBtn);
           }
 
           // Per-task 'عذر' button ONLY on non-prayer core tasks
@@ -3584,7 +3699,7 @@
             excBtn.title = excused ? 'إلغاء العذر وإعادة الورد لحساب اليوم' : 'تسجيل عذر لإعفاء هذا الورد من حساب اليوم';
             excBtn.onclick = (e) => {
               e.stopPropagation();
-              toggleTaskExcuse(cat, task.id, task.effectiveTitle);
+              toggleTaskExcuse(effCatForTask, task.id, task.effectiveTitle);
             };
             rightControls.appendChild(excBtn);
           }
@@ -4098,6 +4213,10 @@
         return { ok: false };
       }
 
+      if (importedState.taskModes !== undefined && (typeof importedState.taskModes !== 'object' || Array.isArray(importedState.taskModes))) {
+        return { ok: false };
+      }
+
       if (importedState.qiyamTiers !== undefined && (typeof importedState.qiyamTiers !== 'object' || Array.isArray(importedState.qiyamTiers))) {
         return { ok: false };
       }
@@ -4153,6 +4272,7 @@
             notes: imp.notes || {},
             customTasks: imp.customTasks || [],
             goals: sanitizeGoals(imp.goals),
+            taskModes: sanitizeTaskModes(imp.taskModes),
             qiyamTiers: sanitizeQiyamTiers(imp.qiyamTiers),
             userName: sanitizeUserName(imp.userName) || sanitizeUserName(userState.userName)
           };
@@ -4228,6 +4348,7 @@
         notes: {},
         customTasks: [],
         goals: {},
+        taskModes: {},
         qiyamTiers: {},
         userName: ''
       };
@@ -4298,7 +4419,9 @@
       activeCats.forEach(cat => {
         msg += `*${cat.title}:*\n`;
         cat.resolvedTasks.forEach(t => {
-          if (isTaskExcused(day, cat, t.id)) {
+          const effShareType = getEffectiveTaskTypeOnDay(cat, t, day);
+          const effShareCat = { ...cat, type: effShareType, allowExcuse: effShareType === 'core' && cat.id !== 'cat_prayers' && cat.allowExcuse !== false };
+          if (isTaskExcused(day, effShareCat, t.id)) {
             msg += `🌿 ${t.effectiveTitle} (معذور)\n`;
           } else {
             const val = getTaskCompletionValue(dayMap, t.id);
@@ -4832,13 +4955,6 @@
         renderDailyTracker();
       }
     });
-
-    // ==================== PWA: تسجيل الـ service worker ====================
-    if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js').catch((err) => console.warn('SW registration failed:', err));
-      });
-    }
 
     window.addEventListener('DOMContentLoaded', bootstrapApp);
   </script>
