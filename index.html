@@ -1096,36 +1096,6 @@
       font-weight: 800;
     }
 
-    .btn-task-mode {
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 0.25rem 0.52rem;
-      border-radius: 0.45rem;
-      background: var(--gold-100);
-      border: 1px solid rgba(217, 173, 59, 0.42);
-      color: var(--gold-600);
-      transition: all 0.15s ease;
-    }
-
-    .btn-task-mode:hover {
-      background: var(--emerald-50);
-      border-color: rgba(30, 107, 82, 0.35);
-      color: var(--emerald-700);
-    }
-
-    .btn-task-mode.is-core {
-      background: var(--emerald-50);
-      border-color: rgba(30, 107, 82, 0.38);
-      color: var(--emerald-700);
-      font-weight: 800;
-    }
-
-    .btn-task-mode.is-core:hover {
-      background: var(--gold-100);
-      border-color: rgba(217, 173, 59, 0.42);
-      color: var(--gold-600);
-    }
-
     .done-tag {
       flex-shrink: 0;
       font-size: 0.7rem;
@@ -1275,25 +1245,6 @@
 
     .icon-btn.danger:hover {
       background: var(--danger-bg);
-    }
-
-    /* Share Bar */
-    .share-bar {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
-      padding: 0.95rem 1.1rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-    }
-
-    .share-bar p {
-      margin: 0;
-      font-size: 0.84rem;
-      color: var(--text-muted);
     }
 
     /* ==================== 30-DAY OVERVIEW & HEATMAP ==================== */
@@ -1566,6 +1517,130 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 0.45rem;
+    }
+
+    /* Birr task type toggle (per-task, optional <-> core) */
+    .btn-task-type {
+      font-size: 0.71rem;
+      font-weight: 800;
+      padding: 0.26rem 0.55rem;
+      border-radius: 0.45rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      transition: all 0.15s ease;
+    }
+
+    .btn-task-type.optional {
+      background: rgba(197, 155, 39, 0.14);
+      border-color: rgba(197, 155, 39, 0.45);
+      color: var(--gold-600);
+    }
+
+    .btn-task-type.core {
+      background: rgba(30, 107, 82, 0.12);
+      border-color: rgba(30, 107, 82, 0.4);
+      color: var(--emerald-700);
+    }
+
+    /* Personal task visibility chooser */
+    .vis-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .vis-option {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 0.65rem;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .vis-option input {
+      accent-color: var(--emerald-600);
+      flex-shrink: 0;
+    }
+
+    .vis-days-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 0.3rem;
+      margin-top: 0.55rem;
+    }
+
+    .vis-day {
+      padding: 0.42rem 0;
+      border-radius: 0.5rem;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .vis-day.on {
+      background: var(--emerald-600);
+      border-color: var(--emerald-600);
+      color: #FFFFFF;
+    }
+
+    /* Admin advanced task / category panels */
+    .admin-adv {
+      flex: 1 1 100%;
+    }
+
+    .admin-adv > summary {
+      cursor: pointer;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      padding: 0.15rem 0;
+    }
+
+    .admin-adv-body {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.55rem;
+      margin-top: 0.3rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px dashed var(--border-color);
+    }
+
+    .admin-adv-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .admin-rule-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.2rem 0.5rem;
+      border-radius: 0.45rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+    }
+
+    .admin-rule-chip > span[role="button"]:hover { text-decoration: underline; }
+
+    .admin-rule-chip button {
+      color: var(--text-muted);
+      font-weight: 800;
     }
 
     /* Toast & Undo Container */
@@ -1940,12 +2015,30 @@
           <label for="personal-task-note" class="form-label">ملاحظة خفيفة (اختياري)</label>
           <input id="personal-task-note" type="text" maxlength="400" placeholder="مثال: بعد صلاة الفجر مباشرة" class="field-input" />
         </div>
-        <div class="form-group" style="margin-bottom:0;">
+        <div class="form-group">
           <label for="personal-task-type" class="form-label">تصنيف المهمة في الحساب</label>
           <select id="personal-task-type" class="field-select">
             <option value="core">أساسي (يُحسب ضمن نسبة الـ ١٠٠٪ اليومية)</option>
             <option value="optional">إضافي / أعمال بر (يُحسب كـ نقاط تميّز ✨)</option>
           </select>
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <span class="form-label">أيام ظهور المهمة</span>
+          <div class="vis-options">
+            <label class="vis-option">
+              <input type="radio" name="personal-vis" value="from" onchange="setPersonalVisMode('from')" />
+              <span id="personal-vis-from-label">طول الشهر</span>
+            </label>
+            <label class="vis-option">
+              <input type="radio" name="personal-vis" value="once" onchange="setPersonalVisMode('once')" />
+              <span id="personal-vis-once-label">هذا اليوم فقط</span>
+            </label>
+            <label class="vis-option">
+              <input type="radio" name="personal-vis" value="days" onchange="setPersonalVisMode('days')" />
+              <span>أيام محددة</span>
+            </label>
+          </div>
+          <div id="personal-vis-days" class="vis-days-grid hidden"></div>
         </div>
       </div>
       <div class="modal-foot">
@@ -2087,6 +2180,7 @@
           <h4 class="cat-title" style="font-size:0.92rem; margin-bottom:0.65rem;">تغيير رمز المشرف</h4>
           <div style="display:flex; gap:0.5rem;">
             <input id="admin-new-passcode" type="text" autocomplete="off" placeholder="رمز جديد (١٠ أحرف فأكثر)" class="field-input" style="flex:1;" />
+            <input id="admin-new-passcode-confirm" type="text" autocomplete="off" placeholder="أعد كتابة الرمز للتأكيد" class="field-input" style="flex:1;" />
             <button type="button" onclick="adminChangePasscode()" class="btn-primary">تغيير</button>
           </div>
           <p class="task-note" style="margin:0.5rem 0 0;">يُحفظ الرمز مُشفّراً (hash) ويُطبَّق بعد تنزيل index.html المحدّث ورفعه. هذا إخفاء وليس حماية قوية.</p>
@@ -2431,10 +2525,94 @@
     // Immutable set of obligatory prayer IDs that can NEVER be excused
     const NON_EXCUSABLE_TASK_IDS = new Set(['p_fajr', 'p_dhuhr', 'p_asr', 'p_maghrib', 'p_isha']);
 
-    function canTaskBeExcused(cat, taskId) {
-      if (NON_EXCUSABLE_TASK_IDS.has(taskId)) return false;
-      if (cat && (cat.id === 'cat_prayers' || cat.allowExcuse === false || cat.type === 'optional')) return false;
-      return true;
+    // The five obligatory prayers: never excusable, never hidden, never optional.
+    const PROTECTED_TASK_IDS = NON_EXCUSABLE_TASK_IDS;
+
+    // ---- Effective-from rules (admin): { from: 1..30, type?, hidden?, show?, excuse? } ----
+    // A rule applies from its day onward and never touches earlier days.
+    function normalizeRuleList(rules) {
+      if (!Array.isArray(rules)) return [];
+      return rules
+        .filter(r => r && typeof r === 'object' && Number.isInteger(r.from) && r.from >= 1 && r.from <= 30)
+        .map((r, i) => ({ r, i }))
+        .sort((a, b) => (a.r.from - b.r.from) || (a.i - b.i))
+        .map(x => x.r);
+    }
+
+    function getTaskRuleState(task, day) {
+      const st = { type: null, hidden: false, show: 'all', excuse: 'inherit' };
+      normalizeRuleList(task.rules).forEach(r => {
+        if (r.from > day) return;
+        if (r.type === 'core' || r.type === 'optional') st.type = r.type;
+        if (typeof r.hidden === 'boolean') st.hidden = r.hidden;
+        if (r.show === 'all' || r.show === 'friday' || r.show === 'fasting') st.show = r.show;
+        if (r.excuse === 'inherit' || r.excuse === 'allow' || r.excuse === 'deny') st.excuse = r.excuse;
+      });
+      return st;
+    }
+
+    function isCategoryExcuseAllowed(cat, day) {
+      if (cat.id === 'cat_prayers') return false;
+      let st = 'inherit';
+      normalizeRuleList(cat.rules).forEach(r => {
+        if (r.from <= day && (r.excuse === 'inherit' || r.excuse === 'allow' || r.excuse === 'deny')) st = r.excuse;
+      });
+      if (st === 'deny') return false;
+      if (st === 'allow') return true;
+      if (cat.type === 'optional') return true; // only matters for tasks turned into "core"
+      return cat.allowExcuse !== false;
+    }
+
+    function isTaskExcusableByRules(cat, task, effType, rs, day) {
+      if (PROTECTED_TASK_IDS.has(task.id)) return false;
+      if (cat.id === 'cat_prayers') return false;
+      if (effType !== 'core') return false;
+      if (rs.excuse === 'deny') return false;
+      if (rs.excuse === 'allow') return true;
+      return isCategoryExcuseAllowed(cat, day);
+    }
+
+    // ---- User toggle for "أعمال البر" (effective-from history, like goals) ----
+    function sanitizeTaskTypes(raw) {
+      const clean = {};
+      if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return clean;
+      let n = 0;
+      for (const tid of Object.keys(raw)) {
+        if (!isSafeKey(tid) || !isValidId(tid) || PROTECTED_TASK_IDS.has(tid)) continue;
+        if (!Array.isArray(raw[tid])) continue;
+        const byDay = {};
+        for (const e of raw[tid]) {
+          if (!e || typeof e !== 'object' || Array.isArray(e)) continue;
+          const fd = Number(e.fromDay);
+          if (!Number.isInteger(fd) || fd < 1 || fd > 30) continue;
+          if (e.type === 'core' || e.type === 'optional') byDay[fd] = { fromDay: fd, type: e.type };
+        }
+        const sorted = Object.values(byDay).sort((a, b) => a.fromDay - b.fromDay);
+        if (sorted.length > 0) {
+          clean[tid] = sorted;
+          if (++n >= 200) break;
+        }
+      }
+      return clean;
+    }
+
+    function getUserTaskTypeOnDay(taskId, day) {
+      const list = userState.taskTypes && userState.taskTypes[taskId];
+      if (!Array.isArray(list)) return null;
+      let active = null;
+      for (const e of list) {
+        if (e.fromDay <= day) active = e.type; else break;
+      }
+      return active;
+    }
+
+    function setTaskTypeFromDay(taskId, fromDay, type) {
+      if (!userState.taskTypes || typeof userState.taskTypes !== 'object') userState.taskTypes = {};
+      const existing = Array.isArray(userState.taskTypes[taskId]) ? userState.taskTypes[taskId] : [];
+      // keep history before this day; this change replaces everything from this day onward
+      const kept = existing.filter(e => e.fromDay < fromDay);
+      kept.push({ fromDay, type });
+      userState.taskTypes[taskId] = kept;
     }
 
     // ==================== HIJRI - GREGORIAN CALENDAR ENGINE ====================
@@ -2528,9 +2706,9 @@
       notes: {},         // { "1": "reflection text", ... }
       customTasks: [],   // [{ id: "custom_123", title: "...", note: "...", type: "core" | "optional" }]
       goals: {},         // { "q_tilawah": [{ fromDay: 1, amount: 5, unit: "صفحة" }, { fromDay: 4, amount: 20, unit: "صفحة" }], ... }
-      taskModes: {},     // { "b_parents": [{ fromDay: 1, type: "core" }, { fromDay: 8, type: "optional" }], ... }
       qiyamTiers: {},    // { "1": "10", "2": "10+", ... }
-      userName: ''       // optional display name (max 40 chars)
+      userName: '',      // optional display name (max 40 chars)
+      taskTypes: {}      // { "b_sadaqah": [{ fromDay: 5, type: "core" }], ... } (birr toggle history)
     };
 
     function bootstrapApp() {
@@ -2585,6 +2763,48 @@
         typeof task.title === 'string' && task.title.trim().length > 0 && task.title.length <= 160 &&
         (task.note === undefined || (typeof task.note === 'string' && task.note.length <= 500)) &&
         (task.type === undefined || task.type === 'core' || task.type === 'optional');
+    }
+
+    // Personal task visibility: { mode: 'from', from } | { mode: 'once', day } | { mode: 'days', days: [..] }
+    // No "vis" means the legacy behaviour (every day), so old data is untouched.
+    function normalizeCustomVis(vis) {
+      if (!vis || typeof vis !== 'object' || Array.isArray(vis)) return undefined;
+      if (vis.mode === 'from') {
+        const f = Number(vis.from);
+        return (Number.isInteger(f) && f >= 1 && f <= 30) ? { mode: 'from', from: f } : undefined;
+      }
+      if (vis.mode === 'once') {
+        const d = Number(vis.day);
+        return (Number.isInteger(d) && d >= 1 && d <= 30) ? { mode: 'once', day: d } : undefined;
+      }
+      if (vis.mode === 'days' && Array.isArray(vis.days)) {
+        const set = Array.from(new Set(vis.days.map(Number).filter(n => Number.isInteger(n) && n >= 1 && n <= 30)))
+          .sort((a, b) => a - b);
+        return set.length > 0 ? { mode: 'days', days: set } : undefined;
+      }
+      return undefined;
+    }
+
+    function normalizeCustomTask(task) {
+      const out = { ...task };
+      const vis = normalizeCustomVis(task.vis);
+      if (vis) out.vis = vis; else delete out.vis;
+      return out;
+    }
+
+    function isCustomTaskActiveOnDay(task, day) {
+      const v = task.vis;
+      if (!v) return true;
+      if (v.mode === 'from') return day >= v.from;
+      if (v.mode === 'once') return day === v.day;
+      if (v.mode === 'days') return Array.isArray(v.days) && v.days.includes(day);
+      return true;
+    }
+
+    function isCustomTaskExcused(day, task) {
+      if (task.type === 'optional') return false;
+      const dayExc = userState.excused[String(day)] || {};
+      return !!dayExc[task.id];
     }
 
     function isValidCompletionValue(val) {
@@ -2672,81 +2892,6 @@
         userState.goals[taskId] = existing;
       } else {
         delete userState.goals[taskId];
-      }
-    }
-
-    function sanitizeTaskModes(rawModes) {
-      const clean = {};
-      if (!rawModes || typeof rawModes !== 'object' || Array.isArray(rawModes)) return clean;
-      for (const tid of Object.keys(rawModes)) {
-        if (!isSafeKey(tid) || !isValidId(tid)) continue;
-        const rawList = rawModes[tid];
-        if (!Array.isArray(rawList)) continue;
-        const byDay = {};
-        for (const entry of rawList) {
-          if (!entry || typeof entry !== 'object' || Array.isArray(entry)) continue;
-          const fd = Number(entry.fromDay);
-          if (!Number.isInteger(fd) || fd < 1 || fd > 30) continue;
-          if (entry.type === 'core' || entry.type === 'optional') {
-            byDay[fd] = { fromDay: fd, type: entry.type };
-          }
-        }
-        const sorted = Object.values(byDay).sort((a, b) => a.fromDay - b.fromDay);
-        if (sorted.length > 0) {
-          clean[tid] = sorted;
-        }
-      }
-      return clean;
-    }
-
-    function getEffectiveTaskTypeOnDay(cat, task, day) {
-      const baseType = (cat && cat.type === 'optional') ? 'optional' : 'core';
-      if (!task || !userState.taskModes || !Array.isArray(userState.taskModes[task.id])) {
-        return baseType;
-      }
-      let activeType = baseType;
-      for (const entry of userState.taskModes[task.id]) {
-        if (entry.fromDay <= day) {
-          activeType = entry.type;
-        } else {
-          break;
-        }
-      }
-      return activeType;
-    }
-
-    function toggleBirrTaskModeFromCurrentDay(taskId, taskTitle) {
-      const day = userState.selectedDay;
-      const birrCat = editableCategories.find(c => c.id === 'cat_birr') || { id: 'cat_birr', type: 'optional' };
-      const currentType = getEffectiveTaskTypeOnDay(birrCat, { id: taskId }, day);
-      const nextType = currentType === 'core' ? 'optional' : 'core';
-
-      if (!userState.taskModes || typeof userState.taskModes !== 'object') {
-        userState.taskModes = {};
-      }
-      const existing = Array.isArray(userState.taskModes[taskId]) ? [...userState.taskModes[taskId]] : [];
-      const filtered = existing.filter(e => e.fromDay !== day);
-      filtered.push({ fromDay: day, type: nextType });
-      filtered.sort((a, b) => a.fromDay - b.fromDay);
-      userState.taskModes[taskId] = filtered;
-
-      // If switched back to optional from this day onward, clear any excuse recorded on/after this day
-      if (nextType === 'optional' && userState.excused) {
-        for (let d = day; d <= 30; d++) {
-          const dk = String(d);
-          if (userState.excused[dk] && userState.excused[dk][taskId]) {
-            delete userState.excused[dk][taskId];
-          }
-        }
-      }
-
-      persistUserState();
-      renderDailyTracker();
-
-      if (nextType === 'core') {
-        showToast(`أصبح «${taskTitle}» ورداً أساسياً بدايةً من ${toArabicNumbers(day)} رجب ✓`);
-      } else {
-        showToast(`عاد «${taskTitle}» عملاً اختيارياً (نقاط تميّز ✨) بدايةً من ${toArabicNumbers(day)} رجب`);
       }
     }
 
@@ -2848,13 +2993,13 @@
             userState.notes = cleanNotes;
 
             userState.customTasks = Array.isArray(parsed.customTasks)
-              ? parsed.customTasks.filter(isValidCustomTask).slice(0, 100)
+              ? parsed.customTasks.filter(isValidCustomTask).slice(0, 100).map(normalizeCustomTask)
               : [];
 
             userState.goals = sanitizeGoals(parsed.goals);
-            userState.taskModes = sanitizeTaskModes(parsed.taskModes);
             userState.qiyamTiers = sanitizeQiyamTiers(parsed.qiyamTiers);
             userState.userName = sanitizeUserName(parsed.userName);
+            userState.taskTypes = sanitizeTaskTypes(parsed.taskTypes);
           }
         } catch (err) {
           console.error('Corrupted user state JSON:', err);
@@ -2911,9 +3056,9 @@
       if (!userState.notes || typeof userState.notes !== 'object') userState.notes = {};
       if (!Array.isArray(userState.customTasks)) userState.customTasks = [];
       if (!userState.goals || typeof userState.goals !== 'object') userState.goals = {};
-      if (!userState.taskModes || typeof userState.taskModes !== 'object') userState.taskModes = {};
       if (!userState.qiyamTiers || typeof userState.qiyamTiers !== 'object') userState.qiyamTiers = {};
       userState.userName = sanitizeUserName(userState.userName);
+      if (!userState.taskTypes || typeof userState.taskTypes !== 'object' || Array.isArray(userState.taskTypes)) userState.taskTypes = {};
       for (let d = 1; d <= 30; d++) {
         const dk = String(d);
         if (!userState.completed[dk]) userState.completed[dk] = {};
@@ -3235,14 +3380,27 @@
     }
 
     // ==================== PER-TASK & PER-CATEGORY EXCUSE LOGIC ====================
-    function isTaskExcused(day, cat, taskId) {
-      if (!canTaskBeExcused(cat, taskId)) return false;
+    function isTaskExcused(day, task) {
+      if (!task || !task.excusable) return false;
       const dayExc = userState.excused[String(day)] || {};
-      return !!dayExc[taskId];
+      return !!dayExc[task.id];
     }
 
-    function toggleTaskExcuse(cat, taskId, taskLabel) {
-      if (!canTaskBeExcused(cat, taskId)) return;
+    function isTaskExcusableOnDay(day, taskId) {
+      if (PROTECTED_TASK_IDS.has(taskId)) return false;
+      const cats = getActiveCategoriesForDay(day);
+      for (const cat of cats) {
+        for (const t of cat.resolvedTasks) {
+          if (t.id === taskId) return !!t.excusable;
+        }
+      }
+      const custom = userState.customTasks.find(t => t.id === taskId);
+      if (custom) return custom.type !== 'optional' && isCustomTaskActiveOnDay(custom, day);
+      return false;
+    }
+
+    function toggleTaskExcuse(taskId, taskLabel) {
+      if (!isTaskExcusableOnDay(userState.selectedDay, taskId)) return;
       const dayKey = String(userState.selectedDay);
       if (!userState.excused[dayKey]) userState.excused[dayKey] = {};
       if (!userState.completed[dayKey]) userState.completed[dayKey] = {};
@@ -3265,13 +3423,13 @@
     }
 
     function toggleCategoryExcuse(cat) {
-      if (cat.id === 'cat_prayers' || cat.allowExcuse === false || cat.type === 'optional') return;
+      if (cat.id === 'cat_prayers' || cat.type === 'optional') return;
       const day = userState.selectedDay;
       const dayKey = String(day);
       if (!userState.excused[dayKey]) userState.excused[dayKey] = {};
       if (!userState.completed[dayKey]) userState.completed[dayKey] = {};
 
-      const excusableTasks = cat.resolvedTasks.filter(t => canTaskBeExcused(cat, t.id));
+      const excusableTasks = cat.resolvedTasks.filter(t => t.excusable);
       if (excusableTasks.length === 0) return;
 
       const allExcused = excusableTasks.every(t => !!userState.excused[dayKey][t.id]);
@@ -3293,6 +3451,43 @@
       renderDailyTracker();
     }
 
+    // Birr: user toggles one deed between optional (✨) and core; applies from the open day onward.
+    function toggleBirrTaskType(taskId, taskLabel) {
+      if (!isValidId(taskId) || PROTECTED_TASK_IDS.has(taskId)) return;
+      const day = userState.selectedDay;
+      let current = null;
+      for (const cat of getActiveCategoriesForDay(day)) {
+        const t = cat.resolvedTasks.find(x => x.id === taskId);
+        if (t) { current = t.effType; break; }
+      }
+      if (!current) return;
+
+      const next = current === 'optional' ? 'core' : 'optional';
+      const snapshot = JSON.stringify(userState.taskTypes || {});
+      const excusedSnapshot = JSON.stringify(userState.excused || {});
+      setTaskTypeFromDay(taskId, day, next);
+      if (next === 'optional' && userState.excused) {
+        // an optional task has no excuse: clear any stored excuse from this day onward
+        for (let d = day; d <= 30; d++) {
+          if (userState.excused[String(d)]) delete userState.excused[String(d)][taskId];
+        }
+      }
+      persistUserState();
+      renderDailyTracker();
+
+      showToast(
+        `${taskLabel}: صار ${next === 'core' ? 'أساسياً' : 'اختيارياً'} من يوم ${toArabicNumbers(day)} فصاعداً`,
+        false,
+        () => {
+          try { userState.taskTypes = sanitizeTaskTypes(JSON.parse(snapshot)); } catch (e) { userState.taskTypes = {}; }
+          try { userState.excused = JSON.parse(excusedSnapshot); } catch (e) { /* keep current excused */ }
+          ensureDayKeys();
+          persistUserState();
+          renderDailyTracker();
+        }
+      );
+    }
+
     // ==================== DYNAMIC TASKS RESOLVER ====================
     function getActiveCategoriesForDay(day) {
       const meta = getRajabDayMeta(day);
@@ -3308,6 +3503,23 @@
           const sinceDay = Number(task.since) || 1;
           if (day < sinceDay) return;
 
+          const isProtected = PROTECTED_TASK_IDS.has(task.id) || cat.id === 'cat_prayers';
+          const rs = getTaskRuleState(task, day);
+          if (!isProtected) {
+            if (rs.hidden) return;
+            if (rs.show === 'friday' && !meta.isFriday) return;
+            if (rs.show === 'fasting' && !meta.isFastingDay) return;
+          }
+
+          let effType = cat.type === 'optional' ? 'optional' : 'core';
+          if (isProtected) {
+            effType = 'core';
+          } else {
+            if (rs.type) effType = rs.type;
+            const userType = getUserTaskTypeOnDay(task.id, day);
+            if (userType) effType = userType;
+          }
+
           const effectiveTitle = (meta.isFriday && task.fridayTitle) ? task.fridayTitle : task.title;
           let effectiveNote = (meta.isFriday && task.fridayNote !== undefined) ? task.fridayNote : (task.note || '');
 
@@ -3318,7 +3530,9 @@
           resolvedTasks.push({
             ...task,
             effectiveTitle,
-            effectiveNote
+            effectiveNote,
+            effType,
+            excusable: isTaskExcusableByRules(cat, task, effType, rs, day)
           });
         });
 
@@ -3342,15 +3556,15 @@
       let coreDone = 0;
       let bonusDone = 0;
       let excusedCount = 0;
+      let qiyamVisible = false;
 
       activeCats.forEach(cat => {
         cat.resolvedTasks.forEach(task => {
-          const effType = getEffectiveTaskTypeOnDay(cat, task, day);
-          if (effType === 'optional') {
+          if (task.id === 'n_qiyam') qiyamVisible = true;
+          if (task.effType === 'optional') {
             if (getTaskCompletionValue(dayMap, task.id) >= 1) bonusDone++;
           } else {
-            const effCat = { ...cat, type: 'core', allowExcuse: cat.id !== 'cat_prayers' && cat.allowExcuse !== false };
-            if (isTaskExcused(day, effCat, task.id)) {
+            if (isTaskExcused(day, task)) {
               excusedCount++;
             } else {
               coreTotal++;
@@ -3362,15 +3576,16 @@
 
       // Add Qiyam al-Layl tier bonus points if Qiyam is completed
       const qiyamTier = userState.qiyamTiers && userState.qiyamTiers[dayKey];
-      if (qiyamTier && Object.prototype.hasOwnProperty.call(VALID_QIYAM_MAP, qiyamTier) && getTaskCompletionValue(dayMap, 'n_qiyam') >= 1) {
+      if (qiyamVisible && qiyamTier && Object.prototype.hasOwnProperty.call(VALID_QIYAM_MAP, qiyamTier) && getTaskCompletionValue(dayMap, 'n_qiyam') >= 1) {
         bonusDone += VALID_QIYAM_MAP[qiyamTier];
       }
 
       userState.customTasks.forEach(task => {
+        if (!isCustomTaskActiveOnDay(task, day)) return;
         if (task.type === 'optional') {
           if (getTaskCompletionValue(dayMap, task.id) >= 1) bonusDone++;
         } else {
-          if (isTaskExcused(day, { type: 'core', allowExcuse: true }, task.id)) {
+          if (isCustomTaskExcused(day, task)) {
             excusedCount++;
           } else {
             coreTotal++;
@@ -3532,17 +3747,15 @@
       activeCats.forEach(cat => {
         const isOptional = cat.type === 'optional';
         const isSeasonal = cat.schedule === 'friday' || cat.schedule === 'fasting';
-        const isPrayerCat = cat.id === 'cat_prayers' || cat.allowExcuse === false;
 
-        // Calculate active (non-excused) tasks in this category (supports partial weights)
-        const activeCatTasks = cat.resolvedTasks.filter(t => {
-          const effType = getEffectiveTaskTypeOnDay(cat, t, day);
-          if (effType === 'optional') return true;
-          const effCat = { ...cat, type: 'core', allowExcuse: !isPrayerCat };
-          return !isTaskExcused(day, effCat, t.id);
-        });
-        const doneSum = Math.round(activeCatTasks.reduce((sum, t) => sum + getTaskCompletionValue(dayMap, t.id), 0) * 100) / 100;
-        const excusedInCat = cat.resolvedTasks.length - activeCatTasks.length;
+        // Tasks are classified per task (a birr deed can be core, a core task can be optional)
+        const optTasks = cat.resolvedTasks.filter(t => t.effType === 'optional');
+        const coreTasks = cat.resolvedTasks.filter(t => t.effType !== 'optional');
+        const activeCoreTasks = coreTasks.filter(t => !isTaskExcused(day, t));
+        const coreDoneSum = Math.round(activeCoreTasks.reduce((sum, t) => sum + getTaskCompletionValue(dayMap, t.id), 0) * 100) / 100;
+        const optDoneSum = Math.round(optTasks.reduce((sum, t) => sum + getTaskCompletionValue(dayMap, t.id), 0) * 100) / 100;
+        const excusedInCat = coreTasks.length - activeCoreTasks.length;
+        const excusableTasks = cat.resolvedTasks.filter(t => t.excusable);
 
         const card = document.createElement('div');
         card.className = 'card' + (isOptional ? ' card-optional' : isSeasonal ? ' card-seasonal' : '');
@@ -3567,9 +3780,9 @@
         const headerRight = document.createElement('div');
         headerRight.className = 'cat-header-right';
 
-        // Per-category excuse button ONLY for non-prayer core categories
-        if (!isOptional && !isPrayerCat && cat.resolvedTasks.length > 0) {
-          const allExcused = excusedInCat === cat.resolvedTasks.length;
+        // Per-category excuse button ONLY when the category has excusable tasks (never prayers)
+        if (!isOptional && excusableTasks.length > 0) {
+          const allExcused = excusableTasks.every(t => isTaskExcused(day, t));
           const catExcuseBtn = document.createElement('button');
           catExcuseBtn.type = 'button';
           catExcuseBtn.className = allExcused ? 'btn-cat-excuse active' : 'btn-cat-excuse';
@@ -3579,13 +3792,20 @@
         }
 
         const counterSpan = document.createElement('span');
-        counterSpan.className = isOptional ? 'cat-counter-pill optional' : 'cat-counter-pill';
-        if (isOptional) {
-          counterSpan.textContent = `✨ اختياري • نقاط تميّز (${toArabicNumbers(doneSum)}/${toArabicNumbers(cat.resolvedTasks.length)})`;
-        } else if (activeCatTasks.length === 0 && excusedInCat > 0) {
-          counterSpan.textContent = 'معذور بالكامل';
+        const optText = `(${toArabicNumbers(optDoneSum)}/${toArabicNumbers(optTasks.length)})`;
+        const coreText = (activeCoreTasks.length === 0 && excusedInCat > 0)
+          ? 'معذور بالكامل'
+          : `${toArabicNumbers(coreDoneSum)} / ${toArabicNumbers(activeCoreTasks.length)}`;
+        const onlyOptional = coreTasks.length === 0 && (isOptional || optTasks.length > 0);
+        counterSpan.className = (isOptional || onlyOptional) ? 'cat-counter-pill optional' : 'cat-counter-pill';
+        if (onlyOptional) {
+          counterSpan.textContent = `✨ اختياري • نقاط تميّز ${optText}`;
+        } else if (optTasks.length === 0) {
+          counterSpan.textContent = coreText;
         } else {
-          counterSpan.textContent = `${toArabicNumbers(doneSum)} / ${toArabicNumbers(activeCatTasks.length)}`;
+          counterSpan.textContent = isOptional
+            ? `✨ نقاط تميّز ${optText} • أساسي ${coreText}`
+            : `${coreText} • ✨ نقاط تميّز ${optText}`;
         }
         headerRight.appendChild(counterSpan);
 
@@ -3597,23 +3817,17 @@
         tasksList.className = 'tasks-list';
 
         cat.resolvedTasks.forEach(task => {
-          const effTaskType = getEffectiveTaskTypeOnDay(cat, task, day);
-          const isTaskOptional = effTaskType === 'optional';
-          const effCatForTask = {
-            ...cat,
-            type: effTaskType,
-            allowExcuse: isTaskOptional ? false : (!isPrayerCat)
-          };
-          const excused = isTaskExcused(day, effCatForTask, task.id);
+          const excused = isTaskExcused(day, task);
           const val = excused ? 0 : getTaskCompletionValue(dayMap, task.id);
           const isChecked = val >= 1;
           const isPartial = val > 0 && val < 1;
-          const taskExcusable = canTaskBeExcused(effCatForTask, task.id);
+          const taskExcusable = !!task.excusable;
+          const taskOptional = task.effType === 'optional';
 
           const row = document.createElement('div');
           row.className = 'task-row' +
             (excused ? ' excused' : isChecked ? ' checked' : isPartial ? ' partial' : '') +
-            (isTaskOptional ? ' optional' : '');
+            (taskOptional ? ' optional' : '');
 
           const topLine = document.createElement('div');
           topLine.className = 'task-row-top';
@@ -3622,7 +3836,7 @@
           mainDiv.className = 'task-main';
           mainDiv.onclick = () => {
             if (excused) {
-              toggleTaskExcuse(effCatForTask, task.id, task.effectiveTitle);
+              toggleTaskExcuse(task.id, task.effectiveTitle);
             } else {
               toggleTaskCheck(task.id, task.effectiveTitle);
             }
@@ -3664,7 +3878,7 @@
 
           if (isChecked) {
             const doneBadge = document.createElement('span');
-            doneBadge.className = isTaskOptional ? 'done-tag optional' : 'done-tag';
+            doneBadge.className = taskOptional ? 'done-tag optional' : 'done-tag';
             doneBadge.textContent = 'تم ✓';
             rightControls.appendChild(doneBadge);
           } else if (isPartial) {
@@ -3674,23 +3888,25 @@
             rightControls.appendChild(partBadge);
           }
 
-          // Per-task core/optional toggle button for Birr tasks (effective from currently open day)
-          if (cat.id === 'cat_birr') {
-            const modeBtn = document.createElement('button');
-            modeBtn.type = 'button';
-            modeBtn.className = isTaskOptional ? 'btn-task-mode' : 'btn-task-mode is-core';
-            modeBtn.textContent = isTaskOptional ? '✨ اختياري' : '📌 أساسي';
-            modeBtn.title = isTaskOptional
-              ? `اضغط لتحويل «${task.effectiveTitle}» إلى أساسي بدايةً من ${toArabicNumbers(day)} رجب`
-              : `أساسي من ${toArabicNumbers(day)} رجب — اضغط لإرجاعه اختيارياً`;
-            modeBtn.onclick = (e) => {
+          // Birr only: small toggle between optional (✨) and core, effective from the open day
+          if (cat.id === 'cat_birr' && !PROTECTED_TASK_IDS.has(task.id)) {
+            const typeBtn = document.createElement('button');
+            typeBtn.type = 'button';
+            typeBtn.className = taskOptional ? 'btn-task-type optional' : 'btn-task-type core';
+            typeBtn.textContent = taskOptional ? '✨ اختياري' : '📌 أساسي';
+            typeBtn.title = taskOptional
+              ? 'اضغط لجعله أساسياً (يدخل في نسبة اليوم) من هذا اليوم فصاعداً'
+              : 'اضغط لجعله اختيارياً (نقاط تميّز) من هذا اليوم فصاعداً';
+            typeBtn.onclick = (e) => {
               e.stopPropagation();
-              toggleBirrTaskModeFromCurrentDay(task.id, task.effectiveTitle);
+              toggleBirrTaskType(task.id, task.effectiveTitle);
             };
-            rightControls.appendChild(modeBtn);
+            rightControls.style.flexWrap = 'wrap';
+            rightControls.style.justifyContent = 'flex-end';
+            rightControls.appendChild(typeBtn);
           }
 
-          // Per-task 'عذر' button ONLY on non-prayer core tasks
+          // Per-task 'عذر' button ONLY on excusable core tasks (never the five prayers)
           if (taskExcusable) {
             const excBtn = document.createElement('button');
             excBtn.type = 'button';
@@ -3699,7 +3915,7 @@
             excBtn.title = excused ? 'إلغاء العذر وإعادة الورد لحساب اليوم' : 'تسجيل عذر لإعفاء هذا الورد من حساب اليوم';
             excBtn.onclick = (e) => {
               e.stopPropagation();
-              toggleTaskExcuse(effCatForTask, task.id, task.effectiveTitle);
+              toggleTaskExcuse(task.id, task.effectiveTitle);
             };
             rightControls.appendChild(excBtn);
           }
@@ -3828,10 +4044,21 @@
         return;
       }
 
-      userState.customTasks.forEach(task => {
+      const todaysTasks = userState.customTasks.filter(t => isCustomTaskActiveOnDay(t, day));
+      const otherTasks = userState.customTasks.filter(t => !isCustomTaskActiveOnDay(t, day));
+
+      if (todaysTasks.length === 0) {
+        const emptyToday = document.createElement('div');
+        emptyToday.className = 'task-note';
+        emptyToday.style.textAlign = 'center';
+        emptyToday.style.paddingBlock = '0.75rem';
+        emptyToday.textContent = 'لا توجد مهام خاصة ظاهرة في هذا اليوم.';
+        listEl.appendChild(emptyToday);
+      }
+
+      todaysTasks.forEach(task => {
         const isOptional = task.type === 'optional';
-        const customCat = { type: task.type || 'core', allowExcuse: !isOptional };
-        const excused = isTaskExcused(day, customCat, task.id);
+        const excused = isCustomTaskExcused(day, task);
         const isChecked = !excused && !!dayMap[task.id];
         const noteText = task.note || task.subtitle || '';
 
@@ -3841,7 +4068,7 @@
         const leftArea = document.createElement('div');
         leftArea.className = 'task-main';
         leftArea.onclick = () => {
-          if (excused) toggleTaskExcuse(customCat, task.id, task.title);
+          if (excused) toggleTaskExcuse(task.id, task.title);
           else toggleTaskCheck(task.id, task.title);
         };
 
@@ -3899,7 +4126,7 @@
           excBtn.type = 'button';
           excBtn.className = excused ? 'btn-task-excuse active' : 'btn-task-excuse';
           excBtn.textContent = excused ? 'معذور' : 'عذر';
-          excBtn.onclick = () => toggleTaskExcuse(customCat, task.id, task.title);
+          excBtn.onclick = () => toggleTaskExcuse(task.id, task.title);
           actionsDiv.appendChild(excBtn);
         }
 
@@ -3924,6 +4151,148 @@
         row.appendChild(actionsDiv);
         listEl.appendChild(row);
       });
+
+      // Personal tasks that are not scheduled for this day stay reachable (edit / delete only)
+      if (otherTasks.length > 0) {
+        const toggleOthers = document.createElement('button');
+        toggleOthers.type = 'button';
+        toggleOthers.className = 'pct-chip';
+        toggleOthers.style.alignSelf = 'flex-start';
+        toggleOthers.textContent = personalShowOthers
+          ? 'إخفاء المهام الخاصة غير الظاهرة اليوم'
+          : `عرض المهام الخاصة غير الظاهرة اليوم (${toArabicNumbers(otherTasks.length)})`;
+        toggleOthers.onclick = () => {
+          personalShowOthers = !personalShowOthers;
+          renderPersonalTasksList();
+        };
+        listEl.appendChild(toggleOthers);
+
+        if (personalShowOthers) {
+          otherTasks.forEach(task => {
+            const row = document.createElement('div');
+            row.className = 'personal-item';
+
+            const textWrap = document.createElement('div');
+            textWrap.className = 'task-text-wrap';
+            const titleP = document.createElement('p');
+            titleP.className = 'task-title';
+            titleP.textContent = task.title;
+            const whenP = document.createElement('p');
+            whenP.className = 'task-note';
+            whenP.textContent = describeCustomVis(task.vis);
+            textWrap.appendChild(titleP);
+            textWrap.appendChild(whenP);
+
+            const actionsDiv = document.createElement('div');
+            actionsDiv.className = 'personal-actions';
+
+            const editBtn = document.createElement('button');
+            editBtn.type = 'button';
+            editBtn.className = 'icon-btn';
+            editBtn.title = 'تعديل';
+            editBtn.textContent = '✏️';
+            editBtn.onclick = () => editPersonalTask(task.id);
+
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'icon-btn danger';
+            delBtn.title = 'حذف';
+            delBtn.textContent = '🗑️';
+            delBtn.onclick = () => deletePersonalTask(task.id);
+
+            actionsDiv.appendChild(editBtn);
+            actionsDiv.appendChild(delBtn);
+            row.appendChild(textWrap);
+            row.appendChild(actionsDiv);
+            listEl.appendChild(row);
+          });
+        }
+      }
+    }
+
+    let personalShowOthers = false;
+
+    function describeCustomVis(vis) {
+      if (!vis) return 'تظهر كل الأيام';
+      if (vis.mode === 'from') return `تظهر بدءاً من يوم ${toArabicNumbers(vis.from)}`;
+      if (vis.mode === 'once') return `تظهر في يوم ${toArabicNumbers(vis.day)} فقط`;
+      if (vis.mode === 'days') return `تظهر في الأيام: ${vis.days.map(toArabicNumbers).join('، ')}`;
+      return '';
+    }
+
+    // ---- Personal task visibility chooser (modal) ----
+    let personalVis = { mode: 'from', from: 1, once: 1, days: [] };
+
+    function initPersonalVisUI(task) {
+      const sel = userState.selectedDay;
+      personalVis = { mode: 'from', from: sel, once: sel, days: [] };
+      if (task) {
+        const v = normalizeCustomVis(task.vis);
+        if (!v) {
+          personalVis.from = 1; // legacy task: it already counted every day
+        } else if (v.mode === 'from') {
+          personalVis.from = v.from;
+        } else if (v.mode === 'once') {
+          personalVis.mode = 'once';
+          personalVis.once = v.day;
+        } else if (v.mode === 'days') {
+          personalVis.mode = 'days';
+          personalVis.days = v.days.slice();
+        }
+      }
+
+      const grid = document.getElementById('personal-vis-days');
+      grid.innerHTML = '';
+      for (let d = 1; d <= 30; d++) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'vis-day';
+        b.textContent = toArabicNumbers(d);
+        b.dataset.day = String(d);
+        b.setAttribute('aria-label', `اليوم ${toArabicNumbers(d)}`);
+        b.onclick = () => togglePersonalVisDay(d);
+        grid.appendChild(b);
+      }
+      renderPersonalVisUI();
+    }
+
+    function setPersonalVisMode(mode) {
+      if (mode !== 'from' && mode !== 'once' && mode !== 'days') return;
+      personalVis.mode = mode;
+      if (mode === 'days' && personalVis.days.length === 0) personalVis.days = [userState.selectedDay];
+      renderPersonalVisUI();
+    }
+
+    function togglePersonalVisDay(d) {
+      const i = personalVis.days.indexOf(d);
+      if (i >= 0) personalVis.days.splice(i, 1); else personalVis.days.push(d);
+      renderPersonalVisUI();
+    }
+
+    function renderPersonalVisUI() {
+      document.querySelectorAll('input[name="personal-vis"]').forEach(r => {
+        r.checked = (r.value === personalVis.mode);
+      });
+      document.getElementById('personal-vis-from-label').textContent =
+        `طول الشهر (بدءاً من اليوم ${toArabicNumbers(personalVis.from)})`;
+      document.getElementById('personal-vis-once-label').textContent =
+        `هذا اليوم فقط (يوم ${toArabicNumbers(personalVis.once)})`;
+      const grid = document.getElementById('personal-vis-days');
+      grid.classList.toggle('hidden', personalVis.mode !== 'days');
+      grid.querySelectorAll('.vis-day').forEach(b => {
+        const on = personalVis.days.includes(Number(b.dataset.day));
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+
+    function readPersonalVis() {
+      if (personalVis.mode === 'once') return { mode: 'once', day: personalVis.once };
+      if (personalVis.mode === 'days') {
+        const days = Array.from(new Set(personalVis.days)).sort((a, b) => a - b);
+        return days.length > 0 ? { mode: 'days', days } : null;
+      }
+      return { mode: 'from', from: personalVis.from };
     }
 
     function toggleTaskCheck(taskId, taskLabel = 'الورد') {
@@ -3990,6 +4359,7 @@
       document.getElementById('personal-task-title').value = '';
       document.getElementById('personal-task-note').value = '';
       document.getElementById('personal-task-type').value = defaultType;
+      initPersonalVisUI(null);
       document.getElementById('personal-task-modal').classList.remove('hidden');
       setTimeout(() => document.getElementById('personal-task-title').focus(), 60);
     }
@@ -4002,6 +4372,7 @@
       document.getElementById('personal-task-title').value = task.title;
       document.getElementById('personal-task-note').value = task.note || task.subtitle || '';
       document.getElementById('personal-task-type').value = task.type || 'core';
+      initPersonalVisUI(task);
       document.getElementById('personal-task-modal').classList.remove('hidden');
     }
 
@@ -4020,12 +4391,19 @@
         return;
       }
 
+      const vis = readPersonalVis();
+      if (!vis) {
+        showToast('اختر يوماً واحداً على الأقل من الأيام المحددة', true);
+        return;
+      }
+
       if (editId) {
         const existing = userState.customTasks.find(t => t.id === editId);
         if (existing) {
           existing.title = title;
           existing.note = note;
           existing.type = type;
+          existing.vis = vis;
         }
         showToast('تم تعديل مهمتك الخاصة ✓');
       } else {
@@ -4033,7 +4411,8 @@
           id: 'custom_' + Date.now(),
           title,
           note,
-          type
+          type,
+          vis
         });
         showToast('تمت إضافة مهمتك الخاصة إلى جدولك ✓');
       }
@@ -4073,13 +4452,10 @@
 
         if (percent === 100) perfectDays++;
 
-        const isFutureDay = d > calStatus.currentCalendarDay;
-        const isTodayInProgress = d === calStatus.currentCalendarDay && percent < 50;
-
         if (percent >= 50) {
           streak++;
           if (streak > bestStreak) bestStreak = streak;
-        } else if (!isFutureDay && !isTodayInProgress) {
+        } else {
           streak = 0;
         }
 
@@ -4213,15 +4589,15 @@
         return { ok: false };
       }
 
-      if (importedState.taskModes !== undefined && (typeof importedState.taskModes !== 'object' || Array.isArray(importedState.taskModes))) {
-        return { ok: false };
-      }
-
       if (importedState.qiyamTiers !== undefined && (typeof importedState.qiyamTiers !== 'object' || Array.isArray(importedState.qiyamTiers))) {
         return { ok: false };
       }
 
       if (importedState.userName !== undefined && typeof importedState.userName !== 'string') {
+        return { ok: false };
+      }
+
+      if (importedState.taskTypes !== undefined && (!importedState.taskTypes || typeof importedState.taskTypes !== 'object' || Array.isArray(importedState.taskTypes))) {
         return { ok: false };
       }
 
@@ -4270,11 +4646,11 @@
             completed: imp.completed,
             excused: imp.excused || {},
             notes: imp.notes || {},
-            customTasks: imp.customTasks || [],
+            customTasks: (imp.customTasks || []).map(normalizeCustomTask),
             goals: sanitizeGoals(imp.goals),
-            taskModes: sanitizeTaskModes(imp.taskModes),
             qiyamTiers: sanitizeQiyamTiers(imp.qiyamTiers),
-            userName: sanitizeUserName(imp.userName) || sanitizeUserName(userState.userName)
+            userName: sanitizeUserName(imp.userName) || sanitizeUserName(userState.userName),
+            taskTypes: sanitizeTaskTypes(imp.taskTypes)
           };
           ensureDayKeys();
 
@@ -4348,9 +4724,9 @@
         notes: {},
         customTasks: [],
         goals: {},
-        taskModes: {},
         qiyamTiers: {},
-        userName: ''
+        userName: '',
+        taskTypes: {}
       };
       ensureDayKeys();
 
@@ -4394,63 +4770,6 @@
       const cleanLink = window.location.origin + window.location.pathname;
       copyTextSafe(cleanLink, 'تم نسخ رابط الصفحة النظيف للمشاركة ✓');
       closeBackupModal();
-    }
-
-    async function shareDailyProgress() {
-      const day = userState.selectedDay;
-      const dayKey = String(day);
-      const meta = getRajabDayMeta(day);
-      const { coreDone, coreTotal, percent, bonusDone } = calculateDayStats(day);
-      const dayMap = userState.completed[dayKey] || {};
-      const activeCats = getActiveCategoriesForDay(day);
-
-      let msg = `🌱 *${editableConfig.appTitle} — شهر الزرع*\n`;
-      const shareName = sanitizeUserName(userState.userName);
-      if (shareName) {
-        msg += `👤 *${shareName}*\n`;
-      }
-      msg += `📅 *${toArabicNumbers(day)} رجب ١٤٤٨ هـ (${meta.gregorianText})*\n`;
-      msg += `📊 الإنجاز الأساسي: *${toArabicNumbers(percent)}٪* (${toArabicNumbers(coreDone)}/${toArabicNumbers(coreTotal)})\n`;
-      if (bonusDone > 0) {
-        msg += `✨ نقاط التميّز (أعمال البر والقيام): *+${toArabicNumbers(bonusDone)}*\n`;
-      }
-      msg += `\n`;
-
-      activeCats.forEach(cat => {
-        msg += `*${cat.title}:*\n`;
-        cat.resolvedTasks.forEach(t => {
-          const effShareType = getEffectiveTaskTypeOnDay(cat, t, day);
-          const effShareCat = { ...cat, type: effShareType, allowExcuse: effShareType === 'core' && cat.id !== 'cat_prayers' && cat.allowExcuse !== false };
-          if (isTaskExcused(day, effShareCat, t.id)) {
-            msg += `🌿 ${t.effectiveTitle} (معذور)\n`;
-          } else {
-            const val = getTaskCompletionValue(dayMap, t.id);
-            let extra = '';
-            if (t.id === 'n_qiyam' && val >= 1 && userState.qiyamTiers && userState.qiyamTiers[dayKey]) {
-              const tierObj = QIYAM_TIERS.find(x => x.rakahs === userState.qiyamTiers[dayKey]);
-              if (tierObj) extra = ` (${tierObj.label})`;
-            } else if (val > 0 && val < 1) {
-              extra = ` (${toArabicNumbers(Math.round(val * 100))}٪)`;
-            }
-            const icon = val >= 1 ? '✅' : val > 0 ? '🌗' : '⬜';
-            msg += `${icon} ${t.effectiveTitle}${extra}\n`;
-          }
-        });
-      });
-
-      if (navigator.share) {
-        try {
-          await navigator.share({
-            title: `${editableConfig.appTitle} — ${toArabicNumbers(day)} رجب`,
-            text: msg
-          });
-          return;
-        } catch (err) {
-          if (err && err.name === 'AbortError') return;
-        }
-      }
-
-      await copyTextSafe(msg, 'تم نسخ ملخص إنجاز اليوم! جاهز للصق في واتساب ✓');
     }
 
     // ==================== ADMIN MODE ACTIVATION & VISUAL EDITOR ====================
@@ -4535,9 +4854,14 @@
 
     function adminChangePasscode() {
       const input = document.getElementById('admin-new-passcode');
+      const confirmInput = document.getElementById('admin-new-passcode-confirm');
       const val = input.value.trim();
       if (val.length < 10 || val.length > 128) {
         showToast('الرمز يجب أن يكون ١٠ أحرف على الأقل', true);
+        return;
+      }
+      if (val !== confirmInput.value.trim()) {
+        showToast('الرمزان غير متطابقين، لم يتم تغيير الرمز', true);
         return;
       }
       const bytes = new Uint8Array(8);
@@ -4547,6 +4871,7 @@
       editableConfig.adminSalt = salt;
       editableConfig.adminHash = computeAdminHash(val, salt);
       input.value = '';
+      confirmInput.value = '';
       showToast('تم تجهيز الرمز الجديد — نزّل index.html المحدّث لتطبيقه ✓');
     }
 
@@ -4679,6 +5004,233 @@
       showToast('تم حذف الورد');
     }
 
+    // ==================== ADMIN: ADVANCED RULES (effective from a chosen day) ====================
+    const adminOpenPanels = new Set();
+    let adminRuleFromDay = null;
+
+    function adminDefaultFromDay() {
+      if (adminRuleFromDay) return adminRuleFromDay;
+      return Math.max(1, Math.min(30, userState.selectedDay || 1));
+    }
+
+    function adminReadFromDay(input) {
+      const d = Math.max(1, Math.min(30, parseInt(input.value, 10) || 1));
+      adminRuleFromDay = d;
+      return d;
+    }
+
+    function adminUpsertRule(owner, props, from) {
+      if (!Array.isArray(owner.rules)) owner.rules = [];
+      const existing = owner.rules.find(r => r && r.from === from);
+      if (existing) Object.assign(existing, props);
+      else owner.rules.push(Object.assign({ from }, props));
+      owner.rules = normalizeRuleList(owner.rules);
+    }
+
+    function adminRemoveRule(owner, rule) {
+      owner.rules = normalizeRuleList(owner.rules).filter(r => r !== rule);
+      if (owner.rules.length === 0) delete owner.rules;
+      renderAdminCategoriesEditor();
+      renderDailyTracker();
+      showToast('تم حذف القاعدة');
+    }
+
+    function describeAdminRule(r) {
+      const parts = [];
+      if (r.type === 'core') parts.push('أساسي');
+      if (r.type === 'optional') parts.push('اختياري');
+      if (r.hidden === true) parts.push('مخفي');
+      if (r.hidden === false) parts.push('ظاهر');
+      if (r.show === 'all') parts.push('كل الأيام');
+      if (r.show === 'friday') parts.push('الجمعة فقط');
+      if (r.show === 'fasting') parts.push('أيام الصيام فقط');
+      if (r.excuse === 'inherit') parts.push('العذر حسب القسم');
+      if (r.excuse === 'allow') parts.push('العذر متاح');
+      if (r.excuse === 'deny') parts.push('العذر غير متاح');
+      return `من يوم ${toArabicNumbers(r.from)}: ${parts.join(' · ')}`;
+    }
+
+    function makeAdminSelect(options) {
+      const sel = document.createElement('select');
+      sel.className = 'field-select';
+      sel.style.width = 'auto';
+      sel.style.flex = '1 1 8rem';
+      options.forEach(([value, label]) => {
+        const o = document.createElement('option');
+        o.value = value;
+        o.textContent = label;
+        sel.appendChild(o);
+      });
+      return sel;
+    }
+
+    function makeAdminRuleChips(owner, onPick) {
+      const wrap = document.createElement('div');
+      wrap.style.display = 'flex';
+      wrap.style.flexWrap = 'wrap';
+      wrap.style.gap = '0.3rem';
+      wrap.style.flex = '1 1 100%';
+      normalizeRuleList(owner.rules).forEach(rule => {
+        const chip = document.createElement('span');
+        chip.className = 'admin-rule-chip';
+        const txt = document.createElement('span');
+        txt.textContent = describeAdminRule(rule);
+        if (typeof onPick === 'function') {
+          txt.setAttribute('role', 'button');
+          txt.tabIndex = 0;
+          txt.style.cursor = 'pointer';
+          txt.title = 'اضغط لتحميل هذه القاعدة وتعديلها';
+          txt.onclick = () => onPick(rule);
+          txt.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onPick(rule); } };
+        }
+        const x = document.createElement('button');
+        x.type = 'button';
+        x.textContent = '✕';
+        x.title = 'حذف هذه القاعدة';
+        x.onclick = () => adminRemoveRule(owner, rule);
+        chip.appendChild(txt);
+        chip.appendChild(x);
+        wrap.appendChild(chip);
+      });
+      return wrap;
+    }
+
+    function makeAdminFromInput() {
+      const inp = document.createElement('input');
+      inp.type = 'number';
+      inp.min = '1';
+      inp.max = '30';
+      inp.className = 'field-input';
+      inp.style.width = '4.4rem';
+      inp.value = String(adminDefaultFromDay());
+      inp.title = 'تسري القاعدة من هذا اليوم فصاعداً ولا تغيّر الأيام السابقة';
+      return inp;
+    }
+
+    function makeAdminPanelShell(key, summaryText) {
+      const det = document.createElement('details');
+      det.className = 'admin-adv';
+      if (adminOpenPanels.has(key)) det.open = true;
+      det.addEventListener('toggle', () => {
+        if (det.open) adminOpenPanels.add(key); else adminOpenPanels.delete(key);
+      });
+      const sum = document.createElement('summary');
+      sum.textContent = summaryText;
+      det.appendChild(sum);
+      const body = document.createElement('div');
+      body.className = 'admin-adv-body';
+      det.appendChild(body);
+      return { det, body };
+    }
+
+    function buildAdminTaskAdvancedPanel(cat, task) {
+      const count = Array.isArray(task.rules) ? normalizeRuleList(task.rules).length : 0;
+      const { det, body } = makeAdminPanelShell('t:' + task.id,
+        count > 0 ? `⚙️ خيارات متقدمة (${toArabicNumbers(count)} قاعدة)` : '⚙️ خيارات متقدمة');
+
+      const fromLabel = document.createElement('span');
+      fromLabel.className = 'admin-adv-label';
+      fromLabel.textContent = 'يسري من يوم:';
+      const fromInput = makeAdminFromInput();
+
+      const hideBtn = document.createElement('button');
+      hideBtn.type = 'button';
+      hideBtn.className = 'btn-secondary';
+      hideBtn.textContent = '🙈 إخفاء';
+      hideBtn.onclick = () => adminSetTaskHidden(task, true, fromInput);
+
+      const showBtn = document.createElement('button');
+      showBtn.type = 'button';
+      showBtn.className = 'btn-secondary';
+      showBtn.textContent = '👁 إظهار';
+      showBtn.onclick = () => adminSetTaskHidden(task, false, fromInput);
+
+      body.appendChild(fromLabel);
+      body.appendChild(fromInput);
+      body.appendChild(hideBtn);
+      body.appendChild(showBtn);
+
+      const typeSel = makeAdminSelect([['', 'التصنيف: بلا تغيير'], ['core', 'أساسي (يدخل في النسبة)'], ['optional', 'اختياري (نقاط تميّز ✨)']]);
+      const showSel = makeAdminSelect([['', 'أيام الظهور: بلا تغيير'], ['all', 'كل الأيام'], ['friday', 'الجمعة فقط'], ['fasting', 'أيام الصيام فقط']]);
+      const excSel = makeAdminSelect([['', 'زر العذر: بلا تغيير'], ['inherit', 'حسب القسم'], ['allow', 'متاح'], ['deny', 'غير متاح']]);
+      const applyBtn = document.createElement('button');
+      applyBtn.type = 'button';
+      applyBtn.className = 'btn-primary';
+      applyBtn.textContent = 'تطبيق';
+      applyBtn.onclick = () => {
+        const props = {};
+        if (typeSel.value) props.type = typeSel.value;
+        if (showSel.value) props.show = showSel.value;
+        if (excSel.value) props.excuse = excSel.value;
+        if (Object.keys(props).length === 0) {
+          showToast('اختر خياراً واحداً على الأقل ثم اضغط تطبيق', true);
+          return;
+        }
+        const from = adminReadFromDay(fromInput);
+        adminUpsertRule(task, props, from);
+        adminRulesApplied(from);
+      };
+
+      body.appendChild(typeSel);
+      body.appendChild(showSel);
+      body.appendChild(excSel);
+      body.appendChild(applyBtn);
+      body.appendChild(makeAdminRuleChips(task, (rule) => {
+        fromInput.value = String(rule.from);
+        typeSel.value = rule.type || '';
+        showSel.value = rule.show || '';
+        excSel.value = rule.excuse || '';
+        showToast(rule.hidden === true || rule.hidden === false
+          ? 'تم تحميل اليوم؛ استخدم زر إخفاء/إظهار لتعديل هذه القاعدة'
+          : 'تم تحميل القاعدة — عدّل ثم اضغط تطبيق');
+      }));
+      return det;
+    }
+
+    function adminSetTaskHidden(task, hidden, fromInput) {
+      const from = adminReadFromDay(fromInput);
+      adminUpsertRule(task, { hidden }, from);
+      adminRulesApplied(from);
+    }
+
+    function adminRulesApplied(from) {
+      renderAdminCategoriesEditor();
+      renderDailyTracker();
+      showToast(`تم الحفظ: يسري من يوم ${toArabicNumbers(from)} فصاعداً ولا يغيّر الأيام السابقة ✓`);
+    }
+
+    function buildAdminCategoryAdvancedPanel(cat) {
+      const count = Array.isArray(cat.rules) ? normalizeRuleList(cat.rules).length : 0;
+      const { det, body } = makeAdminPanelShell('c:' + cat.id,
+        count > 0 ? `⚙️ زر العذر للقسم (${toArabicNumbers(count)} قاعدة)` : '⚙️ زر العذر للقسم');
+
+      const fromLabel = document.createElement('span');
+      fromLabel.className = 'admin-adv-label';
+      fromLabel.textContent = 'يسري من يوم:';
+      const fromInput = makeAdminFromInput();
+      const excSel = makeAdminSelect([['inherit', 'زر العذر: حسب الإعداد'], ['allow', 'زر العذر: متاح'], ['deny', 'زر العذر: غير متاح']]);
+      const applyBtn = document.createElement('button');
+      applyBtn.type = 'button';
+      applyBtn.className = 'btn-primary';
+      applyBtn.textContent = 'تطبيق';
+      applyBtn.onclick = () => {
+        const from = adminReadFromDay(fromInput);
+        adminUpsertRule(cat, { excuse: excSel.value }, from);
+        adminRulesApplied(from);
+      };
+
+      body.appendChild(fromLabel);
+      body.appendChild(fromInput);
+      body.appendChild(excSel);
+      body.appendChild(applyBtn);
+      body.appendChild(makeAdminRuleChips(cat, (rule) => {
+        fromInput.value = String(rule.from);
+        excSel.value = rule.excuse || 'inherit';
+        showToast('تم تحميل القاعدة — عدّل ثم اضغط تطبيق');
+      }));
+      return det;
+    }
+
     function renderAdminCategoriesEditor() {
       const wrapper = document.getElementById('admin-categories-editor-list');
       wrapper.innerHTML = '';
@@ -4760,6 +5312,9 @@
 
         topRow.appendChild(inputsGroup);
         topRow.appendChild(catBtns);
+        if (!isPrayerCat) {
+          topRow.appendChild(buildAdminCategoryAdvancedPanel(cat));
+        }
         card.appendChild(topRow);
 
         cat.tasks.forEach((task, tIdx) => {
@@ -4778,7 +5333,7 @@
           tNoteIn.type = 'text';
           tNoteIn.className = 'field-input';
           tNoteIn.style.flex = '1 1 12rem';
-          tNoteIn.placeholder = 'ملاحظة شفافة تحت الورد';
+          tNoteIn.placeholder = 'ملاحظة / هدف / تفاصيل تحت الورد';
           tNoteIn.value = task.note || '';
           tNoteIn.onchange = (e) => adminEditTaskField(cIdx, tIdx, 'note', e.target.value);
 
@@ -4825,6 +5380,14 @@
           tRow.appendChild(tNoteIn);
           tRow.appendChild(tSinceIn);
           tRow.appendChild(tActions);
+          if (NON_EXCUSABLE_TASK_IDS.has(task.id)) {
+            const lock = document.createElement('span');
+            lock.className = 'admin-adv-label';
+            lock.textContent = '🔒 صلاة مفروضة: محمية من الإخفاء والعذر وتغيير التصنيف';
+            tRow.appendChild(lock);
+          } else {
+            tRow.appendChild(buildAdminTaskAdvancedPanel(cat, task));
+          }
           card.appendChild(tRow);
         });
 
@@ -4857,6 +5420,36 @@
       return JSON.stringify(obj, null, 6).replace(/</g, '\\u003c');
     }
 
+    // Removes nodes/attributes that browser extensions (translate, ad-block, dark-mode, grammar...) inject into the DOM.
+    function cleanTemplateHtml(html) {
+      try {
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        const extAttr = /^(data-(gr|lt|new-gr|darkreader|grammarly|gtx|translat|extension|adblock|lastpass|dashlane)|cz-shortcut|gtx-|__processed|bis_)/i;
+        const extUrl = /^(chrome|moz|safari|edge|ms-browser)-extension:|^blob:/i;
+        const all = Array.from(doc.querySelectorAll('*'));
+        all.forEach(el => {
+          if (!el.isConnected) return;
+          const tag = el.tagName.toLowerCase();
+          const src = el.getAttribute('src') || el.getAttribute('href') || '';
+          const isCustom = tag.includes('-');
+          const isForeignFrame = tag === 'iframe' || tag === 'object' || tag === 'embed';
+          const isForeignStyle = tag === 'style' && el.attributes.length > 0;
+          const isForeignAsset = (tag === 'script' || tag === 'link' || tag === 'img') && extUrl.test(src);
+          const hasExtId = /^(goog|grammarly|adblock|darkreader|__translate)/i.test(el.id || '');
+          if (isCustom || isForeignFrame || isForeignStyle || isForeignAsset || hasExtId) { el.remove(); return; }
+          Array.from(el.attributes).forEach(a => { if (extAttr.test(a.name)) el.removeAttribute(a.name); });
+        });
+        doc.documentElement.classList.remove('translated-ltr', 'translated-rtl');
+        if (!doc.documentElement.getAttribute('class')) doc.documentElement.removeAttribute('class');
+        const out = '<!DOCTYPE html>\n' + doc.documentElement.outerHTML;
+        // sanity check: the cleaned template must still carry the config block and the app script
+        if (!out.includes('/*__CONFIG_START__*/') || !out.includes('/*__CONFIG_END__*/') || !out.includes('</html>')) return html;
+        return out;
+      } catch (err) {
+        return html;
+      }
+    }
+
     async function downloadUpdatedIndexHtml() {
       try {
         let rawTemplate = '';
@@ -4872,6 +5465,7 @@
         if (!rawTemplate || !rawTemplate.includes('/*__CONFIG_START__*/')) {
           rawTemplate = PRISTINE_HTML;
         }
+        rawTemplate = cleanTemplateHtml(rawTemplate);
 
         const startTag = '/*__CONFIG_START__*/';
         const endTag = '/*__CONFIG_END__*/';
