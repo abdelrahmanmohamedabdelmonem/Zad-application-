@@ -1,7 +1,7 @@
 /* زاد رجب — service worker
    الاستراتيجية: الشبكة أولًا (network-first) علشان أي تعديل تنشره يظهر فورًا،
    والمخزّن للاحتياط لما مفيش نت. غيّر رقم الإصدار لو غيّرت قائمة الملفات. */
-const CACHE = 'zad-rajab-v2';
+const CACHE = 'zad-rajab-v3';
 const CORE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 const NETWORK_TIMEOUT_MS = 4000;
 
