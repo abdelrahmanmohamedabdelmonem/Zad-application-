@@ -77,6 +77,58 @@
       --shadow-lg: 0 20px 44px rgba(0, 0, 0, 0.55);
     }
 
+    /* ==================== WARM THEMES (دافئ نهاري / دافئ ليلي) ==================== */
+    :root[data-theme="warm-light"] {
+      --bg-page: #F6F0E4;
+      --bg-card: #FFFCF5;
+      --bg-subtle: #EFE7D6;
+      --bg-subtle-hover: #E7DDC7;
+      --border-color: #E2D5BE;
+      --text-main: #3A3226;
+      --text-muted: #6E6250;
+      --text-note: rgba(110, 98, 80, 0.88);
+      --emerald-50: rgba(45, 106, 83, 0.09);
+      --emerald-100: rgba(45, 106, 83, 0.16);
+      --emerald-500: #2D6A53;
+      --emerald-600: #1E4D3B;
+      --emerald-700: #17402F;
+      --emerald-800: #123225;
+      --gold-50: #FAEED1;
+      --gold-100: #F4E0B5;
+      --gold-400: #C88F2D;
+      --gold-500: #9E6C1C;
+      --gold-600: #9E6C1C;
+      --danger: #C2483B;
+      --danger-bg: rgba(194, 72, 59, 0.12);
+      --shadow-xs: 0 2px 8px rgba(58, 50, 38, 0.04);
+      --shadow-md: 0 6px 20px rgba(58, 50, 38, 0.08);
+      --shadow-lg: 0 16px 36px rgba(40, 32, 20, 0.22);
+    }
+
+    :root[data-theme="warm-dark"] {
+      --bg-page: #111715;
+      --bg-card: #1A221E;
+      --bg-subtle: #222C27;
+      --bg-subtle-hover: #2B3832;
+      --border-color: #2D3933;
+      --text-main: #E9E4D8;
+      --text-muted: #A39E90;
+      --text-note: rgba(163, 158, 144, 0.84);
+      --emerald-50: rgba(112, 192, 154, 0.12);
+      --emerald-100: rgba(112, 192, 154, 0.2);
+      --emerald-500: #70C09A;
+      --emerald-600: #3E8C6B;
+      --emerald-700: #87D1AE;
+      --emerald-800: #0C1E16;
+      --gold-50: rgba(226, 182, 102, 0.1);
+      --gold-100: #352B18;
+      --gold-400: #E2B666;
+      --gold-500: #D4A452;
+      --gold-600: #E2B666;
+      --shadow-xs: 0 2px 10px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 8px 22px rgba(0, 0, 0, 0.38);
+    }
+
     /* ==================== BASE & RESET ==================== */
     *, *::before, *::after {
       box-sizing: border-box;
@@ -213,10 +265,87 @@
       box-shadow: var(--shadow-md);
       padding-top: 1.1rem;
       padding-bottom: 1.5rem;
+      border-bottom: 1px solid transparent;
     }
 
     html.dark .app-header {
       background: linear-gradient(225deg, #080E0C 0%, #0D2B21 55%, #0F1715 100%);
+    }
+
+    /* ---- Warm themes: blended parchment header & components ---- */
+    :root[data-theme="warm-light"] .app-header {
+      background: linear-gradient(180deg, #FFFDF5 0%, #F6F0E4 100%);
+      color: var(--text-main);
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: none;
+    }
+
+    :root[data-theme="warm-dark"] .app-header {
+      background: linear-gradient(180deg, #1A221E 0%, #111715 100%);
+      color: var(--text-main);
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: none;
+    }
+
+    :root[data-theme^="warm-"] .header-pattern { opacity: 0.045; }
+    :root[data-theme^="warm-"] .brand-tag { color: var(--emerald-500); }
+    :root[data-theme^="warm-"] .brand-icon {
+      background: var(--emerald-500);
+      color: #FFFFFF;
+      border-color: transparent;
+    }
+    :root[data-theme="warm-dark"] .brand-icon { color: #0C1E16; }
+    :root[data-theme^="warm-"] .app-title { color: var(--text-main); }
+    :root[data-theme^="warm-"] .user-greeting,
+    :root[data-theme^="warm-"] .app-subtitle { color: var(--text-muted); }
+    :root[data-theme^="warm-"] .glass-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+    }
+    :root[data-theme^="warm-"] .glass-btn:hover { background: var(--bg-subtle); }
+    :root[data-theme^="warm-"] .save-pill {
+      background: var(--emerald-50);
+      border-color: rgba(45, 106, 83, 0.28);
+      color: var(--emerald-500);
+    }
+    :root[data-theme="warm-dark"] .save-pill { border-color: rgba(112, 192, 154, 0.32); }
+    :root[data-theme^="warm-"] .dashboard-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-xs);
+    }
+    :root[data-theme^="warm-"] .dashboard-label { color: var(--text-muted); }
+    :root[data-theme^="warm-"] .dashboard-count { color: var(--text-main); }
+    :root[data-theme^="warm-"] .bonus-badge {
+      background: var(--gold-50);
+      border-color: rgba(158, 108, 28, 0.3);
+      color: var(--gold-500);
+    }
+    :root[data-theme="warm-dark"] .bonus-badge { border-color: rgba(226, 182, 102, 0.32); }
+    :root[data-theme^="warm-"] .percent-badge {
+      background: var(--emerald-500);
+      color: #FFFFFF;
+    }
+    :root[data-theme="warm-dark"] .percent-badge { color: #0C1E16; }
+    :root[data-theme^="warm-"] .progress-track { background: var(--bg-subtle); }
+    :root[data-theme^="warm-"] .progress-fill { background: var(--emerald-500); }
+    :root[data-theme^="warm-"] .nav-tabs {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+    }
+    :root[data-theme^="warm-"] .nav-tab-btn { color: var(--text-muted); }
+    :root[data-theme^="warm-"] .nav-tab-btn.active {
+      background: var(--bg-card);
+      color: var(--emerald-500);
+    }
+    :root[data-theme^="warm-"] .card-seasonal .cat-header {
+      background: linear-gradient(225deg, rgba(45, 106, 83, 0.1) 0%, transparent 80%);
+      border-bottom-color: var(--border-color);
+    }
+    :root[data-theme^="warm-"] .card-optional .cat-header {
+      background: linear-gradient(225deg, rgba(158, 108, 28, 0.12) 0%, transparent 80%);
+      border-bottom-color: var(--border-color);
     }
 
     .header-pattern {
@@ -303,6 +432,22 @@
 
     .glass-btn:hover {
       background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Theme button keeps the same size in all four themes (label/emoji changes never move the layout). */
+    .theme-toggle-btn {
+      min-width: 6.6rem;
+      justify-content: center;
+    }
+
+    .theme-emoji {
+      display: inline-block;
+      width: 1.05em;
+      height: 1em;
+      line-height: 1;
+      text-align: center;
+      vertical-align: top;
+      overflow: visible;
     }
 
     .glass-btn:active {
@@ -450,6 +595,7 @@
 
     .nav-tab-btn {
       flex: 1;
+      min-height: 44px;
       padding: 0.5rem 0.75rem;
       border-radius: var(--radius-md);
       font-size: 0.82rem;
@@ -516,6 +662,7 @@
       display: inline-flex;
       align-items: center;
       gap: 0.25rem;
+      min-height: 44px;
       padding: 0.5rem 0.75rem;
       border-radius: var(--radius-md);
       background: var(--bg-subtle);
@@ -711,6 +858,24 @@
       color: rgba(243, 239, 232, 0.9);
     }
 
+    /* Future-day lock notice (shown under the 100% banner while browsing an upcoming day) */
+    .future-day-banner {
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-lg);
+      background: var(--gold-50);
+      border: 1px dashed var(--gold-400);
+      color: var(--gold-600);
+      font-size: 0.82rem;
+      font-weight: 800;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    .field-textarea:disabled {
+      cursor: not-allowed;
+      opacity: 0.68;
+    }
+
     .btn-gold {
       background: var(--gold-500);
       color: #0B1210;
@@ -880,6 +1045,27 @@
       opacity: 0.88;
     }
 
+    /* Future day (not started yet): browsable, but logging is locked until 00:00 local time */
+    .task-row.locked,
+    .personal-item.locked {
+      opacity: 0.68;
+    }
+
+    .task-row.locked .task-main,
+    .personal-item.locked .task-main {
+      cursor: not-allowed;
+    }
+
+    .task-row.locked:active {
+      transform: none;
+    }
+
+    /* Keep locked chips legible on top of the dimmed row (row opacity already applies). */
+    .task-row.locked button:disabled,
+    .personal-item.locked button:disabled {
+      opacity: 0.7;
+    }
+
     .task-main:focus-visible {
       outline: 2px solid var(--emerald-500);
       outline-offset: 2px;
@@ -914,6 +1100,10 @@
       background: var(--emerald-500);
       border-color: var(--emerald-500);
       color: #FFFFFF;
+    }
+
+    /* Pop only the task that was just checked (the list is re-rendered on every tap). */
+    .task-row.checked .checkbox-box.just-checked {
       animation: checkPop 0.22s ease;
     }
 
@@ -1716,6 +1906,132 @@
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
+
+    /* ==================== ONBOARDING GUIDE MODAL ==================== */
+    .guide-step-dots {
+      display: flex;
+      justify-content: center;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .guide-dot {
+      width: 0.55rem;
+      height: 0.55rem;
+      border-radius: 999px;
+      background: var(--border-color);
+      transition: all 0.25s ease;
+    }
+
+    .guide-dot.active {
+      width: 1.5rem;
+      background: var(--emerald-500);
+    }
+
+    html.dark .guide-dot.active {
+      background: var(--gold-400);
+    }
+
+    .guide-hero {
+      text-align: center;
+      padding: 0.5rem 0.25rem 0.25rem;
+    }
+
+    .guide-icon-circle {
+      width: 3.6rem;
+      height: 3.6rem;
+      margin: 0 auto 0.85rem;
+      border-radius: 1.1rem;
+      background: var(--emerald-50);
+      border: 1.5px solid rgba(30, 107, 82, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.75rem;
+    }
+
+    html.dark .guide-icon-circle {
+      background: var(--gold-50);
+      border-color: rgba(229, 190, 83, 0.35);
+    }
+
+    .guide-step-title {
+      margin: 0 0 0.5rem;
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--emerald-700);
+    }
+
+    html.dark .guide-step-title {
+      color: var(--gold-400);
+    }
+
+    .guide-step-desc {
+      margin: 0 auto;
+      font-size: 0.88rem;
+      line-height: 1.7;
+      color: var(--text-main);
+    }
+
+    .guide-tip-box {
+      margin-top: 0.9rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px dashed var(--border-color);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-align: right;
+    }
+
+    /* ==================== SOFT TOUCH PRESS EFFECTS ==================== */
+    button {
+      transition: transform 0.15s ease;
+    }
+
+    .task-row {
+      transition: background-color 0.18s ease, border-color 0.18s ease, opacity 0.18s ease, transform 0.15s ease;
+    }
+
+    button:not(:disabled):active,
+    .task-row:active,
+    .day-pill:active,
+    .heat-cell:active {
+      transform: scale(0.97);
+    }
+
+    /* ==================== THEME CROSS-FADE ==================== */
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation-duration: 0.42s;
+      animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Fallback (browsers without View Transitions): main surfaces only, to keep it light. */
+    html.theme-fading,
+    html.theme-fading body,
+    html.theme-fading .app-header,
+    html.theme-fading .card,
+    html.theme-fading .cat-header,
+    html.theme-fading .task-row,
+    html.theme-fading .personal-item,
+    html.theme-fading .day-pill,
+    html.theme-fading .heat-cell,
+    html.theme-fading .field-textarea,
+    html.theme-fading .field-input,
+    html.theme-fading .field-select,
+    html.theme-fading button {
+      transition: background-color 0.42s ease, background 0.42s ease, color 0.42s ease, border-color 0.42s ease, box-shadow 0.42s ease !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      ::view-transition-old(root),
+      ::view-transition-new(root) {
+        animation: none;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1744,7 +2060,7 @@
   <!-- Pre-Rajab Notice Banner (Shown automatically if current date < Dec 10, 2026) -->
   <div id="pre-rajab-banner" class="pre-rajab-banner hidden">
     <div id="pre-rajab-text" class="container">
-      🌙 شهر رجب لم يبدأ بعد — يبدأ بإذن الله يوم الخميس ١٠ ديسمبر ٢٠٢٦ م (يمكنك التصفح والتجربة الآن)
+      🌙 شهر رجب لم يبدأ بعد — يبدأ بإذن الله يوم الخميس ١٠ ديسمبر ٢٠٢٦ م (يمكنك التصفح وتحديد أهدافك الآن)
     </div>
   </div>
 
@@ -1775,6 +2091,11 @@
         <div class="top-controls">
           <span id="save-status" class="save-pill">تم الحفظ ✓</span>
 
+          <button type="button" onclick="openGuideModal(0)" class="glass-btn" title="شرح سريع لمميزات التطبيق">
+            <span>📖</span>
+            <span>دليل الاستخدام</span>
+          </button>
+
           <button type="button" onclick="openBackupModal()" class="glass-btn">
             <svg width="15" height="15" fill="none" stroke="#E5BE53" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
@@ -1782,7 +2103,7 @@
             <span>حفظ / استعادة</span>
           </button>
 
-          <button type="button" onclick="toggleDarkMode()" aria-label="تبديل الوضع الليلي والنهاري" class="glass-btn">
+          <button type="button" onclick="toggleDarkMode()" aria-label="تبديل الوضع الليلي والنهاري" class="glass-btn theme-toggle-btn">
             <svg id="icon-sun" class="hidden" width="15" height="15" fill="none" stroke="#E5BE53" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
             </svg>
@@ -1885,6 +2206,9 @@
           </div>
         </div>
       </div>
+
+      <!-- Future Day Lock Notice (logging opens automatically at 00:00 local time) -->
+      <div id="future-day-banner" class="future-day-banner hidden" role="note"></div>
 
       <!-- Default & Seasonal Categories Container -->
       <div id="categories-list-container" class="stack-md"></div>
@@ -2218,6 +2542,26 @@
     </div>
   </div>
 
+
+  <!-- ==================== MODAL: INTERACTIVE GUIDE BOOK ==================== -->
+  <div id="guide-modal" class="modal-backdrop hidden">
+    <div class="modal-box" style="max-width: 26rem;">
+      <div class="modal-head">
+        <h3 id="guide-modal-counter" class="modal-title">📖 دليل الاستخدام (١ من ٨)</h3>
+        <button type="button" onclick="closeGuideModal(true)" class="icon-btn" aria-label="إغلاق">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="guide-dots" class="guide-step-dots"></div>
+        <div id="guide-content-area" class="guide-hero"></div>
+      </div>
+      <div class="modal-foot" style="justify-content: space-between;">
+        <button type="button" id="guide-btn-prev" onclick="stepGuide(-1)" class="btn-secondary">السابق</button>
+        <button type="button" onclick="closeGuideModal(true)" class="btn-secondary" style="font-size:0.75rem;">تخطي</button>
+        <button type="button" id="guide-btn-next" onclick="stepGuide(1)" class="btn-primary">التالي</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     // Pristine copy of the page taken before any rendering; used as export template when fetch() is unavailable (file://).
     const PRISTINE_HTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
@@ -2393,12 +2737,12 @@
         schedule: "all",
         allowExcuse: false,
         tasks: [
-          { id: "b_parents", title: "بر الوالدين", note: "", since: 1 },
-          { id: "b_rahim", title: "صلة الرحم", note: "", since: 1 },
-          { id: "b_sadaqah", title: "الصدقة", note: "", since: 1 },
-          { id: "b_sick", title: "زيارة مريض", note: "", since: 1 },
-          { id: "b_hawaij", title: "قضاء الحوائج", note: "", since: 1 },
-          { id: "b_nafa", title: "نفع الناس", note: "", since: 1 }
+          { id: "b_parents", title: "بر الوالدين", note: "«أفضلُ الأعمالِ الصَّلاةُ لوقتِها ، و برُّ الوالديْنِ و الجِهادُ في سبيلِ اللَّهِ»", since: 1 },
+          { id: "b_rahim", title: "صلة الرحم", note: "«لا يَدخُلُ الجَنَّةَ قاطِعٌ»", since: 1 },
+          { id: "b_sadaqah", title: "الصدقة", note: "«والصَّدَقةُ تطفئُ الخطيئةَ..»", since: 1 },
+          { id: "b_sick", title: "زيارة مريض", note: "«حَقُّ المُسلِمِ على المُسلِمِ خَمسٌ...وعيادةُ المَريضِ..»", since: 1 },
+          { id: "b_hawaij", title: "قضاء الحوائج", note: "«أحبُّ الناسِ إلى اللهِ أنْفَعُهُمْ لِلنَّاسِ..»", since: 1 },
+          { id: "b_nafa", title: "الدعوة إلى الله", note: "( وَمَنْ أَحْسَنُ قَوْلًا مِّمَّن دَعَا إِلَى اللَّهِ وَعَمِلَ صَالِحًا وَقَالَ إِنَّنِي مِنَ الْمُسْلِمِينَ ) [ فصلت: 33]", since: 1 }
         ]
       }
     ];
@@ -2685,10 +3029,79 @@
       return { isBeforeRajab: false, isAfterRajab: false, day: diffDays + 1, currentCalendarDay: diffDays + 1 };
     }
 
+    // ==================== FUTURE-DAY LOCK & MIDNIGHT ROLLOVER ====================
+    // A day opens at 00:00 (local device time). Past days + today are fully open;
+    // upcoming days allow browsing, goals and personal tasks only.
+    function getLocalDateKey(date = new Date()) {
+      return `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`;
+    }
+
+    function isFutureRajabDay(day) {
+      return Number(day) > detectTodayRajabDay().currentCalendarDay;
+    }
+
+    function isSelectedDayLocked() {
+      return isFutureRajabDay(userState.selectedDay);
+    }
+
+    function getFutureDayLockMessage(day) {
+      const isNextDay = Number(day) === detectTodayRajabDay().currentCalendarDay + 1;
+      return isNextDay
+        ? '🔒 هذا يوم قادم لم يبدأ بعد — يمكنك التصفح وتحديد أهدافك، وسيُفتح التسجيل تلقائياً عند ١٢:٠٠ منتصف الليل'
+        : `🔒 هذا يوم قادم لم يبدأ بعد — يمكنك التصفح وتحديد أهدافك، وسيُفتح التسجيل تلقائياً عند ١٢:٠٠ منتصف الليل مع بداية ${getRajabDayMeta(day).gregorianText}`;
+    }
+
+    // Returns true (and shows a gentle toast) when the open day is still locked.
+    function guardFutureDay(silent = false) {
+      if (!isSelectedDayLocked()) return false;
+      if (!silent) showToast('🔒 لا يمكن التسجيل في يوم قادم — يُفتح تلقائياً عند ١٢:٠٠ منتصف الليل');
+      return true;
+    }
+
+    let lastSeenDateKey = getLocalDateKey();
+
+    function isAnyModalOpen() {
+      return !!document.querySelector('.modal-backdrop:not(.hidden)');
+    }
+
+    function checkMidnightRollover() {
+      const nowKey = getLocalDateKey();
+      if (nowKey === lastSeenDateKey) return;
+      // Never switch the open day under an open dialog (e.g. a goal being saved); retry next tick.
+      if (isAnyModalOpen()) return;
+
+      lastSeenDateKey = nowKey;
+      const calStatus = detectTodayRajabDay();
+      userState.selectedDay = calStatus.day;
+      persistUserState();
+      try { localStorage.setItem(LAST_OPEN_DATE_KEY, nowKey); } catch (e) { /* storage unavailable */ }
+
+      updatePreRajabBanner();
+      renderDailyTracker();
+      if (!document.getElementById('section-overview').classList.contains('hidden')) {
+        renderOverviewDashboard();
+      }
+      setTimeout(() => scrollSelectedDayPill(calStatus.day), 80);
+
+      if (!calStatus.isBeforeRajab && !calStatus.isAfterRajab) {
+        showToast(`🌅 بدأ يوم جديد — تم فتح ${toArabicNumbers(calStatus.day)} رجب للتسجيل، تقبّل الله منك`);
+      }
+    }
+
+    function startMidnightWatcher() {
+      lastSeenDateKey = getLocalDateKey();
+      setInterval(checkMidnightRollover, 60 * 1000);
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') checkMidnightRollover();
+      });
+    }
+
     // ==================== STATE, STORAGE & SCHEMA MIGRATION ====================
     const USER_STORAGE_KEY = 'zad_rajab_state_v5';
     const LEGACY_STORAGE_KEYS = ['zad_rajab_state_v4', 'zad_rajab_state_v3', 'zad_rajab_state_v2', 'zad_rajab_state_v1'];
     const PRE_IMPORT_BACKUP_KEY = 'zad_rajab_pre_import_backup';
+    const PRE_RESET_BACKUP_KEY = 'zad_rajab_pre_reset_backup';
+    const LAST_OPEN_DATE_KEY = 'zad_rajab_last_open_date';
     const CORRUPT_BACKUP_KEY = 'zad_rajab_corrupt_backup';
     const THEME_STORAGE_KEY = 'zad_rajab_theme_v3';
     const USER_SCHEMA_VERSION = 5;
@@ -2715,10 +3128,70 @@
       initTheme();
       checkAdminUrlParam();
       loadAndSmartMergeUserState();
+      syncToCurrentDayOnNewVisit();
+      initModalA11y();
       updatePreRajabBanner();
       renderHeaderMeta();
       renderDailyTracker();
       setTimeout(() => scrollSelectedDayPill(userState.selectedDay), 80);
+      startMidnightWatcher();
+      maybeShowFirstTimeGuide();
+    }
+
+    function syncToCurrentDayOnNewVisit() {
+      try {
+        const todayStr = getLocalDateKey();
+        if (localStorage.getItem(LAST_OPEN_DATE_KEY) !== todayStr) {
+          userState.selectedDay = detectTodayRajabDay().day;
+          persistUserState();
+          localStorage.setItem(LAST_OPEN_DATE_KEY, todayStr);
+        }
+      } catch (e) { /* storage unavailable */ }
+    }
+
+    function initModalA11y() {
+      ['goal-modal', 'personal-task-modal', 'user-name-modal', 'backup-modal', 'confirm-modal',
+       'admin-passcode-modal', 'admin-editor-modal', 'guide-modal'].forEach(id => {
+        const m = document.getElementById(id);
+        if (m) { m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); }
+      });
+      const tc = document.getElementById('toast-container');
+      if (tc) { tc.setAttribute('role', 'status'); tc.setAttribute('aria-live', 'polite'); }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        const closers = [
+          ['confirm-modal', () => document.getElementById('confirm-modal-cancel').click()],
+          ['guide-modal', () => closeGuideModal(true)],
+          ['goal-modal', closeGoalModal],
+          ['personal-task-modal', closePersonalTaskModal],
+          ['user-name-modal', closeUserNameModal],
+          ['backup-modal', closeBackupModal],
+          ['admin-passcode-modal', closeAdminPasscodeModal],
+          ['admin-editor-modal', closeAdminModal]
+        ];
+        for (const [id, fn] of closers) {
+          const m = document.getElementById(id);
+          if (m && !m.classList.contains('hidden')) { e.preventDefault(); fn(); return; }
+        }
+      });
+
+      [
+        ['confirm-modal', () => document.getElementById('confirm-modal-cancel').click()],
+        ['guide-modal', () => closeGuideModal(true)],
+        ['goal-modal', closeGoalModal],
+        ['personal-task-modal', closePersonalTaskModal],
+        ['user-name-modal', closeUserNameModal],
+        ['backup-modal', closeBackupModal],
+        ['admin-passcode-modal', closeAdminPasscodeModal],
+        ['admin-editor-modal', closeAdminModal]
+      ].forEach(([id, fn]) => {
+        const modal = document.getElementById(id);
+        if (!modal) return;
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) fn();
+        });
+      });
     }
 
     function checkAdminUrlParam() {
@@ -2742,7 +3215,7 @@
       const textEl = document.getElementById('pre-rajab-text');
       if (calStatus.isBeforeRajab) {
         const firstDay = getRajabDayMeta(1);
-        textEl.textContent = `🌙 شهر رجب لم يبدأ بعد — يبدأ بإذن الله يوم ${firstDay.gregorianText} (يمكنك التصفح والتجربة الآن)`;
+        textEl.textContent = `🌙 شهر رجب لم يبدأ بعد — يبدأ بإذن الله يوم ${firstDay.gregorianText} (يمكنك التصفح وتحديد أهدافك الآن)`;
         banner.classList.remove('hidden');
       } else {
         banner.classList.add('hidden');
@@ -2932,7 +3405,11 @@
       if (raw) {
         try {
           const parsed = JSON.parse(raw);
-          if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+          // Valid JSON but not a state object (array, null, number...): treat as corrupted so it is backed up, never overwritten silently
+          if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+            throw new Error('Saved user state is not an object');
+          }
+          if (parsed) {
             const oldVersion = Number(parsed.schemaVersion || 3);
             if (oldVersion > USER_SCHEMA_VERSION) {
               blockStorageWrites = true;
@@ -3036,7 +3513,10 @@
     }
 
     function persistUserState() {
-      if (blockStorageWrites) return false;
+      if (blockStorageWrites) {
+        setSaveStatus(false, 'الحفظ متوقف');
+        return false;
+      }
       try {
         userState.schemaVersion = USER_SCHEMA_VERSION;
         localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(userState));
@@ -3067,7 +3547,28 @@
       }
     }
 
-    // ==================== DARK / LIGHT THEME ====================
+    // ==================== THEMES (light / dark / warm-light / warm-dark) ====================
+    const THEME_ORDER = ['light', 'dark', 'warm-light', 'warm-dark'];
+    const THEME_NAMES = {
+      'light': 'نهاري',
+      'dark': 'ليلي',
+      'warm-light': 'دافئ نهاري',
+      'warm-dark': 'دافئ ليلي'
+    };
+    // light = sun icon, dark = moon icon, warm themes use an emoji beside the label.
+    const THEME_EMOJI = { 'warm-light': '☕', 'warm-dark': '🌿' };
+    let themeFadeTimer = null;
+    let activeThemeVT = null;
+    let themeWanted = null;           // last theme the user asked for
+
+    function normalizeTheme(value) {
+      return THEME_ORDER.indexOf(value) !== -1 ? value : 'light';
+    }
+
+    function getCurrentTheme() {
+      return normalizeTheme(document.documentElement.getAttribute('data-theme'));
+    }
+
     function initTheme() {
       let saved = 'light';
       try {
@@ -3075,36 +3576,81 @@
       } catch (err) {
         console.warn('Theme storage unavailable:', err);
       }
-      setDarkModeClass(saved === 'dark');
+      applyTheme(normalizeTheme(saved));
+      themeWanted = getCurrentTheme();
     }
 
     function toggleDarkMode() {
-      const isDark = !document.documentElement.classList.contains('dark');
+      const current = themeWanted || getCurrentTheme();
+      const next = THEME_ORDER[(THEME_ORDER.indexOf(current) + 1) % THEME_ORDER.length];
+      themeWanted = next;
       try {
-        localStorage.setItem(THEME_STORAGE_KEY, isDark ? 'dark' : 'light');
+        localStorage.setItem(THEME_STORAGE_KEY, next);
       } catch (err) {
         console.warn('Could not save theme:', err);
       }
-      setDarkModeClass(isDark);
+      runThemeTransition(() => {
+        applyTheme(next);
+        showToast('المظهر: ' + THEME_NAMES[next] + ' ✓');
+      });
     }
 
-    function setDarkModeClass(isDark) {
+    function runThemeTransition(applyFn) {
+      const html = document.documentElement;
+      const reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      if (reduceMotion) {
+        applyFn();
+        return;
+      }
+      if (typeof document.startViewTransition === 'function') {
+        // A fast second tap skips the running transition so two never overlap.
+        if (activeThemeVT) {
+          try { activeThemeVT.skipTransition(); } catch (err) { /* already finished */ }
+        }
+        try {
+          const vt = document.startViewTransition(applyFn);
+          activeThemeVT = vt;
+          vt.ready.catch(() => {});
+          vt.finished.then(
+            () => { if (activeThemeVT === vt) activeThemeVT = null; },
+            () => { if (activeThemeVT === vt) activeThemeVT = null; }
+          );
+          return;
+        } catch (err) {
+          activeThemeVT = null;
+        }
+      }
+      html.classList.add('theme-fading');
+      if (themeFadeTimer) clearTimeout(themeFadeTimer);
+      applyFn();
+      themeFadeTimer = setTimeout(() => {
+        html.classList.remove('theme-fading');
+        themeFadeTimer = null;
+      }, 460);
+    }
+
+    function applyTheme(theme) {
+      theme = normalizeTheme(theme);
       const html = document.documentElement;
       const sun = document.getElementById('icon-sun');
       const moon = document.getElementById('icon-moon');
       const label = document.getElementById('theme-toggle-text');
 
-      if (isDark) {
-        html.classList.add('dark');
-        sun.classList.remove('hidden');
-        moon.classList.add('hidden');
-        label.textContent = 'الوضع النهاري';
-      } else {
-        html.classList.remove('dark');
-        sun.classList.add('hidden');
-        moon.classList.remove('hidden');
-        label.textContent = 'الوضع الليلي';
+      html.setAttribute('data-theme', theme);
+      html.classList.toggle('dark', theme === 'dark' || theme === 'warm-dark');
+
+      // The button shows the CURRENT theme (icon + label).
+      sun.classList.toggle('hidden', theme !== 'light');
+      moon.classList.toggle('hidden', theme !== 'dark');
+      label.textContent = '';
+      if (THEME_EMOJI[theme]) {
+        const emoji = document.createElement('span');
+        emoji.className = 'theme-emoji';
+        emoji.textContent = THEME_EMOJI[theme];
+        label.appendChild(emoji);
+        label.appendChild(document.createTextNode(' '));
       }
+      label.appendChild(document.createTextNode(THEME_NAMES[theme]));
     }
 
     // ==================== IN-APP CONFIRMATION DIALOG ====================
@@ -3187,18 +3733,18 @@
         return;
       }
       userState.userName = name;
-      persistUserState();
+      const saved = persistUserState();
       closeUserNameModal();
       renderUserGreeting();
-      showToast(`أهلاً بك يا ${name} 🌿`);
+      if (saved) showToast(`أهلاً بك يا ${name} 🌿`);
     }
 
     function clearUserName() {
       userState.userName = '';
-      persistUserState();
+      const saved = persistUserState();
       closeUserNameModal();
       renderUserGreeting();
-      showToast('تمت إزالة الاسم');
+      if (saved) showToast('تمت إزالة الاسم');
     }
 
     function makeActivatable(el, pressed) {
@@ -3284,29 +3830,31 @@
       const amount = Math.round(rawAmt);
       const day = userState.selectedDay;
       setGoalForTaskFromDay(taskId, day, amount, unit);
-      persistUserState();
+      const saved = persistUserState();
       closeGoalModal();
       renderDailyTracker();
-      showToast(`تم حفظ هدفك (${formatArabicQuantity(amount, unit, taskId)}) بدايةً من ${toArabicNumbers(day)} رجب ✓`);
+      if (saved) showToast(`تم حفظ هدفك (${formatArabicQuantity(amount, unit, taskId)}) بدايةً من ${toArabicNumbers(day)} رجب ✓`);
     }
 
     function clearTaskGoal() {
       const taskId = document.getElementById('goal-modal-task-id').value;
       const day = userState.selectedDay;
       clearGoalForTaskFromDay(taskId, day);
-      persistUserState();
+      const saved = persistUserState();
       closeGoalModal();
       renderDailyTracker();
-      showToast(`تمت إزالة الهدف بدايةً من ${toArabicNumbers(day)} رجب`);
+      if (saved) showToast(`تمت إزالة الهدف بدايةً من ${toArabicNumbers(day)} رجب`);
     }
 
     // ==================== PARTIAL COMPLETION & QIYAM TIERS ====================
     function setPartialTaskProgress(taskId, ratio, taskLabel) {
       if (!PARTIAL_GOAL_TASKS[taskId]) return;
+      if (guardFutureDay()) return;
       const dayKey = String(userState.selectedDay);
       if (!userState.completed[dayKey]) userState.completed[dayKey] = {};
       if (!userState.excused[dayKey]) userState.excused[dayKey] = {};
 
+      const prevExcused = !!userState.excused[dayKey][taskId];
       delete userState.excused[dayKey][taskId];
 
       const prevVal = userState.completed[dayKey][taskId];
@@ -3318,12 +3866,14 @@
         delete userState.completed[dayKey][taskId];
       } else if (nextRatio === 1) {
         userState.completed[dayKey][taskId] = true;
+        justCheckedTaskId = taskId;
       } else {
         userState.completed[dayKey][taskId] = nextRatio;
       }
 
-      persistUserState();
+      const saved = persistUserState();
       renderDailyTracker();
+      if (!saved) return;
 
       const pctLabel = toArabicNumbers(Math.round(nextRatio * 100)) + '٪';
       showToast(
@@ -3332,6 +3882,7 @@
         () => {
           if (prevVal === undefined) delete userState.completed[dayKey][taskId];
           else userState.completed[dayKey][taskId] = prevVal;
+          if (prevExcused) userState.excused[dayKey][taskId] = true;
           persistUserState();
           renderDailyTracker();
         }
@@ -3340,11 +3891,13 @@
 
     function setQiyamTier(rakahsKey) {
       if (!Object.prototype.hasOwnProperty.call(VALID_QIYAM_MAP, rakahsKey)) return;
+      if (guardFutureDay()) return;
       const dayKey = String(userState.selectedDay);
       if (!userState.completed[dayKey]) userState.completed[dayKey] = {};
       if (!userState.excused[dayKey]) userState.excused[dayKey] = {};
       if (!userState.qiyamTiers) userState.qiyamTiers = {};
 
+      const prevExcusedQ = !!userState.excused[dayKey]['n_qiyam'];
       delete userState.excused[dayKey]['n_qiyam'];
 
       const prevCompleted = userState.completed[dayKey]['n_qiyam'];
@@ -3352,18 +3905,29 @@
 
       if (prevTier === rakahsKey) {
         delete userState.qiyamTiers[dayKey];
-        persistUserState();
+        const saved = persistUserState();
         renderDailyTracker();
-        showToast('تم إلغاء تحديد عدد الركعات الإضافية (بقي أصل قيام الليل مكتمل ✓)');
+        if (!saved) return;
+        showToast(
+          'تم إلغاء تحديد عدد الركعات الإضافية (بقي أصل قيام الليل مكتمل ✓)',
+          false,
+          () => {
+            userState.qiyamTiers[dayKey] = prevTier;
+            persistUserState();
+            renderDailyTracker();
+          }
+        );
         return;
       }
 
+      if (prevCompleted !== true) justCheckedTaskId = 'n_qiyam';
       userState.completed[dayKey]['n_qiyam'] = true;
       userState.qiyamTiers[dayKey] = rakahsKey;
 
       const tierObj = QIYAM_TIERS.find(t => t.rakahs === rakahsKey);
-      persistUserState();
+      const saved = persistUserState();
       renderDailyTracker();
+      if (!saved) return;
 
       showToast(
         `ما شاء الله! قيام الليل (${tierObj.label}) +${toArabicNumbers(tierObj.bonus)} نقاط تميّز ✨`,
@@ -3371,6 +3935,7 @@
         () => {
           if (prevCompleted === undefined) delete userState.completed[dayKey]['n_qiyam'];
           else userState.completed[dayKey]['n_qiyam'] = prevCompleted;
+          if (prevExcusedQ) userState.excused[dayKey]['n_qiyam'] = true;
           if (prevTier === undefined) delete userState.qiyamTiers[dayKey];
           else userState.qiyamTiers[dayKey] = prevTier;
           persistUserState();
@@ -3399,31 +3964,61 @@
       return false;
     }
 
+    function snapshotDayState(dayKey) {
+      return JSON.stringify({
+        c: userState.completed[dayKey] || {},
+        e: userState.excused[dayKey] || {},
+        t: (userState.qiyamTiers || {})[dayKey]
+      });
+    }
+
+    function makeDayUndo(dayKey, snap) {
+      return () => {
+        try {
+          const st = JSON.parse(snap);
+          userState.completed[dayKey] = st.c || {};
+          userState.excused[dayKey] = st.e || {};
+          if (!userState.qiyamTiers) userState.qiyamTiers = {};
+          if (st.t === undefined) delete userState.qiyamTiers[dayKey];
+          else userState.qiyamTiers[dayKey] = st.t;
+        } catch (err) { /* keep current state */ }
+        persistUserState();
+        renderDailyTracker();
+      };
+    }
+
     function toggleTaskExcuse(taskId, taskLabel) {
       if (!isTaskExcusableOnDay(userState.selectedDay, taskId)) return;
+      if (guardFutureDay()) return;
       const dayKey = String(userState.selectedDay);
       if (!userState.excused[dayKey]) userState.excused[dayKey] = {};
       if (!userState.completed[dayKey]) userState.completed[dayKey] = {};
 
+      const undoSnap = snapshotDayState(dayKey);
       const currentlyExcused = !!userState.excused[dayKey][taskId];
       if (currentlyExcused) {
         delete userState.excused[dayKey][taskId];
-        showToast(`تم إلغاء العذر عن: ${taskLabel}`);
       } else {
         userState.excused[dayKey][taskId] = true;
         delete userState.completed[dayKey][taskId];
         if (taskId === 'n_qiyam' && userState.qiyamTiers) {
           delete userState.qiyamTiers[dayKey];
         }
-        showToast(`تم تسجيل عذر لـ: ${taskLabel} (أُعفي من حساب اليوم)`);
       }
 
-      persistUserState();
+      const saved = persistUserState();
       renderDailyTracker();
+      if (!saved) return;
+      showToast(
+        currentlyExcused ? `تم إلغاء العذر عن: ${taskLabel}` : `تم تسجيل عذر لـ: ${taskLabel} (أُعفي من حساب اليوم)`,
+        false,
+        makeDayUndo(dayKey, undoSnap)
+      );
     }
 
     function toggleCategoryExcuse(cat) {
       if (cat.id === 'cat_prayers' || cat.type === 'optional') return;
+      if (guardFutureDay()) return;
       const day = userState.selectedDay;
       const dayKey = String(day);
       if (!userState.excused[dayKey]) userState.excused[dayKey] = {};
@@ -3431,11 +4026,11 @@
 
       const excusableTasks = cat.resolvedTasks.filter(t => t.excusable);
       if (excusableTasks.length === 0) return;
+      const undoSnap = snapshotDayState(dayKey);
 
       const allExcused = excusableTasks.every(t => !!userState.excused[dayKey][t.id]);
       if (allExcused) {
         excusableTasks.forEach(t => delete userState.excused[dayKey][t.id]);
-        showToast(`تم إلغاء العذر عن قسم: ${cat.title}`);
       } else {
         excusableTasks.forEach(t => {
           userState.excused[dayKey][t.id] = true;
@@ -3444,11 +4039,16 @@
             delete userState.qiyamTiers[dayKey];
           }
         });
-        showToast(`تم تسجيل عذر عن قسم: ${cat.title} بالكامل`);
       }
 
-      persistUserState();
+      const saved = persistUserState();
       renderDailyTracker();
+      if (!saved) return;
+      showToast(
+        allExcused ? `تم إلغاء العذر عن قسم: ${cat.title}` : `تم تسجيل عذر عن قسم: ${cat.title} بالكامل`,
+        false,
+        makeDayUndo(dayKey, undoSnap)
+      );
     }
 
     // Birr: user toggles one deed between optional (✨) and core; applies from the open day onward.
@@ -3472,8 +4072,9 @@
           if (userState.excused[String(d)]) delete userState.excused[String(d)][taskId];
         }
       }
-      persistUserState();
+      const saved = persistUserState();
       renderDailyTracker();
+      if (!saved) return;
 
       showToast(
         `${taskLabel}: صار ${next === 'core' ? 'أساسياً' : 'اختيارياً'} من يوم ${toArabicNumbers(day)} فصاعداً`,
@@ -3622,6 +4223,8 @@
     }
 
     function selectDay(day) {
+      day = Math.round(Number(day));
+      if (!Number.isFinite(day)) return;
       if (day < 1) day = 1;
       if (day > 30) day = 30;
       userState.selectedDay = day;
@@ -3647,9 +4250,12 @@
 
     function scrollSelectedDayPill(day) {
       const pill = document.getElementById(`day-pill-${day}`);
-      if (pill) {
-        pill.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-      }
+      const strip = document.getElementById('days-pill-strip');
+      if (!pill || !strip) return;
+      const pr = pill.getBoundingClientRect();
+      const sr = strip.getBoundingClientRect();
+      const delta = (pr.left + pr.width / 2) - (sr.left + sr.width / 2);
+      try { strip.scrollBy({ left: delta, behavior: 'smooth' }); } catch (e) { strip.scrollLeft += delta; }
     }
 
     // ==================== RENDER DAILY TRACKER ====================
@@ -3687,6 +4293,9 @@
         strip.appendChild(btn);
       }
     }
+
+    // Task id whose checkbox should play the check "pop" on the next render only.
+    let justCheckedTaskId = null;
 
     function renderDailyTracker() {
       renderUserGreeting();
@@ -3738,6 +4347,16 @@
         celebBanner.classList.add('hidden');
       }
 
+      // Future Day Lock Notice (browsing + goals stay available)
+      const isLocked = isFutureRajabDay(day);
+      const futureBanner = document.getElementById('future-day-banner');
+      if (isLocked) {
+        futureBanner.textContent = getFutureDayLockMessage(day);
+        futureBanner.classList.remove('hidden');
+      } else {
+        futureBanner.classList.add('hidden');
+      }
+
       // Render Active Categories for this Day
       const container = document.getElementById('categories-list-container');
       container.innerHTML = '';
@@ -3787,6 +4406,7 @@
           catExcuseBtn.type = 'button';
           catExcuseBtn.className = allExcused ? 'btn-cat-excuse active' : 'btn-cat-excuse';
           catExcuseBtn.textContent = allExcused ? '🌿 إلغاء عذر القسم' : 'عذر عن القسم';
+          catExcuseBtn.disabled = isLocked;
           catExcuseBtn.onclick = () => toggleCategoryExcuse(cat);
           headerRight.appendChild(catExcuseBtn);
         }
@@ -3827,7 +4447,8 @@
           const row = document.createElement('div');
           row.className = 'task-row' +
             (excused ? ' excused' : isChecked ? ' checked' : isPartial ? ' partial' : '') +
-            (taskOptional ? ' optional' : '');
+            (taskOptional ? ' optional' : '') +
+            (isLocked ? ' locked' : '');
 
           const topLine = document.createElement('div');
           topLine.className = 'task-row-top';
@@ -3844,9 +4465,10 @@
 
           makeActivatable(mainDiv, isChecked);
           mainDiv.setAttribute('aria-label', task.effectiveTitle + (excused ? ' — معذور (اضغط لإلغاء العذر)' : ''));
+          if (isLocked) mainDiv.setAttribute('aria-disabled', 'true');
 
           const checkBox = document.createElement('div');
-          checkBox.className = 'checkbox-box';
+          checkBox.className = (isChecked && task.id === justCheckedTaskId) ? 'checkbox-box just-checked' : 'checkbox-box';
           if (excused) {
             checkBox.textContent = '—';
           } else if (isChecked) {
@@ -3913,6 +4535,7 @@
             excBtn.className = excused ? 'btn-task-excuse active' : 'btn-task-excuse';
             excBtn.textContent = excused ? 'معذور (إلغاء)' : 'عذر';
             excBtn.title = excused ? 'إلغاء العذر وإعادة الورد لحساب اليوم' : 'تسجيل عذر لإعفاء هذا الورد من حساب اليوم';
+            excBtn.disabled = isLocked;
             excBtn.onclick = (e) => {
               e.stopPropagation();
               toggleTaskExcuse(task.id, task.effectiveTitle);
@@ -3944,6 +4567,7 @@
                 label += ` (${qtyText})`;
               }
               btn.textContent = label;
+              btn.disabled = isLocked;
               btn.onclick = (e) => {
                 e.stopPropagation();
                 setPartialTaskProgress(task.id, r, task.effectiveTitle);
@@ -3978,6 +4602,7 @@
               btn.type = 'button';
               btn.className = isTierActive ? 'rakah-chip active' : 'rakah-chip';
               btn.textContent = `${tier.label} (+${toArabicNumbers(tier.bonus)} ✨)`;
+              btn.disabled = isLocked;
               btn.onclick = (e) => {
                 e.stopPropagation();
                 setQiyamTier(tier.rakahs);
@@ -4017,6 +4642,10 @@
           ta.rows = 3;
           ta.placeholder = 'دوّن هنا وقفة محاسبة مع نفسك، دعاءً ألححت به اليوم، أو خاطرة إيمانية...';
           ta.value = userState.notes[dayKey] || '';
+          if (isLocked) {
+            ta.disabled = true;
+            ta.placeholder = '🔒 تُفتح خانة التدوين مع بداية هذا اليوم عند ١٢:٠٠ منتصف الليل';
+          }
           ta.oninput = (e) => handleReflectionInput(e.target.value);
           refWrap.appendChild(ta);
           card.appendChild(refWrap);
@@ -4025,6 +4654,7 @@
         container.appendChild(card);
       });
 
+      justCheckedTaskId = null; // the pop plays once; later re-renders stay still
       renderPersonalTasksList();
     }
 
@@ -4032,6 +4662,7 @@
       const listEl = document.getElementById('personal-tasks-list');
       const day = userState.selectedDay;
       const dayMap = userState.completed[String(day)] || {};
+      const isLocked = isFutureRajabDay(day);
       listEl.innerHTML = '';
 
       if (userState.customTasks.length === 0) {
@@ -4063,7 +4694,7 @@
         const noteText = task.note || task.subtitle || '';
 
         const row = document.createElement('div');
-        row.className = 'personal-item' + (excused ? ' excused' : isChecked ? ' checked' : '');
+        row.className = 'personal-item' + (excused ? ' excused' : isChecked ? ' checked' : '') + (isLocked ? ' locked' : '');
 
         const leftArea = document.createElement('div');
         leftArea.className = 'task-main';
@@ -4074,6 +4705,7 @@
 
         makeActivatable(leftArea, isChecked);
         leftArea.setAttribute('aria-label', task.title + (excused ? ' — معذور (اضغط لإلغاء العذر)' : ''));
+        if (isLocked) leftArea.setAttribute('aria-disabled', 'true');
 
         const checkBox = document.createElement('div');
         checkBox.className = 'checkbox-box';
@@ -4126,6 +4758,7 @@
           excBtn.type = 'button';
           excBtn.className = excused ? 'btn-task-excuse active' : 'btn-task-excuse';
           excBtn.textContent = excused ? 'معذور' : 'عذر';
+          excBtn.disabled = isLocked;
           excBtn.onclick = () => toggleTaskExcuse(task.id, task.title);
           actionsDiv.appendChild(excBtn);
         }
@@ -4297,11 +4930,13 @@
 
     function toggleTaskCheck(taskId, taskLabel = 'الورد') {
       if (!isValidId(taskId)) return;
+      if (guardFutureDay()) return;
       const dayKey = String(userState.selectedDay);
       if (!userState.completed[dayKey]) userState.completed[dayKey] = {};
       if (!userState.excused[dayKey]) userState.excused[dayKey] = {};
 
-      // Clear excuse if user checks it as done
+      // Clear excuse if user checks it as done (remembered so Undo can restore it)
+      const prevExcused = !!userState.excused[dayKey][taskId];
       delete userState.excused[dayKey][taskId];
 
       const previousVal = userState.completed[dayKey][taskId];
@@ -4311,6 +4946,7 @@
 
       if (nextVal) {
         userState.completed[dayKey][taskId] = true;
+        justCheckedTaskId = taskId;
       } else {
         delete userState.completed[dayKey][taskId];
         if (taskId === 'n_qiyam' && userState.qiyamTiers) {
@@ -4318,8 +4954,9 @@
         }
       }
 
-      persistUserState();
+      const saved = persistUserState();
       renderDailyTracker();
+      if (!saved) return;
 
       showToast(
         nextVal ? `تم إنجاز: ${taskLabel} ✓` : `تم إلغاء تحديد: ${taskLabel}`,
@@ -4327,6 +4964,7 @@
         () => {
           if (previousVal !== undefined) userState.completed[dayKey][taskId] = previousVal;
           else delete userState.completed[dayKey][taskId];
+          if (prevExcused) userState.excused[dayKey][taskId] = true;
           if (taskId === 'n_qiyam' && userState.qiyamTiers) {
             if (previousTier !== undefined) userState.qiyamTiers[dayKey] = previousTier;
             else delete userState.qiyamTiers[dayKey];
@@ -4339,16 +4977,24 @@
 
     let reflectionTimer;
     function handleReflectionInput(val) {
+      if (guardFutureDay(true)) return;
       userState.notes[String(userState.selectedDay)] = String(val).slice(0, 5000);
-      persistUserState();
+      const saved = persistUserState();
 
       const badge = document.getElementById('reflection-saved-badge');
       if (badge) {
-        badge.style.opacity = '1';
         clearTimeout(reflectionTimer);
-        reflectionTimer = setTimeout(() => {
-          badge.style.opacity = '0';
-        }, 1500);
+        badge.style.opacity = '1';
+        if (saved) {
+          badge.textContent = 'تم الحفظ تلقائياً ✓';
+          badge.style.color = '';
+          reflectionTimer = setTimeout(() => {
+            badge.style.opacity = '0';
+          }, 1500);
+        } else {
+          badge.textContent = 'تعذر الحفظ ⚠️ صدّر نسخة احتياطية';
+          badge.style.color = 'var(--danger)';
+        }
       }
     }
 
@@ -4405,21 +5051,24 @@
           existing.type = type;
           existing.vis = vis;
         }
-        showToast('تم تعديل مهمتك الخاصة ✓');
       } else {
+        if (userState.customTasks.length >= 100) {
+          showToast('وصلت للحد الأقصى (١٠٠ مهمة خاصة)؛ احذف مهمة لإضافة غيرها', true);
+          return;
+        }
         userState.customTasks.push({
-          id: 'custom_' + Date.now(),
+          id: 'custom_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
           title,
           note,
           type,
           vis
         });
-        showToast('تمت إضافة مهمتك الخاصة إلى جدولك ✓');
       }
 
-      persistUserState();
+      const saved = persistUserState();
       closePersonalTaskModal();
       renderDailyTracker();
+      if (saved) showToast(editId ? 'تم تعديل مهمتك الخاصة ✓' : 'تمت إضافة مهمتك الخاصة إلى جدولك ✓');
     }
 
     async function deletePersonalTask(taskId) {
@@ -4429,9 +5078,9 @@
       if (!confirmed) return;
 
       userState.customTasks = userState.customTasks.filter(t => t.id !== taskId);
-      persistUserState();
+      const saved = persistUserState();
       renderDailyTracker();
-      showToast('تم حذف المهمة الخاصة');
+      if (saved) showToast('تم حذف المهمة الخاصة');
     }
 
     // ==================== 30-DAY OVERVIEW RENDER ====================
@@ -4452,16 +5101,19 @@
 
         if (percent === 100) perfectDays++;
 
-        if (percent >= 50) {
-          streak++;
-          if (streak > bestStreak) bestStreak = streak;
-        } else {
-          streak = 0;
+        // Upcoming days never count toward (or break) the commitment streak
+        if (d <= calStatus.currentCalendarDay) {
+          if (percent >= 50) {
+            streak++;
+            if (streak > bestStreak) bestStreak = streak;
+          } else {
+            streak = 0;
+          }
         }
 
         let lvlClass = 'heat-cell';
         if (percent === 100) lvlClass += ' lvl-3';
-        else if (percent >= 60) lvlClass += ' lvl-2';
+        else if (percent >= 50) lvlClass += ' lvl-2';
         else if (percent > 0) lvlClass += ' lvl-1';
 
         const btn = document.createElement('button');
@@ -4488,7 +5140,7 @@
     // ==================== BACKUP, RESTORE & SHARE ====================
     function openBackupModal() {
       try {
-        const hasBackup = !!localStorage.getItem(PRE_IMPORT_BACKUP_KEY);
+        const hasBackup = !!getLatestBackupKey();
         document.getElementById('btn-restore-pre-import').classList.toggle('hidden', !hasBackup);
       } catch (e) {
         document.getElementById('btn-restore-pre-import').classList.add('hidden');
@@ -4512,7 +5164,9 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `zad-rajab-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      const now = new Date();
+      const localDate = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+      a.download = `zad-rajab-backup-${localDate}.json`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -4631,7 +5285,7 @@
           if (!confirmed) return;
 
           try {
-            localStorage.setItem(PRE_IMPORT_BACKUP_KEY, JSON.stringify(userState));
+            localStorage.setItem(PRE_IMPORT_BACKUP_KEY, snapshotForBackup());
           } catch (snapErr) {
             console.warn('Could not save pre-import snapshot:', snapErr);
             showToast('لم يتم الاستيراد لأن حفظ نسخة احتياطية من بياناتك الحالية فشل. صدّر بياناتك أولاً.', true);
@@ -4642,7 +5296,7 @@
           const previousState = userState;
           userState = {
             schemaVersion: USER_SCHEMA_VERSION,
-            selectedDay: imp.selectedDay || 1,
+            selectedDay: imp.selectedDay || detectTodayRajabDay().day,
             completed: imp.completed,
             excused: imp.excused || {},
             notes: imp.notes || {},
@@ -4676,22 +5330,42 @@
       reader.readAsText(file);
     }
 
+    function snapshotForBackup() {
+      return JSON.stringify(Object.assign({}, userState, { __snapshotAt: Date.now() }));
+    }
+
+    function getLatestBackupKey() {
+      let best = null;
+      let bestAt = -1;
+      for (const k of [PRE_IMPORT_BACKUP_KEY, PRE_RESET_BACKUP_KEY]) {
+        try {
+          const raw = localStorage.getItem(k);
+          if (!raw) continue;
+          const at = Number(JSON.parse(raw).__snapshotAt) || 0;
+          if (at > bestAt) { bestAt = at; best = k; }
+        } catch (e) { /* skip unreadable slot */ }
+      }
+      return best;
+    }
+
     async function restorePreImportBackup() {
       try {
-        const raw = localStorage.getItem(PRE_IMPORT_BACKUP_KEY);
+        const backupKey = getLatestBackupKey();
+        const raw = backupKey ? localStorage.getItem(backupKey) : null;
         if (!raw) {
           showToast('لا توجد نسخة سابقة للاسترجاع', true);
           return;
         }
         const confirmed = await showInAppConfirm(
           'استرجاع النسخة السابقة',
-          'هل تريد التراجع عن الاستيراد الأخير واستعادة بياناتك السابقة؟'
+          'هل تريد التراجع عن آخر استيراد أو مسح واستعادة بياناتك السابقة؟'
         );
         if (!confirmed) return;
 
         const probe = JSON.parse(raw);
         if (!probe || typeof probe !== 'object' || Array.isArray(probe)) throw new Error('bad snapshot');
         localStorage.setItem(USER_STORAGE_KEY, raw);
+        try { localStorage.removeItem(backupKey); } catch (e) { /* ignore */ }
         loadAndSmartMergeUserState();
         renderDailyTracker();
         closeBackupModal();
@@ -4709,7 +5383,7 @@
       if (!confirmed) return;
 
       try {
-        localStorage.setItem(PRE_IMPORT_BACKUP_KEY, JSON.stringify(userState));
+        localStorage.setItem(PRE_RESET_BACKUP_KEY, snapshotForBackup());
       } catch (snapErr) {
         showToast('لم يتم المسح لأن حفظ نسخة احتياطية من بياناتك الحالية فشل. صدّر بياناتك أولاً.', true);
         return;
@@ -4735,6 +5409,7 @@
         showToast('تعذر المسح؛ بقيت بياناتك الحالية كما هي.', true);
         return;
       }
+      try { localStorage.removeItem(GUIDE_SEEN_KEY); } catch (e) { /* ignore */ }
       renderDailyTracker();
       closeBackupModal();
       showToast('تم مسح البيانات وبدء صفحة جديدة ✓');
@@ -5539,10 +6214,131 @@
       }, undoCallback ? 4000 : 2800);
     }
 
+
+    // ==================== INTERACTIVE GUIDE BOOK (ONBOARDING - 8 CARDS) ====================
+    const GUIDE_SEEN_KEY = 'zad_rajab_guide_seen_v2';
+    const GUIDE_STEPS = [
+      {
+        icon: '🌱',
+        title: 'أهلاً بك في «زاد رجب»',
+        desc: 'رفيقك اليومي لمتابعة أورادك وطاعاتك طوال أيام شهر رجب بواجهة هادئة تعمل بدون إنترنت، مع إمكانية إضافة اسمك لتمييز متصفحك.',
+        tip: '🌙 يمكنك التبديل بين الوضع الليلي والنهاري من الشريط العلوي لقراءة هادئة ومريحة للعين ليلاً.'
+      },
+      {
+        icon: '📅',
+        title: 'التنقل بين أيام الشهر',
+        desc: 'تنقّل بسرعة بين أيام شهر رجب من شريط الأيام العلوي أو زري «السابق» و«التالي»، وارجع إلى يومك الحالي في أي لحظة بضغطة واحدة.',
+        tip: '✨ تعرض بطاقة كل يوم التاريخ الهجري والميلادي وعلامات الإنجاز اليومي وأيام الجمعة والصيام.'
+      },
+      {
+        icon: '🕌',
+        title: 'أيام الجمعة والصيام تتكيّف تلقائياً',
+        desc: 'لا تشغل بالك بتغيير الجدول؛ التطبيق يكتشف الأيام المميزة ويضيف أورادها تلقائياً في موعدها ويخفيها في بقية الأيام.',
+        tip: '🌙 أيام الإثنين والخميس والأيام البيض (١٣، ١٤، ١٥) يظهر فيها قسم الصيام، ويوم الجمعة تظهر سننه تلقائياً.'
+      },
+      {
+        icon: '🌿',
+        title: 'نظام الأعذار الذكي (عذر)',
+        desc: 'إذا منعك سفر أو مرض أو عذر شرعي عن ورد أو قسم كامل، اضغط «عذر» بجانبه ليُعفى من حساب اليوم دون أن ينكسر التزامك.',
+        tip: '🔒 الصلوات الخمس المفروضة تبقى أساسية دائماً، وباقي الأوراد يمكنك تسجيل عذر لها أو إلغاؤه بسهولة.'
+      },
+      {
+        icon: '🎯',
+        title: 'أهداف القراءة وقيام الليل',
+        desc: 'في تلاوة القرآن وقراءة الكتاب اضغط «🎯 تحديد هدفي» ليحسب لك التطبيق نسب الإنجاز (٢٥٪، ٥٠٪، ٧٥٪، ١٠٠٪) بالمقدار الذي اخترته.',
+        tip: '✨ في قيام الليل، اختر عدد الركعات (من ٤ إلى ١٠+) لتحصل على نقاط تميّز إضافية تشجعك على الزيادة.'
+      },
+      {
+        icon: '✍️',
+        title: 'نقاط التميّز والمهام الخاصة',
+        desc: 'أعمال البر تمنحك «نقاط تميّز ✨» فوق الـ ١٠٠٪، ويمكنك تحويل أي عمل بر إلى «أساسي 📌» إذا أردت إلزام نفسك به.',
+        tip: '➕ من أسفل الصفحة يمكنك إضافة مهامك وأورادك الخاصة (طول الشهر، ليوم واحد، أو لأيام محددة).'
+      },
+      {
+        icon: '📊',
+        title: 'تبويب «نظرة عامة (٣٠ يوماً)»',
+        desc: 'انتقل لتبويب «نظرة عامة» لمتابعة عدد الأيام التي أتممتها بنسبة ١٠٠٪، وأطول سلسلة التزام متتالية، وإجمالي نقاط التميّز.',
+        tip: '🗺️ تضم الصفحة «خريطة غرس رجب» للأيام الـ ٣٠ كاملة، وبالضغط على أي يوم تنتقل مباشرة إلى مهامه.'
+      },
+      {
+        icon: '💾',
+        title: 'حفظ البيانات، المشاركة، والبدء من جديد',
+        desc: 'تُحفظ إنجازاتك وخواطرك تلقائياً على جهازك. ومن نافذة «حفظ / استعادة» يمكنك نقل بياناتك لجهاز آخر أو مسح كل البيانات للبدء من جديد.',
+        tip: '🔗 ستجد بداخلها أيضاً زر «نسخ رابط الصفحة النظيف للمشاركة» لإرسال التطبيق لأصحابك بسهولة!'
+      }
+    ];
+
+    let currentGuideStep = 0;
+
+    function maybeShowFirstTimeGuide() {
+      try {
+        if (!localStorage.getItem(GUIDE_SEEN_KEY)) {
+          setTimeout(() => openGuideModal(0), 450);
+        }
+      } catch (e) { /* ignore storage errors */ }
+    }
+
+    function openGuideModal(stepIndex = 0) {
+      currentGuideStep = Math.max(0, Math.min(GUIDE_STEPS.length - 1, stepIndex));
+      renderGuideStep();
+      document.getElementById('guide-modal').classList.remove('hidden');
+    }
+
+    function closeGuideModal(markAsSeen = true) {
+      document.getElementById('guide-modal').classList.add('hidden');
+      if (markAsSeen) {
+        try { localStorage.setItem(GUIDE_SEEN_KEY, '1'); } catch (e) { /* ignore */ }
+      }
+    }
+
+    function stepGuide(delta) {
+      const next = currentGuideStep + delta;
+      if (next >= GUIDE_STEPS.length) {
+        closeGuideModal(true);
+        showToast('أنت الآن جاهز! تقبّل الله طاعتك 🌱');
+        return;
+      }
+      if (next >= 0) {
+        currentGuideStep = next;
+        renderGuideStep();
+      }
+    }
+
+    function renderGuideStep() {
+      const step = GUIDE_STEPS[currentGuideStep];
+      const total = GUIDE_STEPS.length;
+
+      document.getElementById('guide-modal-counter').textContent =
+        `📖 دليل الاستخدام (${toArabicNumbers(currentGuideStep + 1)} من ${toArabicNumbers(total)})`;
+
+      const dotsWrap = document.getElementById('guide-dots');
+      dotsWrap.innerHTML = '';
+      for (let i = 0; i < total; i++) {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = i === currentGuideStep ? 'guide-dot active' : 'guide-dot';
+        dot.setAttribute('aria-label', `الخطوة ${toArabicNumbers(i + 1)}`);
+        dot.onclick = () => { currentGuideStep = i; renderGuideStep(); };
+        dotsWrap.appendChild(dot);
+      }
+
+      document.getElementById('guide-content-area').innerHTML = `
+        <div class="guide-icon-circle">${step.icon}</div>
+        <h4 class="guide-step-title">${escapeHTML(step.title)}</h4>
+        <p class="guide-step-desc">${escapeHTML(step.desc)}</p>
+        <div class="guide-tip-box">${escapeHTML(step.tip)}</div>
+      `;
+
+      document.getElementById('guide-btn-prev').disabled = currentGuideStep === 0;
+      document.getElementById('guide-btn-next').textContent =
+        currentGuideStep === total - 1 ? 'ابدأ الآن 🌱' : 'التالي';
+    }
+
     // ==================== CROSS-TAB STORAGE SYNC & INIT ====================
     window.addEventListener('storage', (event) => {
       if (event.key === THEME_STORAGE_KEY && event.newValue) {
-        setDarkModeClass(event.newValue === 'dark');
+        applyTheme(normalizeTheme(event.newValue));
+        themeWanted = getCurrentTheme();
       }
       if (event.key === USER_STORAGE_KEY && event.newValue) {
         loadAndSmartMergeUserState();
